@@ -1,0 +1,24 @@
+{
+  "n_blocks": 6,
+  "fit_hours_per_block": [
+    115,
+    116,
+    116,
+    116,
+    116,
+    116
+  ],
+  "cal_records_per_block": 58,
+  "cal_records_min": 57,
+  "eps_safe": 0.05,
+  "eps_del": 0.3,
+  "min_n_maxscore_safe": 19,
+  "min_n_bonferroni_safe": 117,
+  "face_alloc5": [
+    0.2,
+    0.2,
+    0.25,
+    0.18,
+    0.17
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "readiness": {
+    "q50": {
+      "iters": 4,
+      "converged": false,
+      "gaps_K": [
+        13.685047807322448,
+        13.675036680000112,
+        Infinity
+      ],
+      "area_K2": 0.0,
+      "nominal_ready": false
+    },
+    "q65": {
+      "iters": 4,
+      "converged": false,
+      "gaps_K": [
+        17.80030598376357,
+        17.777547684000073,
+        Infinity
+      ],
+      "area_K2": 0.0,
+      "nominal_ready": false
+    }
+  },
+  "vb_worst_rel_err_d_ge_15": 0.024650397367314246,
+  "vb_median_rel_err_d_ge_15": 0.006281524817791314,
+  "E_cap_dry_kWh": 45.03165426314043,
+  "E_cap_humid_kWh": 33.624006616523666,
+  "alpha_hold_W_per_K": 55346.33104537323
+}

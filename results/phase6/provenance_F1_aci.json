@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-08-21T11:01:22.554162+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase6_F1_context",
+  "hod": 14,
+  "n_states": 3,
+  "eps": 0.3,
+  "calibration": "aci",
+  "n_blocks": 6,
+  "pai_marks": {
+    "climatology": [
+      0.7975261276604758,
+      59.01095548803271
+    ],
+    "job-aware": [
+      0.7071451335458092,
+      64.45303932415301
+    ]
+  }
+}

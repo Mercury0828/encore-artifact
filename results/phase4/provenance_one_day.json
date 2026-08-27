@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-08-21T10:24:59.319333+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase4_one_day",
+  "dates": [
+    "2023-08-17",
+    "2024-01-16"
+  ],
+  "p_act": 0.15,
+  "n_saa": 20
+}

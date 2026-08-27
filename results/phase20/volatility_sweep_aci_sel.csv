@@ -1,0 +1,5 @@
+kappa,mv_tenweek,capacity_revenue_usd,rebound_energy_usd,mv_scarcity,committed_kW_day,delivery_ratio,n_obligations,n_failures,fail_rate,fail_clean_in_box,safety_episodes,episodes_in_safe_box,episode_max_K,idle_viol_day_seeds,idle_viol_max_K,encore_viol_day_seeds,encore_added_K,det_viol_day_seeds,det_added_K
+0.5,2.711,6.16,-0.323,-0.62,115.87,0.998,50,1,0.02,0,0,0,0.0,0,0.0,0,0.0,60,4.217
+0.75,5.142,6.278,-0.333,1.9,123.24,0.9979,51,1,0.0196,0,1,0,0.407,0,0.0,1,0.407,60,6.379
+1.0,7.489,6.033,-0.289,6.6,122.2,0.9839,50,7,0.14,0,1,0,0.536,0,0.0,1,0.536,65,8.571
+1.5,4.802,2.325,-0.128,5.29,62.27,0.8903,33,13,0.3939,0,140,0,5.413,140,5.413,140,0.0,173,9.264

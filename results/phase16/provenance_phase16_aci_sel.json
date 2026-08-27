@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-08-21T12:07:29.983785+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase16_risk_pareto",
+  "eps_safe_grid": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "eps_del_grid": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "seeds": 5,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "source": "alibaba_jobaware",
+  "calibration": "aci",
+  "n_blocks": 6,
+  "gamma_sel": 0.2,
+  "backoff": 1.0,
+  "exact_rows": "1",
+  "note": "eps_del <= eps_safe is skipped; the delivery set is nested inside the safety set by construction"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "ENCORE: certified envelopes for cooling-side flexibility in liquid-cooled AI data centers",
+  "description": "<p>Code, experiment configurations, and the derived result files behind every number reported in <em>Certified envelopes for cooling-side flexibility: day-ahead offering of liquid-cooled AI data-center thermal inertia in electricity markets</em>.</p><p>ENCORE computes the set of cooling-power commitments a liquid-cooled hall can deliver as a context-dependent polyhedron, shrinks it by the worst case its calibrated disturbances reach, and carries a two-clause guarantee, one for hardware safety and one for priced delivery, to metered whole-hour settlement.</p><p>The bundle contains the library, the experiment drivers, the test suite, and the CSV and JSON result files the manuscript reads. The workload trace, the weather archive, and the market prices are public and are not redistributed here; <code>data/DATA_REQUEST.md</code> gives the source for each.</p>",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Shen, Jiachen",
+      "affiliation": "University of Houston"
+    },
+    {
+      "name": "Zhong, Hui",
+      "affiliation": "University of Houston"
+    }
+  ],
+  "keywords": [
+    "data centers",
+    "liquid cooling",
+    "demand response",
+    "flexibility envelope",
+    "day-ahead markets",
+    "conformal prediction"
+  ]
+}

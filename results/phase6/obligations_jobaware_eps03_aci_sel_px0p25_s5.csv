@@ -1,0 +1,17 @@
+week,date,seed,hour,trace_day,q_kW,in_box,warm_start,failed,cause,shortfall_kWh
+w03-jan-scarcity,2024-01-18,0,7,34,33.975254715210355,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,1,10,32,124.27493570240931,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,2,7,33,94.85894874091915,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,4,6,35,103.47373431388334,True,True,False,none,0.0
+w20-may,2024-05-13,2,17,39,76.59598164844493,True,True,False,none,0.0
+w20-may,2024-05-14,0,20,35,124.40032259873945,True,False,False,none,0.0
+w20-may,2024-05-15,2,20,39,124.40032259873945,False,False,False,none,0.0
+w20-may,2024-05-15,4,18,40,107.39701251458024,False,True,True,warm_start,13.424342403979947
+w20-may,2024-05-19,2,17,39,89.89789123844032,True,True,False,none,0.0
+w20-may,2024-05-19,3,21,30,90.63723994296232,True,True,False,none,0.0
+w24-jun,2024-06-10,4,20,31,96.99439142218104,True,True,False,none,0.0
+w33-aug-humid,2024-08-14,0,19,31,124.40032259873945,True,False,False,none,0.0
+w33-aug-humid,2024-08-14,4,19,36,113.66400654334211,True,True,True,warm_start,1.7938099566421244
+w33-aug-humid,2024-08-15,3,19,43,124.40032259873945,True,False,False,none,0.0
+w33-aug-humid,2024-08-17,3,19,43,124.40032259873945,False,False,False,none,0.0
+w42-oct,2024-10-16,3,18,34,80.95944692258786,False,True,False,none,0.0

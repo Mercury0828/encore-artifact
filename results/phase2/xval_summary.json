@@ -1,0 +1,16 @@
+{
+  "n_layer_A": 1200,
+  "agreement_A": 1.0,
+  "n_layer_B": 1200,
+  "agreement_B": 0.9925,
+  "anti_conservative_B": 0,
+  "n_total_membership_points": 2400,
+  "agreement_total": 0.99625,
+  "n_resim_2state": 200,
+  "worst_excursion_2state_K": -0.026012491863752985,
+  "n_resim_3state": 200,
+  "worst_excursion_3state_K": -0.027797158820916934,
+  "tab_cells": 1500,
+  "tab_empty_cells": 699,
+  "tab_build_seconds": 18.952903699988383
+}

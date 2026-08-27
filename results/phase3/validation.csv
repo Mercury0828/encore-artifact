@@ -1,0 +1,8 @@
+bin,policy,q_committed_kW,certifiable,n,n_in_box,safety_viol_in_box,safety_viol_out_box,delivery_fail_rate,delivery_fail_ci95_lo,delivery_fail_ci95_hi,mpc_switches
+dry-calm,fallback,37.09386875407525,True,500.0,470.0,0.0,2.0,0.002,5.063433400741526e-05,0.011092476898968796,
+dry-calm,mpc,37.09386875407525,True,500.0,470.0,0.0,2.0,0.002,5.063433400741526e-05,0.011092476898968796,500.0
+dry-bursty,fallback,9.092678220913642,True,500.0,440.0,0.0,1.0,0.0,0.0,0.007350610051907784,
+dry-bursty,mpc,9.092678220913642,True,500.0,440.0,0.0,1.0,0.0,0.0,0.007350610051907784,500.0
+humid-calm,fallback,2.434959766969007,True,500.0,475.0,0.0,0.0,0.0,0.0,0.007350610051907784,
+humid-calm,mpc,2.434959766969007,True,500.0,475.0,0.0,0.0,0.0,0.0,0.007350610051907784,500.0
+humid-bursty,n/a,0.0,False,,,,,,,,

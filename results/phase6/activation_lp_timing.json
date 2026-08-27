@@ -1,0 +1,17 @@
+{
+  "n_vars": 28,
+  "n_rows": 279,
+  "N": 12,
+  "n_states": 3,
+  "n_inputs": 2,
+  "ms_mean": 2.7232179998100037,
+  "ms_median": 2.585700000054203,
+  "ms_p95": 3.8723499870684437,
+  "ms_max": 6.007299991324544,
+  "n_solves": 200,
+  "frac_feasible": 0.63,
+  "q_kW": 58.10885160298758,
+  "solver": "scipy.optimize.linprog, method=highs",
+  "program": "tightened, the one that defines F-tilde",
+  "note": "one feasibility solve per activated hour, from the carried state, which is Mode B; an infeasible solve returns the hour to Mode A on the day-ahead nominal"
+}

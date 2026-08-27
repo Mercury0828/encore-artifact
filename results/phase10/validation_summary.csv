@@ -1,0 +1,8 @@
+metric,value
+supply_sweep_reduction_pct,63.300000158686565
+gheni_anchor_pct,63.3
+phase0_supply_sweep_reduction_pct,63.30000015868657
+steady_state_max_balance_residual_frac,4.656612873077392e-16
+transient_max_energy_closure_frac,3.841188218858507e-15
+frozen_cop_max_rel_err_pct_3state,42.18531671459975
+frozen_cop_mean_rel_err_pct_3state,-8.669939174634985

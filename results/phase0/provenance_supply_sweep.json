@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-08-21T09:25:05.249879+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase0_supply_sweep",
+  "fitted": {
+    "cop_c0": 1.4027576773983514,
+    "cop_c1_per_K": 0.7986211613008243,
+    "cop_at_lo": 3.0,
+    "cop_at_hi": 9.388969290406594,
+    "P_cool_lo_W": 358333.9173333333,
+    "P_cool_hi_W": 131508.54766133332,
+    "reduction_target": 0.633
+  },
+  "achieved_reduction": 0.6330000015868656
+}

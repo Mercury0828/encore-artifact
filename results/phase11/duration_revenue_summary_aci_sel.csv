@@ -1,0 +1,4 @@
+d_min,expressible,activation_r,m_act,tenweek_avg_mv_usd_day,scarcity_mv_usd_day,avg_committed_kW_day,total_committed_kW,avg_delivery_ratio,total_obligations,total_failures,max_viol_K,reason
+30,True,0.5,6,7.452037322380408,9.124617390824746,15.240384978862044,21336.538970406862,0.984587234451908,190,24,0.5357972894097998,
+60,True,1.0,12,4.613322758993213,6.197192393348395,7.53422023901172,10547.908334616408,0.9893320794129064,176,14,0.0,
+120,False,2.0,24,0.0,0.0,0.0,0.0,,0,0,0.0,"reachability.activation_steps raises ValueError('activation window 24 outside horizon'): r=d/60=2.00 => m_act=round(r*horizon_steps)=24 exceeds horizon_steps=12 (one 60-min settlement hour at 5-min steps). A 120-min product cannot be assembled as a single-hour offer; on settlement r=2.00 would also demand 2h of sustained cut energy inside one 1-hour window, which the plant cannot hold. Offerable depth and revenue are therefore zero."

@@ -1,0 +1,15 @@
+{
+  "n_samples": 200,
+  "n_states": 3,
+  "intra_step_dt_s": 1.0,
+  "by_construction": {
+    "reported (4 rows + 0.05 K)": {
+      "n": 143,
+      "worst_excursion_K": -0.0341
+    },
+    "marks only": {
+      "n": 143,
+      "worst_excursion_K": 0.4144
+    }
+  }
+}

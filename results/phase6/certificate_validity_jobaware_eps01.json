@@ -1,0 +1,30 @@
+{
+  "eps": 0.1,
+  "n_obligations": 175,
+  "n_warm_starts": 110,
+  "n_failures_total": 22,
+  "failures_by_cause": {
+    "warm_start": 21,
+    "out_of_box": 1,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.015384615384615385,
+  "cold_start_ci95": [
+    0.00038942889109722095,
+    0.08276308774446635
+  ],
+  "overall_failure_rate": 0.12571428571428572,
+  "safety": {
+    "episodes_total": 12,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 3.263451369619702,
+    "eps_safe": 0.05,
+    "day_seeds": 1400,
+    "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+  },
+  "method": "Clopper-Pearson exact",
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "label": "jobaware_eps01",
+  "n_states": 3
+}

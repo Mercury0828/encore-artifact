@@ -1,0 +1,12 @@
+{
+  "mv_case_a": 7.452037322380408,
+  "dry_kw_mean": 6.255864692096364,
+  "kwh_per_day": 150.14075261031272,
+  "cost_standing_usd_day": 3.876097397983755,
+  "cost_committed_usd_day": 0.11516938427054707,
+  "hours_committed": 0.32857142857142857,
+  "mv_case_b_standing": 3.5759399243966534,
+  "mv_case_b_committed": 7.336867938109862,
+  "rtm_mean_usd_mwh": 26.481279761904762,
+  "n_days": 70
+}

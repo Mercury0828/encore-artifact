@@ -1,0 +1,32 @@
+{
+  "baseline": "B9_chance_constrained",
+  "construction": "empirical_quantile",
+  "dro_rho": 0.0,
+  "eps_del": 0.3,
+  "eps_safe": 0.05,
+  "n_obligations": 169,
+  "n_warm_starts": 94,
+  "n_failures_total": 34,
+  "failures_by_cause": {
+    "warm_start": 28,
+    "out_of_box": 6,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.08,
+  "cold_start_ci95": [
+    0.029925144734077452,
+    0.16603687129882214
+  ],
+  "overall_failure_rate": 0.20118343195266272,
+  "safety": {
+    "episodes_total": 23,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 4.516025067331697,
+    "eps_safe": 0.05,
+    "day_seeds": 1400,
+    "note": "in-safe-box episodes = BROKEN chance guarantee; beyond-box = tail"
+  },
+  "method": "Clopper-Pearson exact",
+  "source": "alibaba_jobaware",
+  "n_states": 3
+}

@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-08-21T11:15:03.266762+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase18_r26_baselines",
+  "arms": [
+    "B4",
+    "B9",
+    "B10",
+    "B11"
+  ],
+  "seeds": 5,
+  "b9_construction": "aci_raw",
+  "weeks": [
+    "w03-jan-scarcity",
+    "w07-feb",
+    "w11-mar",
+    "w14-apr-mild",
+    "w20-may",
+    "w24-jun",
+    "w29-jul",
+    "w33-aug-humid",
+    "w37-sep",
+    "w42-oct"
+  ],
+  "n_scen": 20,
+  "dro_rho_delivery": 0.0,
+  "dro_rho_safety": 0.01,
+  "calib": "aci",
+  "gamma_sel": 0.2,
+  "eps_del": 0.3,
+  "eps_safe": 0.05
+}

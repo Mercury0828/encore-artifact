@@ -1,0 +1,69 @@
+{
+  "timestamp_utc": "2026-07-02T18:40:45.308872+00:00",
+  "git_hash": "5a0f1e8754e85fd6dc009b413cddf86d1d7fcb71",
+  "config_path": "C:\\Users\\jshen\\Documents\\ENvelope-Certified-Offering-and-REcourse\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "seed": 20260610,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "experiment": "phase13_cc_baseline",
+  "baseline": "B9_chance_constrained",
+  "construction": "empirical_quantile",
+  "dro_rho": 0.0,
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "eps_del": 0.3,
+  "eps_safe": 0.05,
+  "n_states": 3,
+  "acceptance_gate": {
+    "b4_ten_week_avg_mv": 10.6035,
+    "b4_scarcity_mv": 97.1122,
+    "b4_obligations": 122,
+    "b4_failures": 24
+  },
+  "b9_certificate": {
+    "baseline": "B9_chance_constrained",
+    "construction": "empirical_quantile",
+    "dro_rho": 0.0,
+    "eps_del": 0.3,
+    "eps_safe": 0.05,
+    "n_obligations": 169,
+    "n_warm_starts": 94,
+    "n_failures_total": 34,
+    "failures_by_cause": {
+      "warm_start": 28,
+      "out_of_box": 6,
+      "clean_in_box": 0
+    },
+    "cold_start_failure_rate": 0.08,
+    "cold_start_ci95": [
+      0.029925144734077452,
+      0.16603687129882214
+    ],
+    "overall_failure_rate": 0.20118343195266272,
+    "safety": {
+      "episodes_total": 23,
+      "episodes_in_safe_box": 0,
+      "episode_max_K": 4.516025067331697,
+      "eps_safe": 0.05,
+      "day_seeds": 1400,
+      "note": "in-safe-box episodes = BROKEN chance guarantee; beyond-box = tail"
+    },
+    "method": "Clopper-Pearson exact",
+    "source": "alibaba_jobaware",
+    "n_states": 3
+  }
+}

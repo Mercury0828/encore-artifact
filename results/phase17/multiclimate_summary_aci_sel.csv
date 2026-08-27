@@ -1,0 +1,5 @@
+site,label,T_dew_mean_C,dew_resid_std_K,dew_bound_safe_K,mv_tenweek,mv_scarcity,committed_kW_day,delivery_ratio,n_obligations,n_failures,fail_rate,fail_warm_start,fail_out_of_box,fail_clean_in_box,safety_episodes,episodes_in_safe_box,episode_max_K
+kiah,Houston (humid subtropical),15.49,1.349,6.18,7.489,6.6,122.2,0.9839,50,7,0.14,7,0,0,1,0,0.536
+kden,Denver (semi-arid),0.6,2.166,14.9,4.778,5.81,86.36,0.9905,38,3,0.0789,3,0,0,2,0,1.373
+kmia,Miami (tropical),21.12,1.092,5.29,5.926,5.78,128.81,0.9636,54,13,0.2407,13,0,0,2,0,0.973
+kphx,Phoenix (hot desert),3.91,2.381,10.51,5.631,8.53,107.34,0.9859,38,5,0.1316,5,0,0,2,0,0.576

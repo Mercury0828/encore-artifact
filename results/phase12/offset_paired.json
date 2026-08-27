@@ -1,0 +1,24 @@
+{
+  "delivery": {
+    "rate_with": 0.7161043921069382,
+    "rate_without": 0.6721052631578948,
+    "diff": 0.04399912894904345,
+    "diff_ci_lo": -0.007142993065396499,
+    "diff_ci_hi": 0.10154657091364536,
+    "excludes_zero": false,
+    "n_trace_days": 16
+  },
+  "safety": {
+    "rate_with": 0.9732654360280076,
+    "rate_without": 0.9615789473684211,
+    "diff": 0.011686488659586547,
+    "diff_ci_lo": 0.004802414390679977,
+    "diff_ci_hi": 0.017626809201468988,
+    "excludes_zero": true,
+    "n_trace_days": 16
+  },
+  "n_committed_with_offset": 1571,
+  "n_committed_without_offset": 1900,
+  "n_boot": 20000,
+  "unit": "trace day, paired across the two constructions"
+}

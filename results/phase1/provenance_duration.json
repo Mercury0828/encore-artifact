@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-08-21T10:24:38.052482+00:00",
+  "git_hash": "4dfdaa26f9c7f75128ae60a81aa1f5a343b99066",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase1_duration",
+  "T_wb": 22.0,
+  "T_dew": {
+    "dry": 15.0,
+    "humid": 22.0
+  },
+  "durations_min": [
+    5,
+    10,
+    15,
+    20,
+    30,
+    45,
+    60
+  ],
+  "bisection_tol_W": 20.0,
+  "acceptance": {
+    "monotone": true,
+    "precool_dominates": true,
+    "humid_inside_dry": true,
+    "burst_inside_nominal": true
+  }
+}

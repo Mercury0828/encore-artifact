@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "ENCORE: certified envelopes for cooling-side flexibility in liquid-cooled AI data centers"
+abstract: >-
+  Code, experiment configurations, and the derived result files behind every
+  number reported in the accompanying manuscript. ENCORE computes the set of
+  cooling-power commitments a liquid-cooled hall can deliver as a
+  context-dependent polyhedron, shrinks it by the worst case its calibrated
+  disturbances reach, and carries a two-clause guarantee, one for hardware
+  safety and one for priced delivery, to metered whole-hour settlement.
+type: software
+license: MIT
+repository-code: "https://github.com/Mercury0828/encore-artifact"
+authors:
+  - family-names: Shen
+    given-names: Jiachen
+    affiliation: "University of Houston"
+  - family-names: Zhong
+    given-names: Hui
+    affiliation: "University of Houston"
+keywords:
+  - data centers
+  - liquid cooling
+  - demand response
+  - flexibility envelope
+  - day-ahead markets
+  - conformal prediction

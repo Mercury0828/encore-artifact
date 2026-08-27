@@ -1,0 +1,5 @@
+arm,label,mv_tenweek,mv_scarcity,committed_kW_day,delivery_ratio,shortfall_kWh_day,n_obligations,n_failures,fail_rate,fail_rate_ci,fail_warm_start,fail_out_of_box,fail_clean_in_box,safety_episodes,episodes_in_safe_box,episode_max_K,viol_day_seeds,viol_max_K
+B4,ENCORE (certified),7.678,8.44,133.85,0.9864,0.126,58,9,0.1552,"[0.073, 0.274]",9,0,0,2,0,1.419,2,1.419
+B9,Raw quantile (no finite-sample step),8.009,8.31,136.91,0.9922,0.085,54,7,0.1296,"[0.054, 0.249]",7,0,0,2,0,0.583,2,0.583
+B10,Wasserstein DRO,8.429,12.97,120.35,0.9345,0.693,79,14,0.1772,"[0.100, 0.279]",14,0,0,0,0,0.0,0,0.0
+B11,Two-stage stochastic,7.145,8.64,169.73,0.9768,0.534,78,14,0.1795,"[0.102, 0.283]",9,5,n/a,16,n/a,4.08,16,4.08

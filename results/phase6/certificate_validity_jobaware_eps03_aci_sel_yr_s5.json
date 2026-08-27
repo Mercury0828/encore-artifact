@@ -1,0 +1,36 @@
+{
+  "eps": 0.3,
+  "n_obligations": 255,
+  "n_warm_starts": 139,
+  "cap_binding_hours": 1,
+  "n_failures_total": 44,
+  "failures_by_cause": {
+    "warm_start": 44,
+    "out_of_box": 0,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.0,
+  "cold_start_ci95": [
+    0.0,
+    0.03130036074328996
+  ],
+  "cold_start_ci95_by_trace_day": [
+    0.0,
+    0.23163576165011646
+  ],
+  "n_trace_days": 14,
+  "overall_failure_rate": 0.17254901960784313,
+  "safety": {
+    "episodes_total": 2,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 0.6175727148982872,
+    "eps_safe": 0.05,
+    "day_seeds": 1810,
+    "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+  },
+  "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "label": "jobaware_eps03",
+  "n_states": 3
+}

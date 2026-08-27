@@ -1,0 +1,22 @@
+{
+  "quantile": 0.7,
+  "source": "alibaba_jobaware",
+  "dt_s": 300.0,
+  "blocks": {
+    "fit": {
+      "n_hours": 695,
+      "peak_W": 64238.465034124514,
+      "energy_J": 135087503.273979,
+      "dew_K": 1.31111111111111
+    },
+    "eval": {
+      "n_hours": 383,
+      "peak_W": 104962.18670945968,
+      "energy_J": 295576392.4262414,
+      "dew_K": 1.3222222222222224
+    }
+  },
+  "ratio_peak_W": 1.6339,
+  "ratio_energy_J": 2.188,
+  "ratio_dew_K": 1.0085
+}

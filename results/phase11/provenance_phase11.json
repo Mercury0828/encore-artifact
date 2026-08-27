@@ -1,0 +1,63 @@
+{
+  "timestamp_utc": "2026-07-02T18:49:20.528426+00:00",
+  "git_hash": "5a0f1e8754e85fd6dc009b413cddf86d1d7fcb71",
+  "config_path": "C:\\Users\\jshen\\Documents\\ENvelope-Certified-Offering-and-REcourse\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "seed": 20260610,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "experiment": "phase11_duration_revenue",
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "durations_min": [
+    30,
+    60,
+    120
+  ],
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "label": "jobaware_eps03",
+  "eps_del": 0.3,
+  "eps_safe": 0.05,
+  "n_states": 3,
+  "acceptance_gate_d30": {
+    "tenweek_avg_mv": 10.603472798933396,
+    "scarcity_mv": 97.11219305175861,
+    "april_mv": 4.129580203431885,
+    "n_obligations": 122,
+    "n_delivery_failures": 24
+  },
+  "duration_meta": {
+    "30": {
+      "infeasible": false,
+      "reason": "",
+      "m_act": 6,
+      "r": 0.5
+    },
+    "60": {
+      "infeasible": false,
+      "reason": "",
+      "m_act": 12,
+      "r": 1.0
+    },
+    "120": {
+      "infeasible": true,
+      "reason": "reachability.activation_steps raises ValueError('activation window 24 outside horizon'): r=d/60=2.00 => m_act=round(r*horizon_steps)=24 exceeds horizon_steps=12 (one 60-min settlement hour at 5-min steps). A 120-min product cannot be assembled as a single-hour offer; on settlement r=2.00 would also demand 2h of sustained cut energy inside one 1-hour window, which the plant cannot hold. Offerable depth and revenue are therefore zero.",
+      "m_act": 24,
+      "r": 2.0
+    }
+  }
+}

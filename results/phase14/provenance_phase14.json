@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-07-02T19:20:14.156644+00:00",
+  "git_hash": "5a0f1e8754e85fd6dc009b413cddf86d1d7fcb71",
+  "config_path": "C:\\Users\\jshen\\Documents\\ENvelope-Certified-Offering-and-REcourse\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "seed": 20260610,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "experiment": "phase14_premise_enforced",
+  "description": "settlement-side premise-enforced re-scoring of the B4 replay",
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "eps_del": 0.3,
+  "eps_safe": 0.05,
+  "e0_ball_K": 1.25,
+  "n_states": 3,
+  "r_gain_kW": 300.0,
+  "certified_start_test": "not warm-start OR start_err <= e0_ball",
+  "certified_domain_test": "certified_start AND realized disturbance in W_del box",
+  "acceptance_gate": {
+    "targets": {
+      "mv_tenweek": 10.6,
+      "mv_scarcity": 97.11,
+      "n_obl": 122,
+      "n_fail": 24,
+      "n_certified_start": 30,
+      "certstart_fail": 0,
+      "n_certified_domain": 24
+    },
+    "observed": {
+      "mv_tenweek": 10.603472798933398,
+      "mv_scarcity": 97.11219305175861,
+      "n_obligations": 122,
+      "n_failures": 24,
+      "n_certified_start": 30,
+      "n_certified_domain": 24,
+      "certstart_failures": 0
+    },
+    "checks": {
+      "mv_tenweek~10.6": true,
+      "mv_scarcity~97.11": true,
+      "n_obligations==122": true,
+      "n_failures==24": true,
+      "n_certified_start==30": true,
+      "n_certified_domain==24": true,
+      "certstart_failures==0": true
+    },
+    "passed": true
+  },
+  "comparison": [
+    {
+      "policy": "ENCORE (current)",
+      "mv_tenweek": 10.6,
+      "mv_scarcity": 97.11,
+      "activated_obl": 122,
+      "delivered_obl": 122,
+      "delivered_certified_domain": 24,
+      "certified_domain_share_delivered": "24/122",
+      "shortfall_among_delivered": 24,
+      "in_domain_safety_episodes": 0
+    },
+    {
+      "policy": "ENCORE premise-enforced (availability update)",
+      "mv_tenweek": 9.63,
+      "mv_scarcity": 87.81,
+      "activated_obl": 122,
+      "delivered_obl": 30,
+      "delivered_certified_domain": 24,
+      "certified_domain_share_delivered": "24/30",
+      "shortfall_among_delivered": 0,
+      "in_domain_safety_episodes": 0
+    },
+    {
+      "policy": "ENCORE premise-enforced (strict non-performance penalty)",
+      "mv_tenweek": 8.48,
+      "mv_scarcity": 76.87,
+      "activated_obl": 122,
+      "delivered_obl": 30,
+      "delivered_certified_domain": 24,
+      "certified_domain_share_delivered": "24/30",
+      "shortfall_among_delivered": 0,
+      "in_domain_safety_episodes": 0
+    }
+  ],
+  "mv_given_up_avail": 0.9754535088631169,
+  "mv_given_up_strict": 2.119912250881498
+}

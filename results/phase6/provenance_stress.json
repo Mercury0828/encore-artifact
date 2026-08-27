@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-06-11T14:02:16.268758+00:00",
+  "git_hash": "4cfc07753860d30932112e29d6dd8ae7b84b237d",
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "seed": 20260610,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "experiment": "phase6_stress",
+  "date": "2024-01-16",
+  "seeds": 5
+}

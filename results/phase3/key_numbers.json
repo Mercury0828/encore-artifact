@@ -1,0 +1,110 @@
+{
+  "eps": 0.1,
+  "gain_authority_kW_per_K": 10.0,
+  "dry-calm_beyond_box": {
+    "switched": true,
+    "T_viol_K": 0.0,
+    "delivery_ratio": 0.922022193743945
+  },
+  "dry-bursty_beyond_box": {
+    "switched": true,
+    "T_viol_K": 0.0,
+    "delivery_ratio": -0.024193454494361145
+  },
+  "humid-calm_beyond_box": {
+    "switched": true,
+    "T_viol_K": 0.0,
+    "delivery_ratio": 0.7708386645077134
+  },
+  "n_certifiable_bins": 3,
+  "coverage": [
+    {
+      "bin": "dry-calm",
+      "cov_conditional": 0.9405,
+      "cov_pooled": 0.9945,
+      "cov_uniform": 0.998,
+      "w_Q_kW": 238.18903768745687,
+      "E_MJ": 115.97083927537756,
+      "w_D_K": 0.8194922421889573
+    },
+    {
+      "bin": "dry-bursty",
+      "cov_conditional": 0.8955,
+      "cov_pooled": 0.8755,
+      "cov_uniform": 0.961,
+      "w_Q_kW": 262.35685421735707,
+      "E_MJ": 227.91488320624674,
+      "w_D_K": 1.1459907508870506
+    },
+    {
+      "bin": "humid-calm",
+      "cov_conditional": 0.952,
+      "cov_pooled": 0.947,
+      "cov_uniform": 0.99,
+      "w_Q_kW": 247.1897890921381,
+      "E_MJ": 135.2382208768691,
+      "w_D_K": 2.435058688120732
+    },
+    {
+      "bin": "humid-bursty",
+      "cov_conditional": 0.9275,
+      "cov_pooled": 0.8365,
+      "cov_uniform": 0.94,
+      "w_Q_kW": 267.05366348927225,
+      "E_MJ": 238.55771024015763,
+      "w_D_K": 2.711839725537819
+    }
+  ],
+  "envelopes_kW": [
+    {
+      "bin": "dry-calm",
+      "F_nom_kW": 64.06864954057795,
+      "F_ready_kW": 90.85822207843925,
+      "Ft_cond_nom_kW": 10.57602424530273,
+      "Ft_cond_ready_kW": 37.193868754075254,
+      "Ft_cond05_ready_kW": 34.09955593774257,
+      "Ft_uniform_ready_kW": 4.594265552076096,
+      "Ft_pooled_ready_kW": 15.69672477493274
+    },
+    {
+      "bin": "dry-bursty",
+      "F_nom_kW": 64.06864954057795,
+      "F_ready_kW": 90.85822207843925,
+      "Ft_cond_nom_kW": -Infinity,
+      "Ft_cond_ready_kW": 9.192678220913642,
+      "Ft_cond05_ready_kW": 2.5314877714750423,
+      "Ft_uniform_ready_kW": 4.594265552076096,
+      "Ft_pooled_ready_kW": 15.69672477493274
+    },
+    {
+      "bin": "humid-calm",
+      "F_nom_kW": 64.00369246557588,
+      "F_ready_kW": 67.83678324469183,
+      "Ft_cond_nom_kW": 0.8191306538413653,
+      "Ft_cond_ready_kW": 2.534959766969007,
+      "Ft_cond05_ready_kW": -Infinity,
+      "Ft_uniform_ready_kW": -Infinity,
+      "Ft_pooled_ready_kW": -Infinity
+    },
+    {
+      "bin": "humid-bursty",
+      "F_nom_kW": 64.00369246557588,
+      "F_ready_kW": 67.83678324469183,
+      "Ft_cond_nom_kW": -Infinity,
+      "Ft_cond_ready_kW": -Infinity,
+      "Ft_cond05_ready_kW": -Infinity,
+      "Ft_uniform_ready_kW": -Infinity,
+      "Ft_pooled_ready_kW": -Infinity
+    }
+  ],
+  "uniform_box": {
+    "w_Q_kW": 271.6495009338995,
+    "E_MJ": 240.60534614579652,
+    "w_D_K": 3.053720723065112
+  },
+  "pooled_box": {
+    "w_Q_kW": 256.2052185900918,
+    "E_MJ": 201.0730564494448,
+    "w_D_K": 2.211304948421557
+  }
+}

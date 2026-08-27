@@ -1,0 +1,23 @@
+# Runtime dependencies of the ENCORE artifact. Versions are the ones the
+# reported numbers were produced under; the code does not pin them, and the
+# lower bounds are what the APIs used here require.
+numpy>=2.0            # 2.2.6 used
+scipy>=1.11           # 1.17.1 used; linprog HiGHS backend
+pandas>=2.1           # 3.0.1 used
+matplotlib>=3.8       # 3.10.8 used
+pyyaml>=6.0           # 6.0.3 used
+
+# Tests
+pytest>=8.0
+
+# Optional. Only experiments/fetch_ercot_prices.py imports this, and only to
+# download the ERCOT price archive. Every other script reads the CSVs it wrote.
+# gridstatus>=0.29
+
+# Optional. Used by the writing gates in tools/, not by any experiment.
+# pymupdf>=1.24
+
+# Optional. Imported lazily by envelope/geometry.py:project_slice, which draws
+# the exact two-state polygon slices of Figure 4. Nothing else needs it, and the
+# certified envelope itself is computed by linear programming without it.
+# pypoman>=1.0

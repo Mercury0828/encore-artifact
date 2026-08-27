@@ -1,0 +1,16 @@
+week,date,seed,hour,trace_day,q_kW,in_box,warm_start,failed,cause,shortfall_kWh
+w03-jan-scarcity,2024-01-17,1,10,32,104.73773340783825,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-17,4,6,35,108.93824454929414,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,0,6,39,93.91870869612146,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,1,10,32,124.27493570240931,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,2,7,33,94.85894874091915,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,2,19,40,124.40032259873945,False,True,True,warm_start,13.002061586708468
+w03-jan-scarcity,2024-01-18,4,6,35,103.47373431388334,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-18,4,19,36,115.43020143261279,True,True,True,warm_start,2.6543674876932633
+w03-jan-scarcity,2024-01-19,1,19,45,124.40032259873945,True,False,False,none,0.0
+w03-jan-scarcity,2024-01-19,3,17,39,124.40032259873945,False,False,False,none,0.0
+w03-jan-scarcity,2024-01-20,3,17,39,124.40032259873945,True,True,False,none,0.0
+w03-jan-scarcity,2024-01-20,3,19,43,124.40032259873945,True,True,False,none,0.0
+w11-mar,2024-03-12,0,18,36,124.40032259873945,True,False,False,none,0.0
+w11-mar,2024-03-14,0,18,36,124.40032259873945,True,False,False,none,0.0
+w11-mar,2024-03-17,0,18,36,124.40032259873945,True,False,False,none,0.0

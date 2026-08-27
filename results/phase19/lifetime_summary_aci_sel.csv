@@ -1,0 +1,4 @@
+arm,label,mv_usd_day,damage_per_day,damage_ratio_vs_idle,life_fraction_delta_pct,cycles_per_day,dT_p95_K,dT_max_K,starts_per_day,extra_starts_per_day,T_j_max_C,exceedance_usd_day,cycling_usd_day_at_1,cycling_usd_day_at_5,cycling_usd_day_at_25
+B1,Idle (no participation),0.0,0.11867761055281643,1.0,0.0,54.2,6.998,21.188,0.0,0.0,82.5,97.298,0.0,0.0,0.0
+B2,Deterministic envelope,13.57,0.16894078498814666,1.4235,42.35,51.6,7.927,32.256,0.06,0.06,93.57,100.779,0.057,0.286,1.429
+B4,ENCORE (certified),7.489,0.13611915643315156,1.147,14.7,52.4,7.632,24.221,0.0,0.0,85.54,96.123,0.0,0.0,0.0

@@ -1,0 +1,4 @@
+policy,mv_tenweek,mv_scarcity,activated_obl,delivered_obl,delivered_certified_domain,certified_domain_share_delivered,shortfall_among_delivered,in_domain_safety_episodes
+ENCORE (current),7.45,9.12,190,190,58,58/190,24,0
+ENCORE premise-enforced (availability update),7.15,8.54,190,84,58,58/84,0,0
+ENCORE premise-enforced (strict non-performance penalty),6.84,7.9,190,84,58,58/84,0,0

@@ -1,0 +1,126 @@
+[
+  {
+    "date": "2023-08-17",
+    "activated_hours": [
+      0,
+      10,
+      14
+    ],
+    "ledger": {
+      "B1": {
+        "revenue_usd": 0.0,
+        "rt_cost_usd": 6317.91694599686,
+        "penalty_usd": 0.0,
+        "degradation_usd": 10.003709510479466,
+        "profit_usd": -6327.92065550734,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 5.001854755239733,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B2": {
+        "revenue_usd": 562.8885848427584,
+        "rt_cost_usd": 6311.6827146513615,
+        "penalty_usd": 0.0,
+        "degradation_usd": 9.826868086542557,
+        "profit_usd": -5758.620997895146,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 4.913434043271279,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B3": {
+        "revenue_usd": 39.25309379090363,
+        "rt_cost_usd": 6314.346667297924,
+        "penalty_usd": 0.0,
+        "degradation_usd": 11.098375006936585,
+        "profit_usd": -6286.191948513957,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 5.549187503468293,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B4": {
+        "revenue_usd": 0.0,
+        "rt_cost_usd": 6317.91694599686,
+        "penalty_usd": 0.0,
+        "degradation_usd": 10.003709510479466,
+        "profit_usd": -6327.92065550734,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 5.001854755239733,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      }
+    }
+  },
+  {
+    "date": "2024-01-16",
+    "activated_hours": [
+      5,
+      14,
+      20
+    ],
+    "ledger": {
+      "B1": {
+        "revenue_usd": 0.0,
+        "rt_cost_usd": 985.9037187990126,
+        "penalty_usd": 0.0,
+        "degradation_usd": 13.485878699992496,
+        "profit_usd": -999.389597499005,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 6.742939349996248,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B2": {
+        "revenue_usd": 333.79655327182047,
+        "rt_cost_usd": 981.3760178703371,
+        "penalty_usd": 0.0,
+        "degradation_usd": 26.038642882775644,
+        "profit_usd": -673.6181074812923,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 13.019321441387822,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B3": {
+        "revenue_usd": 77.37167461258248,
+        "rt_cost_usd": 987.2466010951516,
+        "penalty_usd": 0.0,
+        "degradation_usd": 15.54983112181275,
+        "profit_usd": -925.4247576043819,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 7.774915560906375,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      },
+      "B4": {
+        "revenue_usd": 58.178024743675124,
+        "rt_cost_usd": 982.7612171763795,
+        "penalty_usd": 0.0,
+        "degradation_usd": 7.096567435284404,
+        "profit_usd": -931.6797598679889,
+        "shortfall_kWh_total": 0.0,
+        "delivered_ok_hours": 24.0,
+        "deg_Kh": 3.548283717642202,
+        "gamma_mult": 2.0,
+        "c_deg_per_Kh": 2.0,
+        "T_thr": 70.0
+      }
+    }
+  }
+]

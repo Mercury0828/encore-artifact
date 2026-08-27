@@ -1,0 +1,6 @@
+spread,T_dew_C,n_interior,corner_min_kW,interior_min_kW,interior_below_corner,margin_kW
+0.02,8.0,1500,71.02,71.983,False,0.963
+0.05,8.0,1500,53.764,55.83,False,2.065
+0.1,8.0,1500,26.406,29.461,False,3.055
+0.15,8.0,1500,0.663,3.739,False,3.076
+0.2,8.0,1500,0.0,0.0,False,0.0
