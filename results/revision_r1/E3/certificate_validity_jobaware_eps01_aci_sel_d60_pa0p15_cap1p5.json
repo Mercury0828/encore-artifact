@@ -1,0 +1,180 @@
+{
+  "eps": 0.1,
+  "n_obligations": 156,
+  "n_warm_starts": 134,
+  "cap_binding_hours": 10,
+  "n_failures_total": 75,
+  "failures_by_cause": {
+    "warm_start": 75,
+    "out_of_box": 0,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.0,
+  "cold_start_ci95": [
+    0.0,
+    0.15437251281557454
+  ],
+  "cold_start_ci95_by_trace_day": [
+    0.0,
+    0.36941664755281917
+  ],
+  "n_trace_days": 8,
+  "overall_failure_rate": 0.4807692307692308,
+  "safety": {
+    "episodes_total": 0,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 0.0,
+    "eps_safe": 0.05,
+    "day_seeds": 1400,
+    "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+  },
+  "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "label": "jobaware_eps01",
+  "n_states": 3,
+  "merged_from_seed_sets": [
+    "_sd0-10",
+    "_sd10-20"
+  ],
+  "offset_by_seed_set": {
+    "_sd0-10": {
+      "delivery": {
+        "steps": 379,
+        "saturated_hi": 1,
+        "saturated_lo": 169,
+        "max_delta": 0.6,
+        "excess_hi": 0.039999999999999925,
+        "excess_lo": 5.500000000000003,
+        "delta_bar": 0.6,
+        "beta_sel": 0.2,
+        "n_trajectories": 10,
+        "endpoint_drift": 4.12,
+        "misses": 55,
+        "committed_hours": 617,
+        "rate_slack": 0.033711507293354946,
+        "rate_slack_loose": 0.048946515397082654,
+        "miss_rate": 0.08914100486223663
+      },
+      "safety": {
+        "steps": 379,
+        "saturated_hi": 0,
+        "saturated_lo": 279,
+        "max_delta": 0.4599999999999999,
+        "excess_hi": 0.0,
+        "excess_lo": 4.810000000000002,
+        "delta_bar": 0.6,
+        "beta_sel": 0.2,
+        "n_trajectories": 10,
+        "endpoint_drift": 1.8399999999999994,
+        "misses": 16,
+        "committed_hours": 617,
+        "rate_slack": 0.014910858995137758,
+        "rate_slack_loose": 0.0486223662884927,
+        "miss_rate": 0.02593192868719611
+      }
+    },
+    "_sd10-20": {
+      "delivery": {
+        "steps": 375,
+        "saturated_hi": 8,
+        "saturated_lo": 178,
+        "max_delta": 0.6,
+        "excess_hi": 0.9000000000000001,
+        "excess_lo": 6.520000000000004,
+        "delta_bar": 0.6,
+        "beta_sel": 0.2,
+        "n_trajectories": 10,
+        "endpoint_drift": 4.06,
+        "misses": 57,
+        "committed_hours": 648,
+        "rate_slack": 0.03827160493827161,
+        "rate_slack_loose": 0.05324074074074075,
+        "miss_rate": 0.08796296296296297
+      },
+      "safety": {
+        "steps": 375,
+        "saturated_hi": 0,
+        "saturated_lo": 303,
+        "max_delta": 0.4199999999999999,
+        "excess_hi": 0.0,
+        "excess_lo": 5.690000000000004,
+        "delta_bar": 0.6,
+        "beta_sel": 0.2,
+        "n_trajectories": 10,
+        "endpoint_drift": 1.8099999999999994,
+        "misses": 13,
+        "committed_hours": 648,
+        "rate_slack": 0.013966049382716046,
+        "rate_slack_loose": 0.0462962962962963,
+        "miss_rate": 0.020061728395061727
+      }
+    }
+  },
+  "level_by_seed_set": {
+    "_sd0-10": {
+      "delivery": {
+        "steps": 4200,
+        "errs": 322.5,
+        "saturated_hi": 4,
+        "saturated_lo": 0,
+        "clip_hi": 0.06000000000000094,
+        "clip_lo": 0.0,
+        "alpha_span": 1.99,
+        "gamma": 0.2,
+        "n_recursions": 60,
+        "endpoint_drift": -19.440000000000033,
+        "err_rate": 0.07678571428571429,
+        "rate_slack": -0.023142857142857184,
+        "rate_slack_loose": 0.14214285714285715
+      },
+      "safety": {
+        "steps": 4200,
+        "errs": 170.5,
+        "saturated_hi": 0,
+        "saturated_lo": 0,
+        "clip_hi": 0.0,
+        "clip_lo": 0.0,
+        "alpha_span": 1.99,
+        "gamma": 0.2,
+        "n_recursions": 60,
+        "endpoint_drift": -7.900000000000022,
+        "err_rate": 0.040595238095238094,
+        "rate_slack": -0.009404761904761931,
+        "rate_slack_loose": 0.14214285714285715
+      }
+    },
+    "_sd10-20": {
+      "delivery": {
+        "steps": 4200,
+        "errs": 319.25,
+        "saturated_hi": 31,
+        "saturated_lo": 0,
+        "clip_hi": 0.5900000000000019,
+        "clip_lo": 0.0,
+        "alpha_span": 1.99,
+        "gamma": 0.2,
+        "n_recursions": 60,
+        "endpoint_drift": -19.56000000000003,
+        "err_rate": 0.07601190476190477,
+        "rate_slack": -0.023285714285714323,
+        "rate_slack_loose": 0.14214285714285715
+      },
+      "safety": {
+        "steps": 4200,
+        "errs": 171.5,
+        "saturated_hi": 0,
+        "saturated_lo": 0,
+        "clip_hi": 0.0,
+        "clip_lo": 0.0,
+        "alpha_span": 1.99,
+        "gamma": 0.2,
+        "n_recursions": 60,
+        "endpoint_drift": -7.700000000000022,
+        "err_rate": 0.04083333333333333,
+        "rate_slack": -0.009166666666666693,
+        "rate_slack_loose": 0.14214285714285715
+      }
+    }
+  }
+}

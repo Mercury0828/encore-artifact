@@ -1,0 +1,13 @@
+{
+ "T_wb_C": 22.0,
+ "d_min": 30.0,
+ "baseline_kW": 288.2539912296177,
+ "F_nominal_kW_n2_dew15": 64.06864954057795,
+ "F_precooled_kW_n2_dew15": 90.85822207843925,
+ "F_nominal_kW_n2_dew22": 64.00369246557588,
+ "F_precooled_kW_n2_dew22": 67.83678324469183,
+ "F_nominal_kW_n3_dew15": 169.1726894580544,
+ "F_precooled_kW_n3_dew15": 257.27749462574894,
+ "F_nominal_kW_n3_dew22": 169.1726894580544,
+ "F_precooled_kW_n3_dew22": 181.78460100944355
+}

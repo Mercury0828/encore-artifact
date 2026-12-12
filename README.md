@@ -1,167 +1,145 @@
-# ENCORE artifact
+# ENCORE artifact (revised manuscript)
 
-Code, configuration, and experiment scripts behind *Certified envelopes for
-cooling-side flexibility: day-ahead offering of liquid-cooled AI data-center
-thermal inertia in electricity markets*.
+Code, configuration, experiment scripts and derived result files behind
+*Certified envelopes for day-ahead cooling-side flexibility from liquid-cooled AI
+data-center thermal inertia in electricity markets* (Applied Energy,
+manuscript APEN-D-26-20356, revised version).
 
-Every number in the manuscript is produced by a script listed below. The
-mapping runs the other way too: if a table or figure is not in the table at the
-bottom of this file, it is not in the paper.
+Every number in the manuscript and its Supplementary Material is produced by a
+script listed below. The analyses of the first submission are reproduced by
+`experiments/run_reported.sh`; the analyses added in the revision are reproduced by
+`experiments/run_revision.sh`.
 
 ## Environment
 
 ```
 python >= 3.11                           # matches pyproject.toml
-pip install -r requirements.txt          # numpy, scipy, pandas, matplotlib, PyMuPDF
+pip install -r requirements.txt          # numpy, scipy, pandas, matplotlib, pyyaml, pytest
 ```
 
-The reported numbers were produced on Python 3.11.4 with numpy 2.2.6 and scipy
-1.17.1; `requirements.txt` records both the lower bound each API needs and the
-version each result was produced under. The envelope and recourse problems are
-linear programs solved by `scipy.optimize.linprog` with the HiGHS backend, and no
-solver license is needed.
+The reported numbers were produced on Python 3.11 with numpy 2.2.6 and scipy
+1.17.1; `requirements.txt` records the lower bound each API needs and the version
+each result was produced under. The envelope and recourse problems are linear
+programs solved by `scipy.optimize.linprog` with the HiGHS backend, so no solver
+license is needed.
 
-## Reproducing what the paper reports
+## Checking and reproducing
 
 ```
 python -m pytest -q                       # runs on what ships, no inputs needed
 python tools/freshness_check.py           # no result file predates the code that writes it
-bash experiments/run_reported.sh          # every reported number, hours (needs the inputs)
-bash experiments/run_reported.sh main     # the headline replay only
+bash experiments/run_reported.sh          # the analyses of the first submission (needs the inputs)
+bash experiments/run_revision.sh all      # the analyses added in the revision (needs the inputs)
+bash experiments/run_revision.sh E3       # one revision experiment, here the ECRS assessment
 ```
 
-The first two commands need nothing but this bundle. The suite reports `418
-passed` and six failures in `test_price_forecast.py`, which reads the price
-record; placing the inputs as `data/DATA_REQUEST.md` describes clears those and
-is also what `run_reported.sh` needs.
+The tests that need the public inputs or the manuscript source skip themselves
+when those are absent; the rest run on this bundle alone.
 
-`tools/numbers_check.py` is included for reading rather than for running. Its
-registry is the machine-readable map from every number the paper states to the
-result file and the expression that produce it, which is the quickest way to go
-from a claim to the artifact behind it. Running it needs `paper_apen/`, the
+`tools/numbers_check.py` is the machine-readable map from every number the paper
+states to the result file and the expression that produce it, which is the
+quickest way to go from a claim to the file behind it. Running it needs the
 manuscript source, which is not part of this bundle.
 
 `run_reported.sh` sets each of the eleven `ENCORE_*` variables that change a
 result, so the construction does not depend on the shell it is launched from.
-`make figures` is a narrower target that regenerates the Phase-6 figures under
-whatever construction is currently exported, which is useful while iterating and
-is not how the paper's numbers were produced.
+`run_revision.sh` uses the same eleven settings and adds, per experiment, only the
+variable that defines that experiment; every such variable is written into the
+names of the files it produces, so runs coexist instead of overwriting each other.
+The replays split by seed (`ENCORE_SEED_SET`) are merged with
+`experiments/rev_merge_seeds.py` into the files an unsplit run writes, row for
+row, and `experiments/rev_collect.py` collects each experiment into
+`results/revision_r1/<experiment>/`.
 
 ## Data
 
-Three public sources. None is redistributed here, and each script fails with an
-explicit message naming the file it wants if the download is missing.
+The inputs are public and are not redistributed here, except the five-minute
+hall-power series derived from the AcmeTrace Seren measurements (CC BY 4.0,
+Shanghai AI Laboratory), which ships aggregated and rescaled under
+`data/traces/acme2023_seren/`. Each script stops with a message naming the file it
+needs when an input is missing. `data/README.md` lists
+every file, its source and the script that fetches or derives it.
 
 | Source | What it supplies | Where it goes |
 |---|---|---|
-| Alibaba PAI GPU cluster trace | workload heat residuals | `data/traces/` |
-| Open-Meteo previous-runs API, IEM ASOS archive | day-ahead dew-point forecasts and observations, four sites | `data/weather/` |
-| ERCOT public market reports | DAM and RTM settlement point prices, ancillary-service clearing prices | `data/ercot/` |
+| Alibaba PAI GPU cluster trace (2020) | workload heat residuals of the main replay | `data/traces/alibaba2020/` |
+| AcmeTrace, Seren cluster (2023) | measured GPU-server power for the second workload | `data/traces/acme2023_seren/` |
+| Google Borg trace (2019, cell a) | a second residual record for the volatility sweep | `data/traces/google2019a/` |
+| IEM ASOS archive and Open-Meteo previous-runs API | dew-point observations and archived day-ahead forecasts, four sites | `data/weather/` |
+| ERCOT public market reports | day-ahead and real-time settlement point prices, ancillary-service clearing prices, 2023–2026 | `data/ercot/` |
 
-Acquisition scripts:
+## The eleven construction variables
 
-```
-python experiments/preprocess_alibaba_trace.py      # workload
-python experiments/fetch_ercot_prices.py            # prices
-python experiments/fetch_nwp_dew.py                 # Houston forecast residuals
-python experiments/fetch_multiclimate_dew.py        # all four sites, forecasts
-python experiments/fetch_multiclimate_asos.py       # all four sites, observations
-python experiments/build_jobaware_forecast.py       # job-aware day-ahead forecast
-```
-
-## Reproducing the manuscript
-
-One configuration produces every reported number.
-
-```
-export ENCORE_CALIB=aci ENCORE_EXACT_ROWS=1 ENCORE_GAMMA_SEL=0.2 ENCORE_NBLOCKS=6
-export ENCORE_LOWER_FACE=1 ENCORE_SUBSTEPS=4 ENCORE_DEW_SET=8.0
-export ENCORE_PRICE_MODE=causal
-bash experiments/run_final.sh
-```
-
-Each variable names one modelling choice, and each can be turned off on its own,
-so what it contributes is measurable rather than asserted.
-
-| Variable | What it selects | Turning it off |
+| Variable | Reported value | What it selects |
 |---|---|---|
-| `ENCORE_CALIB` | conformal construction: `knn`, `mondrian`, `aci`, `aci_raw` | `knn` is the first submission's |
-| `ENCORE_EXACT_ROWS` | per-row support tightening in place of summed componentwise margins | `0` |
-| `ENCORE_GAMMA_SEL` | step size of the committed-hour selection offset | `0.0` |
-| `ENCORE_NBLOCKS` | hour-of-day strata | `1` pools all hours |
-| `ENCORE_LOWER_FACE` | the two downward faces of the disturbance set | `0` pins the set at zero from below |
-| `ENCORE_SUBSTEPS` | rows holding the temperature limits between control samples | `0` bounds the samples only |
-| `ENCORE_CT_ALLOWANCE_K` | continuous-time allowance on those limits [K] | `0` |
-| `ENCORE_DEW_SET` | hall dew-point setpoint [degC] | a large value leaves the hall at the outdoor dew point |
-| `ENCORE_PRICE_MODE` | prices the offering rule may read, `causal` or `perfect` | `perfect` hands it the delivery day's own prices |
+| `ENCORE_CALIB` | `aci` | conformal construction (`knn`, `mondrian`, `aci`) |
+| `ENCORE_GAMMA_SEL` | `0.2` | step size of the committed-hour selection offset |
+| `ENCORE_NBLOCKS` | `6` | hour-of-day strata of four hours |
+| `ENCORE_EXACT_ROWS` | `1` | per-row support tightening |
+| `ENCORE_LOWER_FACE` | `1` | the two downward faces of the disturbance set |
+| `ENCORE_SUBSTEPS` | `4` | rows holding the temperature limits between control samples |
+| `ENCORE_CT_ALLOWANCE_K` | `0.05` | continuous-time allowance on those limits [K] |
+| `ENCORE_DEW_SET` | `8.0` | hall dew-point setpoint [°C] |
+| `ENCORE_PRICE_MODE` | `causal` | prices the offering rule reads |
+| `ENCORE_PRICE_SCALE` | `1.0` | multiplier on every market price |
+| `ENCORE_BACKOFF` | `1.0` | fraction of the certified envelope an offer may reach |
 
-Setting `ENCORE_CALIB=knn ENCORE_EXACT_ROWS=0 ENCORE_LOWER_FACE=0
-ENCORE_SUBSTEPS=0 ENCORE_CT_ALLOWANCE_K=0 ENCORE_DEW_SET=99
-ENCORE_PRICE_MODE=perfect` reproduces the behaviour of the first submission,
-which is why the earlier arms remain runnable and their outputs keep their own
-filenames.
-
-Outputs carry the configuration in their names, so runs coexist rather than
-overwrite. A run under the configuration above writes `*_aci_sel.*`.
-
-## Tests
-
-```
-python -m pytest -q
-```
-
-The suite proves rather than asserts in the places where that is possible. The
-row-support margins are checked against an explicit linear program over eight row
-shapes, the conformal sets are checked for partition independence and for the
-documented behaviour when the requested rank does not exist, and the rainflow
-counter is checked against the ASTM E1049 worked example and against the
-invariant that a repeating history must count its full peak-to-valley swing.
-Both adaptive recursions are pinned to the projected identity their propositions
-telescope, per stratum and on the day-level path the replay actually drives, so
-the residual each bound carries is a recorded quantity rather than an assumed
-one. A further gate reads every artifact the manuscript quotes against the code
-that writes it and fails on any that predates its own dependencies.
+Variables that define a revision experiment: `ENCORE_ALL_WEEKS` and
+`ENCORE_MARKET_YEAR` (full-year replays), `ENCORE_PERIOD` (a date window),
+`ENCORE_D_MIN`, `ENCORE_P_ACT`, `ENCORE_RESP_CAP` and `ENCORE_ACT_CALENDAR` (the
+one-hour ECRS product, its call model and the response limit),
+`ENCORE_PRICE_MODE=perfect|noise10|noise25|noise50|persist` (price information
+sets), `ENCORE_PRICE_SCALE` (price level), `ENCORE_C_TANK_MJK` and
+`ENCORE_TANK_KEEP_GAIN` (chilled-water tank), `ENCORE_CONFIGS` (which workload
+and forecast), and `ENCORE_SEEDS` / `ENCORE_SEED_SET` (seed count and seed sets).
 
 ## What produces what
 
-Table and figure numbers refer to the manuscript. Scripts are under
-`experiments/`.
+Numbers refer to the revised manuscript (Table, Fig.) and its Supplementary
+Material (Table S, Fig. S). Scripts are under `experiments/`.
 
 | Paper object | Script | Result files |
 |---|---|---|
-| Fig. 4, exact deliverable-set slices | `phase2_envelope_geometry.py` | `results/phase2/` |
-| Fig. 5, offer against product duration | `phase1_duration.py`, `paper_ae_figures.py` | `results/phase1/` |
-| Fig. 6, envelope on measured records | `phase6_F1_context.py` | `results/phase6/F1_*` |
-| Table 4, plant parameters | `config/plant.yaml`, calibrated by `phase0_supply_sweep.py` | `results/phase0/` |
-| Table 5, dehumidification trade-off | `phase15_humidity.py` | `results/phase15/` |
-| Fig. 7, weekly market value | `phase6_F2_table.py`, `paper_ae_figures.py` | `results/phase6/metrics_20seed_*` |
-| Table 6, closed-loop market performance | `phase6_F2_table.py`, `main_baseline_runs.py` | `results/phase6/main_table_*`, `mainline_b7b8_*` |
-| Fig. 8, value against excursion | `phase6_F2_table.py` | `results/phase6/F2_portfolio_*` |
-| Fig. 9, closed-loop traces | `phase4_one_day.py` | `results/phase4/` |
-| Table 7, premise accounting | `phase6_F2_table.py` | `results/phase6/certificate_validity_*` |
-| Table 8, joint risk-budget grid | `phase16_risk_pareto.py` | `results/phase16/risk_pareto_*` |
-| Table 9, premise-enforced settlement | `phase14_premise_enforced.py` | `results/phase14/` |
-| Table 10, adversarial stress days | `phase6_stress.py` | `results/phase6/stress_*` |
-| Table 11, component ablations | `paper_revision_experiments.py` | `results/phase6/revision_ablation_*` |
-| Table 12, envelope-level sensitivity | `paper_revision_experiments.py` | `results/phase6/revision_sensitivity_*` |
-| Table 13, product-duration sweep | `phase11_duration_revenue.py` | `results/phase11/` |
-| Table 14, conformal coverage | `phase12_stratified_coverage.py` | `results/phase12/` |
-| Table 15, four climates | `phase17_multiclimate.py` | `results/phase17/` |
-| Table 16, workload volatility | `phase20_scale_volatility.py` | `results/phase20/volatility_sweep_*` |
-| Campus scale, in the same section | `phase20_scale_volatility.py` | `results/phase20/portfolio_scale_*` |
-| Table 17, lifetime accounting | `phase19_lifetime.py` | `results/phase19/` |
-| Table 18, four offer rules head to head | `phase18_r26_baselines.py` | `results/phase18/` |
-| Fig. 10, degradation-cost supply curve | `phase6_F3_cdeg.py` | `results/phase6/F3_cdeg_*` |
-| Actuator realizability check, and the pump draw the meter books | `phase15b_realization.py` | `results/phase15b/` |
-| Size and runtime of the activation-time solve | `phase16b_activation_lp.py` | `results/phase6/activation_lp_timing.json` |
-| What the intra-step rows buy, on the envelope's own boundary | `phase2b_intrastep.py` | `results/phase2/intrastep_ablation.json` |
-| Drift between the fit and the held-out block | `phase12b_block_drift.py` | `results/phase12/block_drift.json` |
-| Calibration records a stratum holds, and the counts a level needs | `phase12c_calibration_sizes.py` | `results/phase12/calibration_sizes.json` |
-| Plant-model validation | `phase10_model_validation.py` | `results/phase10/` |
-| Time-step refinement of the reported peak | `phase21_time_resolution.py` | `results/phase21/` |
-| Price-level sweep | `phase22_price_scale.py`, over `phase6_F2_table.py` runs at `ENCORE_PRICE_SCALE` | `results/phase22/` |
-| Day-ahead price forecast used by the offering rule | `src/encore/data/price_forecast.py` | selected on 2023, see the module |
-| Every figure the manuscript includes | `paper_figures.py` (day trace, duration sweep), `paper_ae_figures.py` (the rest) | `results/phase6/`, `paper_apen/figs/` |
+| Fig. 4, one week of the measured inputs | `rev_figB_inputs.py` | inputs under `data/`; figure in the manuscript source |
+| Table 5, plant parameters | `config/plant.yaml`, calibrated by `phase0_supply_sweep.py` | `results/phase0/` |
+| Fig. 6, exact deliverable-set slices | `phase2_envelope_geometry.py`, `rev_envelope_nominal.py`, `paper_ae_figures.py` | `results/phase2/`, `results/revision_r1/figs/envelope_nominal.json` |
+| Fig. 7, offer against product duration | `phase1_duration.py`, `paper_ae_figures.py` | `results/phase1/` |
+| Fig. 8, envelope on measured records | `phase6_F1_context.py`, `rev_E9_envelope_marker.py`, `paper_ae_figures.py` | `results/phase6/F1_*`, `results/revision_r1/E9/` |
+| Table 7, dehumidification trade-off | `phase15_humidity.py`, `phase26_drying_economics.py` | `results/phase15/` |
+| Table 8, closed-loop market performance | `phase6_F2_table.py`, `main_baseline_runs.py`, `rev_table7.py` | `results/phase6/metrics_20seed_*`, `main_table_*`, `mainline_b7b8_*` |
+| Fig. 9, weekly market value | `phase6_F2_table.py`, `paper_ae_figures.py` | `results/phase6/metrics_20seed_*` |
+| Fig. 10, value against hotspot excursion | `phase6_F2_table.py`, `paper_ae_figures.py` | `results/phase6/F2_portfolio_*` |
+| Fig. 11, the replay's highest-value day | `paper_ae_figures.py` | `results/revision_r1/figs/day_trace_summary.json` |
+| Table 9, the two clauses on held-out hours | `phase6_F2_table.py`, `phase14_premise_enforced.py` | `results/phase6/obligations_*`, `certificate_validity_*`, `results/phase14/` |
+| Break-even costs (Section 6.3) | `rev_E5_breakeven.py`, `rev_E5_pricescale.py`, `rev_E12_breakeven.py` | `results/revision_r1/E5/`, `results/revision_r1/E1/e12_breakeven.csv` |
+| Table 10, the replays of 2024 and 2025 | `run_revision.sh E1`, `E2`; `rev_E12_summary.py`, `rev_E12_table.py`, `rev_E12_start_err.py`, `rev_E12_modeA.py` | `results/revision_r1/E1/`, `E2/` |
+| Table 11, price information sets | `run_revision.sh E4`; `rev_E4_gate.py`, `rev_E4_summary.py` | `results/revision_r1/E4/` |
+| Table 12, the one-hour product under ECRS rules | `run_revision.sh E3`; `rev_E3_summary.py`, `rev_E3_pooled.py`, `rev_E3_minoffer.py`, `rev_E3_table.py` | `results/revision_r1/E3/` |
+| Fig. 12, risk levels | `run_revision.sh E6` (`phase16_risk_pareto.py` at 20 seeds); `rev_E6_collect.py`, `rev_fig_risklevels.py` | `results/revision_r1/E6/` |
+| Second workload trace, Seren 2023 (Section 6.6) | `preprocess_acme_seren.py`; `run_revision.sh E9`; `rev_E9_summary.py`, `rev_E9_table.py` | `results/revision_r1/E9/` |
+| Table S1, populations behind each headline result | the experiments it lists | as listed in the table |
+| Table S2, premise-enforced operation | `phase14_premise_enforced.py` | `results/phase14/` |
+| Table S3, conformal coverage | `phase12_stratified_coverage.py` | `results/phase12/` |
+| Table S4, selection offsets and clips | `phase6_F2_table.py`, `phase31_sweep_tables.py` | `results/phase6/certificate_validity_*` |
+| Table S5, premise accounting | `phase6_F2_table.py` | `results/phase6/obligations_*` |
+| Table S6, settlement decomposition | `phase28_decomposition.py` | `results/phase6/metrics_20seed_*` |
+| Table S7, risk-budget grid | `run_revision.sh E6`; `phase30_pareto_table.py` | `results/revision_r1/E6/`, `results/phase16/` |
+| Table S8, adversarial stress days | `phase6_stress.py` | `results/phase6/stress_*` |
+| Tables S9 and S10, ablations and envelope sensitivity | `paper_revision_experiments.py` | `results/phase6/revision_ablation_*`, `revision_sensitivity_*` |
+| Tables S11 and S12, chilled-water tank | `run_revision.sh E7`; `rev_E7_cold_storage.py`, `rev_E7_diag.py` | `results/revision_r1/E7/` |
+| Table S13, identification range | `phase24_param_robust.py` | `results/phase24/` |
+| Table S14, plant limits | `phase23_plant_limits.py` | `results/phase23/` |
+| Table S15, product duration | `phase11_duration_revenue.py` | `results/phase11/` |
+| Table S16, four climates | `phase17_multiclimate.py` | `results/phase17/` |
+| Table S17, workload volatility and campus scale | `phase20_scale_volatility.py` | `results/phase20/` |
+| Table S18, price level (20 seeds) | `run_reported.sh` (price-level block), `phase22_price_scale.py`, `rev_E5_pricescale.py` | `results/phase22/`, `results/phase6/*_px*`, `results/revision_r1/E8/` |
+| Table S19, workload traces | `run_revision.sh E9`; `rev_E9_table.py` | `results/revision_r1/E9/` |
+| Table S20, lifetime accounting | `phase19_lifetime.py` | `results/phase19/` |
+| Fig. S1, degradation-cost supply curve | `phase6_F3_cdeg.py`, `paper_ae_figures.py` | `results/phase6/F3_cdeg_*` |
+| Table S21, four offer rules | `phase18_r26_baselines.py`, `phase29_r26_table.py` | `results/phase18/` |
+| No-dehumidification hall at 20 seeds | `run_revision.sh E8` | `results/revision_r1/E8/` |
+| Reproduction of the submitted replay | `run_E0.sh` | `results/revision_r1/E0/` |
+| Day-ahead price forecast of the offering rule | `src/encore/data/price_forecast.py` | selected on 2023, see the module |
 
 ## Library layout
 
@@ -169,13 +147,13 @@ Table and figure numbers refer to the manuscript. Scripts are under
 src/encore/
   envelope/     deliverable-set geometry, exact reachability, support functions
   tighten/      conformal calibration (k-NN, Mondrian, adaptive), tube margins
-  market/       offering problem, settlement, baselines (DRO, two-stage stochastic)
+  market/       offering problem, settlement, baselines
   plant/        thermal dynamics, psychrometrics, power maps, cyclic fatigue
   control/      certified fallback policy and the max-offer solve
-  data/         loaders for the three public sources, residual pools
+  data/         loaders for the public sources, residual pools, price forecasts
   utils/        provenance manifests, statistics, plotting style
 ```
 
-Every result directory carries a `provenance_*.json` written at run time with the
-git hash, the configuration hash, the seed, and the library versions the numbers
-were produced under.
+Every result directory carries `provenance_*.json` manifests written at run time
+with the git hash, the configuration hash, the seed and the library versions the
+numbers were produced under.

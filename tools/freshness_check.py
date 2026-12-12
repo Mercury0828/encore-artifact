@@ -36,6 +36,24 @@ EXPS = REPO / "experiments"
 
 # Artifacts whose producing experiment does not share their results directory.
 PRODUCER_OVERRIDE = {
+    # Owner D22 (2026-12-12). The price-level collector reads certificate files by
+    # their prefix and writes none of them; these two come off the main replay.
+    "results/phase6/certificate_validity_jobaware_eps03_aci_sel.json":
+        ("phase6_F2_table.py",),
+    "results/phase6/certificate_validity_jobaware_eps03_aci_sel_ps0p56_s5.json":
+        ("phase6_F2_table.py",),
+    # E4 ledgers collected from the replay runs (rev_collect copies phase6 outputs).
+    "results/revision_r1/E4/metrics_20seed_jobaware_eps03_aci_sel.csv":
+        ("phase6_F2_table.py", "rev_collect.py"),
+    "results/revision_r1/E4/metrics_20seed_jobaware_eps03_aci_sel_persistpx.csv":
+        ("phase6_F2_table.py", "rev_collect.py"),
+    # Break-even per price level (E5 add-on, read at 20 seeds since the E8 amendment).
+    "results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv":
+        ("rev_E5_pricescale.py",),
+    # E1/E2 start-error ledger (registered amendment of 2026-12-11): the premise
+    # classification is written by the analysis script from the hooked re-run.
+    "results/revision_r1/E1/e12_modeA.csv": ("rev_E12_modeA.py",),
+    "results/revision_r1/E2/e12_modeA.csv": ("rev_E12_modeA.py",),
     "results/phase6/activation_lp_timing.json": ("phase16b_activation_lp.py",),
     # Two scripts write files whose names begin `certificate_validity`, and a
     # prefix cannot tell them apart. The full-year variant comes off the main
@@ -44,6 +62,19 @@ PRODUCER_OVERRIDE = {
         ("phase6_F2_table.py",),
     "results/phase6/main_table_jobaware_eps03_aci_sel_yr_s5.csv":
         ("phase6_F2_table.py",),
+    # The revision's summaries sit one directory deeper (results/revision_r1/E<n>/),
+    # which the directory-and-name attribution below does not reach.
+    "results/revision_r1/E1/e12_breakeven.csv": ("rev_E12_breakeven.py",),
+    "results/revision_r1/E1/e1_annual.csv": ("rev_E12_summary.py",),
+    "results/revision_r1/E1/e1_quarters.csv": ("rev_E12_summary.py",),
+    "results/revision_r1/E2/e2_annual.csv": ("rev_E12_summary.py",),
+    "results/revision_r1/E3/e3_summary.csv": ("rev_E3_summary.py",),
+    "results/revision_r1/E3/e3_exposure.csv": ("rev_E3_summary.py",),
+    "results/revision_r1/E3/e3_minoffer.csv": ("rev_E3_minoffer.py",),
+    "results/revision_r1/E3/e3_pooled.csv": ("rev_E3_pooled.py",),
+    "results/revision_r1/E9/e9_summary.csv": ("rev_E9_summary.py",),
+    "results/revision_r1/figs/day_trace_summary.json": ("paper_ae_figures.py",),
+    "results/revision_r1/figs/envelope_nominal.json": ("rev_envelope_nominal.py",),
 }
 
 # Changes that cannot move a reported number, with the reason each is here.
@@ -69,7 +100,36 @@ EXEMPT = {
     "experiments/phase6_F2_table.py":
         "adds the two projection records to the certificate it already wrote; "
         "the replay, the offering, and the certificate assertions are "
-        "unchanged",
+        "unchanged; revision r1 adds knobs (call model, duration, deployment "
+        "cap, tank, seed set, period, year, extra outputs) whose defaults leave "
+        "every reported run unchanged (E0 regression; split = unsplit to 5.7e-14)",
+    # Revision r1 (APEN-D-26-20356). Each change below is off by default or adds
+    # inputs under new names; the E0 regression reproduces the submitted
+    # headline table bit-for-bit with all of them present.
+    "src/encore/control/fallback.py":
+        "adds an optional cooling-power floor (p_floor_W, default None) used only "
+        "under ENCORE_RESP_CAP; with the default the simulated hour is unchanged",
+    "src/encore/market/dayrun.py":
+        "passes the ECRS deployment floor when ENCORE_RESP_CAP > 0 (default 0); "
+        "with the default the day is simulated exactly as before",
+    "src/encore/data/loaders.py":
+        "reads the 2025-2026 price and weather files for delivery dates from 2025 "
+        "on; dates in 2023-2024 read the submission's files unchanged (E4's causal "
+        "run reproduces E0 bit-for-bit)",
+    "src/encore/data/residuals.py":
+        "adds the acme_seren and paitrim traces under new names; the existing "
+        "traces and their residuals are unchanged",
+    "src/encore/data/price_forecast.py":
+        "adds information modes (noise10/25/50, persist) under new names; the "
+        "causal and perfect modes are unchanged",
+    "experiments/phase16_risk_pareto.py":
+        "a run restricted to part of the grid carries the grid in its file name; "
+        "the default full grid keeps its name and its numbers",
+    "experiments/rev_E5_breakeven.py": "reads results/phase6 ledgers and writes only under results/revision_r1/E5",
+    "experiments/rev_E5_pricescale.py": "reads results/phase6 ledgers and writes only under results/revision_r1/E5",
+    "experiments/rev_collect.py": "copies finished outputs into results/revision_r1 and summarizes them; it never writes results/phase6",
+    "experiments/rev_table7.py": "reads results/phase6 ledgers and writes only under results/revision_r1",
+    "experiments/rev_E6_collect.py": "reads the risk-grid points and writes only under results/revision_r1/E6",
 }
 
 CONFIG = [p for p in (REPO / "config").glob("*.yaml")]

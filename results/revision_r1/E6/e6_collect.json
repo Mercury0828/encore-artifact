@@ -1,0 +1,52 @@
+{
+ "source_dir": "E:\\Project-git\\_worktrees\\encore-revA\\results\\phase16",
+ "points": [
+  [
+   0.01,
+   0.1
+  ],
+  [
+   0.01,
+   0.3
+  ],
+  [
+   0.01,
+   0.5
+  ],
+  [
+   0.05,
+   0.1
+  ],
+  [
+   0.05,
+   0.3
+  ],
+  [
+   0.05,
+   0.5
+  ],
+  [
+   0.1,
+   0.3
+  ],
+  [
+   0.1,
+   0.5
+  ],
+  [
+   0.01,
+   0.05
+  ]
+ ],
+ "sha256_lf": {
+  "risk_pareto_aci_sel_es0p01_ed0p1.csv": "35ca8d3ab8fb3d5141f6da729336512160d5aee02f8cb84143fd757f1eff0580",
+  "risk_pareto_aci_sel_es0p01_ed0p3.csv": "21cba10287384698550cec380752628c2a29b7c799e11ec0151278f897bb44be",
+  "risk_pareto_aci_sel_es0p01_ed0p5.csv": "a5e03b43785095556876293f14bef9e0ff00f8248a58e97927580d2cbf6c16ee",
+  "risk_pareto_aci_sel_es0p05_ed0p1.csv": "ed0f374d08073a42b8327c0f4fc4b23e5ce208a8a8690b082cede2aa25a8972d",
+  "risk_pareto_aci_sel_es0p05_ed0p3.csv": "2792d13bf72bf9308f5baa1c31d6a6d3329e4fe76b3ef3375241858494d3f69b",
+  "risk_pareto_aci_sel_es0p05_ed0p5.csv": "1e70fb8cd9cfc64ea4c3d3683548621d85917b37397fa10ea7c0e0a6c593198b",
+  "risk_pareto_aci_sel_es0p1_ed0p3.csv": "f32c2e21021fecd9952393b7b4d7d05753fe266f88fc7c38418f0eb8ea257fe4",
+  "risk_pareto_aci_sel_es0p1_ed0p5.csv": "08a745af573005db4576edab81ae3116d5bb7d0304f3abaacb259fa0c2c2d867",
+  "risk_pareto_aci_sel_es0p01_ed0p05.csv": "916730249114676e09cb0d32f02ca1c1ddbc54b6b24a801668271cea7df08241"
+ }
+}

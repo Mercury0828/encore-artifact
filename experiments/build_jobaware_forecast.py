@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -172,6 +173,18 @@ def main():
         m = fit_mask & (hod == h)
         clim[h] = float(P_actual[m].mean())
     resid_clim = P_actual - clim[hod]
+
+    # ENCORE_JOBAWARE_SERIES=<csv> (revision r1, Fig. 4(a)): write the 5-minute hall
+    # load and the day-ahead forecast this script computes, on its own time axis, and
+    # stop before anything the replay reads is rewritten.
+    series_out = os.environ.get("ENCORE_JOBAWARE_SERIES", "").strip()
+    if series_out:
+        pd.DataFrame({"t_s": t_s, "day": day, "hod": hod,
+                      "load_kW": P_actual / 1e3, "forecast_kW": forecast / 1e3,
+                      "block": np.where(day < fit_days, "fit", "eval")}).to_csv(
+            series_out, index=False)
+        print("series written to", series_out)
+        return
 
     # package per-hour residual vectors, both forecasts on one index set
     vecs, vecs_clim, hods, days_, blocks = [], [], [], [], []

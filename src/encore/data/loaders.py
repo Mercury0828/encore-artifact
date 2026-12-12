@@ -25,23 +25,33 @@ def f_to_c(f):
 PRICE_SCALE = float(os.environ.get("ENCORE_PRICE_SCALE", "1.0"))
 
 
+# Data eras. The submission's files cover 2023-2024; the revision (E2, E3-B) adds
+# files fetched for 2025-2026 under the same schema. A delivery date reads the
+# era it falls in, so every 2023-2024 date reads exactly the files it always did.
+ERAS = ("2023_2024", "2025_2026")
+
+
+def era(date: str) -> str:
+    return "2025_2026" if date >= "2025-01-01" else "2023_2024"
+
+
 def load_day_prices(date: str) -> dict:
     """Hourly DAM SPP, hourly ECRS MCPC (pi^cap proxy), 15-min RTM SPP for one local day.
 
     Returns dict with 'dam_hourly' (24,), 'pi_cap_hourly' (24,), 'rtm_15min' (96,)
     in $/MWh ($/MW-h for capacity).
     """
-    dam = pd.read_csv(ERCOT / "dam_spp_hb_houston_2023_2024.csv")
+    dam = pd.read_csv(ERCOT / f"dam_spp_hb_houston_{era(date)}.csv")
     dam["local"] = pd.to_datetime(dam["Interval Start"], utc=True).dt.tz_convert("US/Central")
     d = dam[dam["local"].dt.strftime("%Y-%m-%d") == date]
     dam_hourly = d.sort_values("local")["SPP"].to_numpy()
 
-    rtm = pd.read_csv(ERCOT / "rtm_spp_hb_houston_2023_2024.csv")
+    rtm = pd.read_csv(ERCOT / f"rtm_spp_hb_houston_{era(date)}.csv")
     rtm["local"] = pd.to_datetime(rtm["Interval Start"], utc=True).dt.tz_convert("US/Central")
     r = rtm[rtm["local"].dt.strftime("%Y-%m-%d") == date]
     rtm_15 = r.sort_values("local")["SPP"].to_numpy()
 
-    asd = pd.read_csv(ERCOT / "as_mcpc_2023_2024.csv")
+    asd = pd.read_csv(ERCOT / f"as_mcpc_{era(date)}.csv")
     asd = asd[pd.to_datetime(asd["Delivery Date"]).dt.strftime("%Y-%m-%d") == date]
     asd = asd.sort_values("Hour Ending")
     pi_cap = asd["ECRS"].to_numpy(dtype=float)
@@ -77,6 +87,8 @@ def load_day_weather(date: str, site: str = "kiah") -> dict:
     if site not in SITES:
         raise ValueError(f"site must be one of {tuple(SITES)}, got {site!r}")
     obs_file, fc_file, tz = SITES[site]
+    if site == "kiah" and era(date) == "2025_2026":
+        obs_file, fc_file = "kiah_asos_2025_2026.csv", "kiah_dew_forecast_2025_2026.csv"
     w = pd.read_csv(WEATHER / obs_file, parse_dates=["valid"])
     w["local"] = w["valid"].dt.tz_localize("UTC").dt.tz_convert(tz)
     d = w[w["local"].dt.strftime("%Y-%m-%d") == date].sort_values("local")

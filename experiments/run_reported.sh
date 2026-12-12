@@ -59,9 +59,11 @@ if [ "$WHAT" = "all" ] || [ "$WHAT" = "robustness" ]; then
   python experiments/phase20_scale_volatility.py
   python experiments/phase19_lifetime.py
 
-  say "price level (Table 18) -- five replays, then the collector"
+  say "price level (Table 18) -- four scaled replays at 20 seeds, then the collector"
+  # 20 seeds since the revision (E8 amendment 2026-12-12, owner D22); the submitted
+  # five-seed table is ENCORE_SEEDS=5 here and ENCORE_PXS_SEEDS=5 for the collector.
   for s in 0.25 0.5 2 4; do
-    ENCORE_PRICE_SCALE="$s" ENCORE_SEEDS=5 python experiments/phase6_F2_table.py
+    ENCORE_PRICE_SCALE="$s" python experiments/phase6_F2_table.py
   done
   python experiments/phase22_price_scale.py
 

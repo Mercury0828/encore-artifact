@@ -1,0 +1,9 @@
+week,date,seed,hour,called_committed,warm_start,start_err_K,in_safe_set,max_excursion_K,premise
+y21-may,2024-05-24,13,20,False,False,,False,0.8307268800142111,uncalled
+y24-jun,2024-06-14,13,20,True,False,3.37451495940703,False,0.1009912830334656,mode_b
+y05-jan,2024-01-29,17,8,True,False,2.327480030337369,False,0.5205725107753949,mode_b
+y03-jan,2024-01-17,19,8,True,True,14.561097137400346,False,0.2086492364374805,neither
+y05-jan,2024-01-29,19,8,True,True,18.876535899032824,False,0.209563495259033,neither
+y14-apr,2024-04-04,19,7,True,True,0.6461232310781853,False,0.339611963044689,mode_a
+y03-jan,2024-01-18,2,8,False,False,,True,0.6175727148982872,uncalled
+y04-jan,2024-01-28,2,8,False,False,,False,0.6035425384049233,uncalled

@@ -12,6 +12,13 @@ import numpy as np
 import pytest
 
 from encore.data import price_forecast as pf
+from encore.data.loaders import ERCOT
+
+# These tests read the public ERCOT price record, which is not redistributed with
+# the code; without it they are skipped (data/README.md says where it comes from).
+pytestmark = pytest.mark.skipif(
+    not (ERCOT / "as_mcpc_2023_2024.csv").exists(),
+    reason="needs the ERCOT price record under data/ercot/")
 
 
 def _shift(date: str, days: int) -> str:

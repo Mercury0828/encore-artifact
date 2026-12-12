@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-12-11T06:05:58.772201+00:00",
+  "git_hash": "de0ea534fea104912d6731ce0ad9bff78dc1658b",
+  "git_dirty": [],
+  "config_path": "E:\\Project-git\\_worktrees\\encore-revA\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "construction": {
+    "ENCORE_CALIB": "aci",
+    "ENCORE_EXACT_ROWS": "1",
+    "ENCORE_GAMMA_SEL": "0.2",
+    "ENCORE_NBLOCKS": "6",
+    "ENCORE_LOWER_FACE": "1",
+    "ENCORE_SUBSTEPS": "4",
+    "ENCORE_CT_ALLOWANCE_K": "0.05",
+    "ENCORE_DEW_SET": "8.0",
+    "ENCORE_PRICE_MODE": "causal",
+    "ENCORE_PRICE_SCALE": "1.0",
+    "ENCORE_BACKOFF": "1.0",
+    "ENCORE_EPS_START": "0.0",
+    "ENCORE_REJ_FLOOR": "0.0",
+    "ENCORE_PREMISE_ENFORCE": "0.0",
+    "ENCORE_NEST_PROJECT": "1"
+  },
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase6_F2_table",
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "configs": [
+    [
+      "alibaba_jobaware",
+      1.0,
+      "jobaware_eps03",
+      0.3
+    ]
+  ],
+  "n_states": 3,
+  "certificate_validity": {
+    "jobaware_eps03": {
+      "eps": 0.3,
+      "n_obligations": 199,
+      "n_warm_starts": 55,
+      "cap_binding_hours": 1,
+      "n_failures_total": 18,
+      "failures_by_cause": {
+        "warm_start": 16,
+        "out_of_box": 2,
+        "clean_in_box": 0
+      },
+      "cold_start_failure_rate": 0.013888888888888888,
+      "cold_start_ci95": [
+        0.0016864569406176608,
+        0.049269461995261644
+      ],
+      "cold_start_ci95_by_trace_day": [
+        0.0,
+        0.048
+      ],
+      "n_trace_days": 16,
+      "overall_failure_rate": 0.09045226130653267,
+      "safety": {
+        "episodes_total": 1,
+        "episodes_in_safe_box": 0,
+        "episode_max_K": 0.29651360585205566,
+        "eps_safe": 0.05,
+        "day_seeds": 1400,
+        "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+      },
+      "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+      "source": "alibaba_jobaware",
+      "scale": 1.0,
+      "label": "jobaware_eps03",
+      "n_states": 3,
+      "offset": {
+        "delivery": {
+          "steps": 814,
+          "saturated_hi": 45,
+          "saturated_lo": 219,
+          "max_delta": 0.6,
+          "excess_hi": 4.880000000000003,
+          "excess_lo": 19.7,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 10.159999999999998,
+          "misses": 436,
+          "committed_hours": 1531,
+          "rate_slack": 0.04911822338340954,
+          "rate_slack_loose": 0.05512736773350752,
+          "miss_rate": 0.2847811887655127
+        },
+        "safety": {
+          "steps": 814,
+          "saturated_hi": 0,
+          "saturated_lo": 592,
+          "max_delta": 0.44999999999999996,
+          "excess_hi": 0.0,
+          "excess_lo": 12.03000000000001,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 3.5199999999999982,
+          "misses": 34,
+          "committed_hours": 1531,
+          "rate_slack": 0.011495754408883077,
+          "rate_slack_loose": 0.039190071848465055,
+          "miss_rate": 0.022207707380796866
+        }
+      },
+      "level": {
+        "delivery": {
+          "steps": 8400,
+          "errs": 2243.0,
+          "saturated_hi": 271,
+          "saturated_lo": 0,
+          "clip_hi": 10.710000000000017,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -44.69000000000001,
+          "err_rate": 0.2670238095238095,
+          "rate_slack": -0.026601190476190483,
+          "rate_slack_loose": 0.14214285714285715
+        },
+        "safety": {
+          "steps": 8400,
+          "errs": 338.0,
+          "saturated_hi": 0,
+          "saturated_lo": 0,
+          "clip_hi": 0.0,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -16.400000000000045,
+          "err_rate": 0.04023809523809524,
+          "rate_slack": -0.00976190476190479,
+          "rate_slack_loose": 0.14214285714285715
+        }
+      }
+    }
+  },
+  "spacing": {
+    "days": 1540,
+    "disagreements": 105,
+    "value_gain_usd": 175.6306321308706
+  },
+  "nesting": {
+    "checked": 35280,
+    "violated": 6824,
+    "projected": 6824,
+    "worst_face_ratio": 4.269618859457058
+  },
+  "c_tank_MJ_per_K": 30.0
+}

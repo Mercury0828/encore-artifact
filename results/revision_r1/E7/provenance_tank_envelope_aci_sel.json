@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-11T04:31:49.834436+00:00",
+  "git_hash": "c80a4d6af48970e34357313934b5502f919d4397",
+  "git_dirty": [],
+  "config_path": "E:\\Project-git\\_worktrees\\encore-revC1\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "construction": {
+    "ENCORE_CALIB": "aci",
+    "ENCORE_EXACT_ROWS": "1",
+    "ENCORE_GAMMA_SEL": "0.2",
+    "ENCORE_NBLOCKS": "6",
+    "ENCORE_LOWER_FACE": "1",
+    "ENCORE_SUBSTEPS": "4",
+    "ENCORE_CT_ALLOWANCE_K": "0.05",
+    "ENCORE_DEW_SET": "8.0",
+    "ENCORE_PRICE_MODE": "causal",
+    "ENCORE_PRICE_SCALE": "1.0",
+    "ENCORE_BACKOFF": "1.0",
+    "ENCORE_EPS_START": "0.0",
+    "ENCORE_REJ_FLOOR": "0.0",
+    "ENCORE_PREMISE_ENFORCE": "0.0",
+    "ENCORE_NEST_PROJECT": "1"
+  },
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "rev_E7_cold_storage (revision E7, envelope level)",
+  "tanks_MJ_per_K": [
+    0.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "hour": 14,
+  "d_min": 30.0,
+  "e0_ball_K": 1.25,
+  "method": "Table S5 single-parameter sensitivity",
+  "dew_points_C": {
+    "dry": 12.0,
+    "set": 8.0,
+    "humid": 22.0
+  }
+}

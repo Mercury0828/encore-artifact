@@ -27,6 +27,9 @@ from ..plant.params import REPO_ROOT
 TRACES = {
     "borg": REPO_ROOT / "data" / "traces" / "google2019a" / "hall_profile_5min.csv",
     "alibaba": REPO_ROOT / "data" / "traces" / "alibaba2020" / "hall_profile_5min.csv",
+    # AcmeTrace Seren 2023 measured GPU-server input power (IPMI PSU_IN_SUM), scaled
+    # to the 1 MW hall; written by experiments/preprocess_acme_seren.py (revision E9).
+    "acme_seren": REPO_ROOT / "data" / "traces" / "acme2023_seren" / "hall_profile_5min.csv",
 }
 WEATHER = REPO_ROOT / "data" / "weather" / "kiah_asos_2023_2024.csv"
 DEW_FC = REPO_ROOT / "data" / "weather" / "kiah_dew_forecast_2024.csv"

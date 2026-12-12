@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-11T05:59:07.603338+00:00",
+  "git_hash": "de0ea534fea104912d6731ce0ad9bff78dc1658b",
+  "git_dirty": [],
+  "config_path": "E:\\Project-git\\_worktrees\\encore-revA\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "construction": {
+    "ENCORE_CALIB": "aci",
+    "ENCORE_EXACT_ROWS": "1",
+    "ENCORE_GAMMA_SEL": "0.2",
+    "ENCORE_NBLOCKS": "6",
+    "ENCORE_LOWER_FACE": "1",
+    "ENCORE_SUBSTEPS": "4",
+    "ENCORE_CT_ALLOWANCE_K": "0.05",
+    "ENCORE_DEW_SET": "8.0",
+    "ENCORE_PRICE_MODE": "causal",
+    "ENCORE_PRICE_SCALE": "1.0",
+    "ENCORE_BACKOFF": "1.0",
+    "ENCORE_EPS_START": "0.0",
+    "ENCORE_REJ_FLOOR": "0.0",
+    "ENCORE_PREMISE_ENFORCE": "0.0",
+    "ENCORE_NEST_PROJECT": "1"
+  },
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase16_risk_pareto",
+  "eps_safe_grid": [
+    0.05
+  ],
+  "eps_del_grid": [
+    0.5
+  ],
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "source": "alibaba_jobaware",
+  "calibration": "aci",
+  "n_blocks": 6,
+  "gamma_sel": 0.2,
+  "backoff": 1.0,
+  "exact_rows": "1",
+  "note": "eps_del <= eps_safe is skipped; the delivery set is nested inside the safety set by construction"
+}

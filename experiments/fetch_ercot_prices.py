@@ -20,6 +20,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 import io
 import json
+import os
 import urllib.request
 import zipfile
 
@@ -44,15 +45,36 @@ def fetch_as_mcpc(years) -> pd.DataFrame:
                                      headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=120) as r:
             zf = zipfile.ZipFile(io.BytesIO(r.read()))
-        with zf.open(zf.namelist()[0]) as f:
-            frames.append(pd.read_csv(f))
+        name = zf.namelist()[0]
+        if name.lower().endswith(".xlsx"):
+            # The current year is posted as a workbook whose table starts below a
+            # title block; the header row is the one that names the delivery date.
+            raw = pd.read_excel(io.BytesIO(zf.read(name)), header=None)
+            head = raw.index[raw.iloc[:, 0].astype(str).str.strip() == "Delivery Date"]
+            if len(head):
+                h = int(head[0])
+                df = raw.iloc[h + 1:].reset_index(drop=True)
+                df.columns = [str(c).strip() for c in raw.iloc[h]]
+            else:      # no header row: the column order of the annual CSV packages
+                df = raw.dropna(how="all").reset_index(drop=True)
+                df.columns = ["Delivery Date", "Hour Ending", "Repeated Hour Flag",
+                              "REGDN", "REGUP", "RRS", "NSPIN", "ECRS"][:df.shape[1]]
+            df = df[df["Delivery Date"].notna()]
+            frames.append(df)
+        else:
+            with zf.open(name) as f:
+                frames.append(pd.read_csv(f))
+    for f in frames:          # one package writes "REGUP ", another "REGUP"
+        f.columns = [str(c).strip() for c in f.columns]
     df = pd.concat(frames, ignore_index=True)
-    df.columns = [c.strip() for c in df.columns]
     return df
 
 OUT = REPO / "data" / "ercot"
-YEARS = (2023, 2024)
+# ENCORE_FETCH_YEARS (revision E2 / E3-B) fetches another pair of years into files
+# named after them; the default reproduces the submission's 2023-2024 files.
+YEARS = tuple(int(y) for y in os.environ.get("ENCORE_FETCH_YEARS", "2023,2024").split(","))
 HUB = "HB_HOUSTON"
+_TAG = "" if YEARS == (2023, 2024) else f"_{YEARS[0]}_{YEARS[-1]}"
 
 
 def main():
@@ -89,9 +111,9 @@ def main():
     info["as_note"] = "ECRS NaN before its 2023-06 launch (market fact)"
     print(f"wrote {as_path.name}: {len(as_df)} rows")
 
-    write_manifest(OUT / "provenance_ercot.json", seed=None,
+    write_manifest(OUT / f"provenance_ercot{_TAG}.json", seed=None,
                    extra={"experiment": "fetch_ercot_prices", **info})
-    (OUT / "summary.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+    (OUT / f"summary{_TAG}.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

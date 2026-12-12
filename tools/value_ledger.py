@@ -37,6 +37,34 @@ import numbers_check as nc                                    # noqa: E402
 # moved for its own claim and is simultaneously a live number of something else
 # in the same file, so the gate cannot tell them apart by value alone.
 EXEMPT: list[tuple[str, str, str]] = [
+    # Owner D22 (2026-12-12): values that moved to their 20-seed reading and that
+    # are also live numbers of other quantities in the same file (each occurrence
+    # checked by hand).
+    ("wear.det_tenweek", "3.48",
+     "3.48 in results.tex is the day-seed standard deviation of the battery's "
+     "shoulder-week value in Table tab:summary (-4.36 +/- 3.48)"),
+    ("price.scale_lo_committed", "39",
+     "39 in sweeps.tex is ENCORE's committed depth on the 51-day PAI profile "
+     "in the workload-trace table tab:seren (ENCORE (B4) & 2.30 & 39 & 122)"),
+    ("travel.price_q_lo", "39",
+     "39 in results.tex appears only inside other quantities (39.2 in the "
+     "kappa table, 39.07 as a standard deviation in Table tab:summary)"),
+    # Revision r1 (APEN-D-26-20356): two old short decimals collide with new live
+    # numbers in results.tex. Each was checked against every occurrence there.
+    ("lp.ms_median_results", "2.51",
+     "2.51 in results.tex is the mean 2025 ECRS price ($2.51/MWh) of the "
+     "full-year replay; the LP timing moved to the Supplementary Material"),
+    ("travel.negdays_20MW", "2.8",
+     "2.8 in results.tex is the shortfall rate at the strict delivery level "
+     "(2.8 to 18.4%) of the risk-level paragraph, not a loss-making share"),
+    # Precision moves recorded at the 2026-12-11 update (the prose now rounds; the
+    # value is unchanged). Checked against every occurrence in the file.
+    ("priced.base_committed", "122.2",
+     "122.2 is the same committed depth printed at one decimal in the kappa table "
+     "of sweeps.tex (its column precision); the prose rounds it to 122"),
+    ("replay.safety_max_K", "0.5",
+     "0.5 in results.tex is the delivery level eps_d = 0.5 of the risk-level "
+     "paragraph; the deepest in-set excursion is printed as 0.54"),
     # The obligation-centred drying charge used to leave market value at $7.45,
     # which is also the ten-week market value itself and appears throughout
     # results.tex as that. The gate cannot tell one $7.45 from another.

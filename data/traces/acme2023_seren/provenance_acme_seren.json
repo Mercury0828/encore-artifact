@@ -1,0 +1,140 @@
+{
+  "timestamp_utc": "2026-12-11T04:42:28.306133+00:00",
+  "git_hash": "16915fe185fb9ba4351cdffc1ba2fc78e70a8a2a",
+  "git_dirty": [
+    "experiments/phase6_F2_table.py",
+    "experiments/preprocess_acme_seren.py",
+    "experiments/rev_E5_breakeven.py",
+    "src/encore/data/price_forecast.py"
+  ],
+  "config_path": "E:\\Project-git\\ENvelope-Certified Offering and REcourse\\config\\plant.yaml",
+  "config_sha256": "ee76c5a5f4768b5cc993f92f6b8216dfb1df31c2bc2cf7b2662386fc6cb1bbb3",
+  "construction": {
+    "ENCORE_CALIB": "knn",
+    "ENCORE_EXACT_ROWS": "1",
+    "ENCORE_GAMMA_SEL": "0.0",
+    "ENCORE_NBLOCKS": "6",
+    "ENCORE_LOWER_FACE": "1",
+    "ENCORE_SUBSTEPS": "4",
+    "ENCORE_CT_ALLOWANCE_K": "0.05",
+    "ENCORE_DEW_SET": "8.0",
+    "ENCORE_PRICE_MODE": "causal",
+    "ENCORE_PRICE_SCALE": "1.0",
+    "ENCORE_BACKOFF": "1.0",
+    "ENCORE_EPS_START": "0.0",
+    "ENCORE_REJ_FLOOR": "0.0",
+    "ENCORE_PREMISE_ENFORCE": "0.0",
+    "ENCORE_NEST_PROJECT": "1"
+  },
+  "seed": 0,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "preprocess_acme_seren (revision E9)",
+  "source": "HuggingFace Qinghao/AcmeTrace, data/utilization/ipmi/",
+  "files": {
+    "GPU_AB_Power.csv": {
+      "sha256": "e8e0ccb31d357aab71c62ee2fe886f18ad5525e2feadb6830692f7b31a05fc32",
+      "rows": 2708675,
+      "bad_rows": 0,
+      "columns": [
+        "Time",
+        "PSU5_PIN",
+        "PSU6_PIN",
+        "PSU1_PIN",
+        "PSU2_PIN",
+        "PSU3_PIN",
+        "PSU4_PIN",
+        "Sys_Total_Power",
+        "CPU_Power",
+        "Memory_Power",
+        "node",
+        "PSU_IN_SUM"
+      ],
+      "sys_total_over_psu_in_sum": 0.9997116138017494
+    },
+    "GPU_C_Power.csv": {
+      "sha256": "642a75382ba54cd1e17605a579aa53f022b11898a4d4286f591fd0eb4c91687f",
+      "rows": 4174302,
+      "bad_rows": 0,
+      "columns": [
+        "Time",
+        "Sys_Total_Power",
+        "FAN_Total_Power",
+        "CPU_Power",
+        "Memory_Power",
+        "2U_Total_Power",
+        "HDD_Power",
+        "PSU1_Pin",
+        "PSU1_Pout",
+        "PSU2_Pin",
+        "PSU2_Pout",
+        "PSU3_Pin",
+        "PSU3_Pout",
+        "PSU4_Pin",
+        "PSU4_Pout",
+        "node",
+        "PSU_IN_SUM",
+        "PSU_OUT_SUM"
+      ],
+      "sys_total_over_psu_in_sum": 0.9976791150495952
+    }
+  },
+  "power_column": "PSU_IN_SUM",
+  "clock": "UTC+8 local",
+  "days": [
+    "2023-05-16",
+    "2023-08-08"
+  ],
+  "stats": {
+    "windows": 23616,
+    "days": 82,
+    "first_kept_day": "2023-05-16",
+    "last_kept_day": "2023-08-08",
+    "dropped_days": [
+      "2023-06-16",
+      "2023-06-17",
+      "2023-07-12"
+    ],
+    "interpolated_bins": 0,
+    "missing_runs": [
+      [
+        "2023-06-16 04:00:00",
+        "2023-06-16 04:15:00",
+        4,
+        0,
+        268
+      ],
+      [
+        "2023-06-16 22:00:00",
+        "2023-06-17 00:40:00",
+        33,
+        0,
+        4
+      ],
+      [
+        "2023-07-12 00:00:00",
+        "2023-07-12 23:55:00",
+        288,
+        0,
+        59
+      ]
+    ],
+    "interpolated_runs": [],
+    "nodes": 283,
+    "coverage_rule": 0.95,
+    "max_gap_bins": 12,
+    "scale_percentile": 99.9,
+    "q999_W": 1065542.5350000004,
+    "P_mean_kW": 768.1473270025305,
+    "P_minmax_kW": [
+      428.66238089688255,
+      1045.9854612936683
+    ],
+    "step_resid_std_kW": 70.01704745960423,
+    "hourly_max_resid_q95_kW": 195.82804391708873,
+    "fit_days": 54
+  },
+  "licence": "CC BY 4.0 (AcmeTrace); derived series, modified: 5-minute sums, gap rule, scaled to 1 MW"
+}

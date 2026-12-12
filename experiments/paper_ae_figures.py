@@ -101,40 +101,79 @@ def fig_slices():
 
 
 def replot_F1():
+    """Fig. 6 (revision r1): drawn at the 137 mm text width with every font
+    >= 7 pt at final size, plus the AcmeTrace Seren 2023 marker of E9 (layout
+    spec revision_apen_r1/out/figs/fig6a_spec_R1.out.md; render review R1:
+    nested markers where curves coincide, dashed context-free line, legends in
+    the shared headroom of one y range)."""
     dfa = pd.read_csv(src("F1_kappa"))
     dfb = pd.read_csv(src("F1_dew"))
     # Same construction as the curves. Reading the untagged file here is how
     # the markers came to disagree with the text they illustrate.
     marks = json.loads(prov("provenance_F1").read_text(
         encoding="utf-8"))["pai_marks"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.4, 2.7))
-    ax1.plot(dfa.kappa, dfa.F_kW, color="0.55", lw=1.2, label="F")
-    ax1.plot(dfa.kappa, dfa.Ft15_kW, color="C2", lw=1.2, marker="v", ms=3.5,
-             label="F̃, d=15")
-    ax1.plot(dfa.kappa, dfa.Ft30_kW, color="C0", lw=1.3, marker="o", ms=3.5,
-             label="F̃, d=30")
+    fs_leg = fs_tick = 7.5             # two font sizes in all (figure_lint)
+    fs_lab = fs_tit = 8.0
+    # d=15: wide green line and a large open triangle; d=30: thin blue line and
+    # a small filled dot drawn on top, so coinciding points show both series.
+    st15 = dict(color="C2", lw=2.4, alpha=0.75, marker="v", ms=6.5,
+                mfc="white", mec="C2", mew=1.0, zorder=2)
+    st30 = dict(color="C0", lw=1.0, marker="o", ms=3.0, zorder=3)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(137 / 25.4, 2.9))
+    ax1.plot(dfa.kappa, dfa.F_kW, color="0.55", lw=1.2, label="F", zorder=1)
+    ax1.plot(dfa.kappa, dfa.Ft15_kW, label="F̃, d=15", **st15)
+    ax1.plot(dfa.kappa, dfa.Ft30_kW, label="F̃, d=30", **st30)
     kc, Fc = marks["climatology"]
     kj, Fj = marks["job-aware"]
     ax1.plot([kc], [max(Fc, 1)], marker="X", ms=8, color="C3", ls="none",
-             label=f"clim. fc. ({Fc:.0f})")
+             label=f"PAI, clim. ({Fc:.0f})", zorder=4)
     ax1.plot([kj], [Fj], marker="*", ms=11, color="C1", ls="none",
-             label=f"job-aware ({Fj:.0f})")
+             label=f"PAI, job-aware ({Fj:.0f})", zorder=4)
     ax1.annotate("", xy=(kj, Fj), xytext=(kc, max(Fc, 1)),
                  arrowprops=dict(arrowstyle="->", color="C1", lw=1.1, ls="--"))
-    ax1.set_xlabel("volatility κ (× Borg-2019)")
-    ax1.set_ylabel("certifiable offer [kW/MW IT]")
-    ax1.set_title("(a) certification wall", fontsize=10)
-    ax1.legend(fontsize=7, labelspacing=0.3, handlelength=1.5)
-    ax2.plot(dfb.T_dew, dfb.F_kW, color="0.55", lw=1.2, label="F")
-    ax2.plot(dfb.T_dew, dfb.Ft15_kW, color="C2", lw=1.2, marker="v", ms=3.5,
-             label="F̃ cond., d=15")
-    ax2.plot(dfb.T_dew, dfb.Ft30_kW, color="C0", lw=1.3, marker="o", ms=3.5,
-             label="F̃ cond., d=30")
-    ax2.plot(dfb.T_dew, dfb.Ft30_uniform_kW, color="C3", lw=1.2,
-             label="F̃ ctx-free, d=30")
-    ax2.set_xlabel("DA dew forecast [°C]")
-    ax2.set_title("(b) weather coupling", fontsize=10)
-    ax2.legend(fontsize=7, labelspacing=0.3, handlelength=1.5)
+    # E9: the Seren 2023 marker (same F~(d=30) construction, climatological
+    # forecast, 1 MW IT reference hall, so kW equals kW/MW IT).
+    em = pd.read_csv(REPO / "results" / "revision_r1" / "E9" /
+                     f"fig6a_marker{SUFFIX}.csv")
+    srow = em[em.source == "acme_seren"].iloc[0]
+    ks, Fs = float(srow.kappa_x_borg), float(srow.Ft30_kW_hour14_dew12)
+    ms_d = 5.5 / np.sqrt(2.0)          # 'D' diagonal = sqrt(2) * markersize
+    ax1.plot([ks], [Fs], marker="D", ms=ms_d, mfc="#FFFFFF", mec="#222222",
+             mew=1.0, ls="none", zorder=5)
+    ax1.annotate(f"Seren 2023 ({Fs:.1f})", xy=(ks, Fs), xytext=(ks, 100.0),
+                 ha="center", va="bottom", fontsize=fs_leg,
+                 arrowprops=dict(arrowstyle="-", color="#666666", lw=0.6,
+                                 relpos=(0.5, 0.0), shrinkA=1.0,
+                                 shrinkB=5.5 / 2 + 1.0))
+    ax1.set_xlabel("volatility κ (× Borg-2019)", fontsize=fs_lab)
+    ax1.set_ylabel("certifiable offer [kW/MW IT]", fontsize=fs_lab)
+    ax1.set_title("(a) certification wall", fontsize=fs_tit)
+    ax1.legend(fontsize=fs_leg, labelspacing=0.25, handlelength=1.4,
+               ncol=2, columnspacing=0.8, borderpad=0.35,
+               loc="upper center")
+    # (b): lines first, then the thin dashed context-free line above both solid
+    # lines, then the markers on top, so the shared zero run shows all three.
+    hF = ax2.plot(dfb.T_dew, dfb.F_kW, color="0.55", lw=1.2, label="F",
+                  zorder=1)[0]
+    ax2.plot(dfb.T_dew, dfb.Ft15_kW, **{**st15, "marker": None, "zorder": 2})
+    ax2.plot(dfb.T_dew, dfb.Ft30_kW, **{**st30, "marker": None, "zorder": 3})
+    hU = ax2.plot(dfb.T_dew, dfb.Ft30_uniform_kW, color="C3", lw=0.8,
+                  ls=(0, (3.0, 2.0)), label="F̃ ctx-free, d=30", zorder=4)[0]
+    ax2.plot(dfb.T_dew, dfb.Ft15_kW, **{**st15, "ls": "none", "zorder": 5})
+    ax2.plot(dfb.T_dew, dfb.Ft30_kW, **{**st30, "ls": "none", "zorder": 6})
+    from matplotlib.lines import Line2D
+    h15 = Line2D([], [], label="F̃ cond., d=15", **st15)
+    h30 = Line2D([], [], label="F̃ cond., d=30", **st30)
+    ax2.set_xlabel("DA dew forecast [°C]", fontsize=fs_lab)
+    ax2.set_title("(b) weather coupling", fontsize=fs_tit)
+    ax2.legend(handles=[hF, h15, h30, hU], fontsize=fs_leg, labelspacing=0.25,
+               handlelength=1.4, ncol=2, columnspacing=0.8, borderpad=0.35,
+               loc="upper center")
+    for ax in (ax1, ax2):
+        ax.set_ylim(-8, 375)           # one y range; legends in the headroom
+        ax.set_yticks([0, 50, 100, 150, 200, 250])
+        ax.tick_params(labelsize=fs_tick)
+        ax.grid(False)                 # grid lines ran through the legends
     fig.tight_layout(w_pad=1.0)
     savefig(fig, OUT / "F1_context")
     plt.close(fig)
@@ -283,11 +322,17 @@ def fig_duration():
 
 
 def fig_day_trace():
-    """Closed-loop anatomy of the scarcity day, under the reported construction.
+    """Closed-loop anatomy of one replay day, under the reported construction.
 
-    The offers come from phase 5's own offering path with the calibrated
-    provider, and the day is simulated with the hall holding its dew-point
-    setpoint, so the traces belong to the same experiment as the tables.
+    Revision r1 (stage-4 cold reader R-W2): the submitted figure showed
+    2024-01-16, on which the offering rule commits nothing (the replay's B2 and
+    B4 commit 0 kW-h that day), so the two traces coincided and no call was
+    shaded. The day is now the replay's highest-value day (2024-05-17, Table 8
+    week of May), and the draw is the first seed (0..19, the replay's own
+    workload and call draws) that calls a committed hour of ENCORE; the seed is
+    printed. The offers come from phase 5's offering path with the calibration
+    as fitted before the replay (the replay updates it day by day), and the day
+    is simulated with the hall holding its dew-point setpoint.
     """
     from encore.data.loaders import load_day_prices, load_day_weather
     from encore.data.residuals import RealRecordPool
@@ -298,7 +343,7 @@ def fig_day_trace():
     from encore.tighten.tube import lqr_gain
     from encore.utils.stats import stable_seed
 
-    DATE = "2024-01-16"
+    DATE = "2024-05-17"
     SEED = 20260610
     p = load_params()
     cfg = load_market_config()
@@ -316,41 +361,84 @@ def fig_day_trace():
                            RealRecordPool(p.Q_IT_nom, seed=SEED + 1, role="fit",
                                           source=p5.SOURCE),
                            prices, weather, K, eps=p5.EPS, cb_safe=cb_s)
-    rng = np.random.default_rng(stable_seed(DATE, 0))
-    pool_e = RealRecordPool(p.Q_IT_nom, seed=stable_seed("replay", 0), role="eval",
+    q4 = np.array([pl.q_W for pl in offers["B4"]])
+    for seed in range(20):                      # first draw that calls a committed hour
+        rng = np.random.default_rng(stable_seed(DATE, seed))
+        acts = rng.uniform(size=24) < pr["p_act"]
+        if np.any(acts & (q4 > 0)):
+            break
+    pool_e = RealRecordPool(p.Q_IT_nom, seed=stable_seed("replay", seed), role="eval",
                             source=p5.SOURCE)
-    acts = rng.uniform(size=24) < pr["p_act"]
     w_day = np.array([pool_e.draw_hour(h)[0] for h in range(24)])
+    print(f"day_trace: {DATE}, seed {seed}, called hours "
+          f"{[h for h in range(24) if acts[h] and q4[h] > 0]}")
     dew = np.asarray(weather["dew_resid_hourly"], dtype=float)
     runs = {n: run_day(p, offers[k], acts, w_day, dew, K, controller=c,
                        dew_set=p5.T_DEW_SET)
             for n, k, c in (("B4", "B4", "mpc"), ("B2", "B2", "mpc"))}
-    q4 = np.array([pl.q_W for pl in offers["B4"]])
+    Pb_kW = float(np.atleast_1d(base["P_base_W"]).mean()) / 1e3
+    summary = {"date": DATE, "seed": int(seed), "T_max_C": float(p.T_max),
+               "called_hours": [h for h in range(24) if acts[h] and q4[h] > 0]}
+    for n in ("B4", "B2"):
+        q = np.array([pl.q_W for pl in offers[n]]) / 1e3
+        P = np.asarray(runs[n]["P_cool_W"]) / 1e3
+        T = np.asarray(runs[n]["T_j"])
+        summary[n] = {"offer_kW_by_hour": {int(h): float(q[h]) for h in range(24) if q[h] > 0},
+                      "committed_kWh": float(q.sum()), "peak_T_j_C": float(T.max()),
+                      "hour_mean_cut_kW": {int(h): float(Pb_kW - P[h * 12:(h + 1) * 12].mean())
+                                           for h in range(24)},
+                      "hour_max_T_j_C": {int(h): float(T[h * 12:(h + 1) * 12].max())
+                                         for h in range(24)}}
+    # every draw of this day (the replay's 20 seeds) that calls a committed hour of ENCORE
+    draws = []
+    for s2 in range(20):
+        a2 = np.random.default_rng(stable_seed(DATE, s2)).uniform(size=24) < pr["p_act"]
+        if not np.any(a2 & (q4 > 0)):
+            continue
+        pe = RealRecordPool(p.Q_IT_nom, seed=stable_seed("replay", s2), role="eval",
+                            source=p5.SOURCE)
+        w2 = np.array([pe.draw_hour(h)[0] for h in range(24)])
+        peaks = {n: float(np.max(run_day(p, offers[n], a2, w2, dew, K, controller="mpc",
+                                         dew_set=p5.T_DEW_SET)["T_j"])) for n in ("B4", "B2")}
+        draws.append({"seed": s2, **{f"peak_T_j_{n}": v for n, v in peaks.items()}})
+    summary["draws_with_a_call"] = draws
+    summary["B2_over_limit_draws"] = sum(d["peak_T_j_B2"] > p.T_max for d in draws)
+    summary["B4_over_limit_draws"] = sum(d["peak_T_j_B4"] > p.T_max for d in draws)
+    out_json = REPO / "results" / "revision_r1" / "figs" / "day_trace_summary.json"
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print("day_trace:", {k: summary[k] for k in ("seed", "called_hours", "B2_over_limit_draws",
+                                                  "B4_over_limit_draws")}, len(draws), "draws")
     t5 = np.arange(288) / 12.0
     fig, axes = plt.subplots(3, 1, figsize=(3.6, 3.7), sharex=True)
     ax = axes[0]
     ax.step(range(24), prices["pi_cap_hourly"], where="post", color="0.3", lw=0.9)
-    ax.set_ylabel("ECRS price\n[$/MWh]", fontsize=7)
+    ax.set_ylabel("ECRS price\n[$/MWh]", fontsize=8)
     for h in range(24):
         if acts[h] and q4[h] > 0:
             for a in axes:
                 a.axvspan(h, h + 1, color="C1", alpha=0.18, lw=0)
     ax = axes[1]
     Pb = float(np.atleast_1d(base["P_base_W"]).mean())
-    ax.axhline(Pb / 1e3, color="0.5", ls=":", lw=0.9, label="baseline")
-    ax.plot(t5, runs["B2"]["P_cool_W"] / 1e3, color="C3", lw=0.6, label="B2")
-    ax.plot(t5, runs["B4"]["P_cool_W"] / 1e3, color="C0", lw=0.75, label="ENCORE")
-    ax.set_ylabel("cooling power\n[kW]", fontsize=7)
-    ax.legend(fontsize=5.6, ncol=3)
+    l0 = ax.axhline(Pb / 1e3, color="0.5", ls=":", lw=0.9, label="baseline")
+    # ENCORE solid underneath, B2 dashed on top: where the two coincide (no
+    # commitment yet) both stay visible as a blue line with red dashes
+    l4, = ax.plot(t5, runs["B4"]["P_cool_W"] / 1e3, color="C0", lw=1.1, label="ENCORE")
+    l2, = ax.plot(t5, runs["B2"]["P_cool_W"] / 1e3, color="C3", lw=0.8, ls=(0, (3, 2)),
+                  label="B2")
+    ax.set_ylabel("cooling power\n[kW]", fontsize=8)
     ax = axes[2]
-    ax.axhline(p.T_max, color="r", ls="--", lw=0.8)
-    ax.plot(t5, runs["B2"]["T_j"], color="C3", lw=0.6, label="B2")
-    ax.plot(t5, runs["B4"]["T_j"], color="C0", lw=0.75, label="ENCORE")
-    ax.set_ylabel("$T_j$ [\u00b0C]", fontsize=7)
-    ax.set_xlabel("hour of day", fontsize=7)
-    ax.legend(fontsize=5.6, ncol=2)
+    lm = ax.axhline(p.T_max, color="k", ls="-.", lw=0.8, label="chip limit")
+    ax.plot(t5, runs["B4"]["T_j"], color="C0", lw=1.1)
+    ax.plot(t5, runs["B2"]["T_j"], color="C3", lw=0.8, ls=(0, (3, 2)))
+    ax.set_ylabel("hotspot [\u00b0C]", fontsize=8)
+    ax.set_xlabel("hour of day", fontsize=8)
+    # one legend above the panels, clear of every trace and grid line
+    axes[0].legend(handles=[l0, l4, l2, lm], fontsize=7, ncol=4, loc="lower center",
+                   bbox_to_anchor=(0.5, 1.02), frameon=False, handlelength=1.6,
+                   columnspacing=0.9)
     for a in axes:
-        a.tick_params(labelsize=6.5)
+        a.tick_params(labelsize=7)
     fig.tight_layout(h_pad=0.6)
     savefig(fig, OUT / "day_trace")
     plt.close(fig)
@@ -359,6 +447,11 @@ def fig_day_trace():
 if __name__ == "__main__":
     use_style()
     OUT.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 1:              # e.g. `python paper_ae_figures.py replot_F1`
+        for name in sys.argv[1:]:
+            globals()[name]()
+        print("figures written to", OUT, ":", ", ".join(sys.argv[1:]))
+        sys.exit(0)
     fig_slices()
     replot_F1()
     fig_weekly_mv()

@@ -1,25 +1,12 @@
 {
-  "title": "ENCORE: certified envelopes for cooling-side flexibility in liquid-cooled AI data centers",
-  "description": "<p>Code, experiment configurations, and the derived result files behind every number reported in <em>Certified envelopes for cooling-side flexibility: day-ahead offering of liquid-cooled AI data-center thermal inertia in electricity markets</em>.</p><p>ENCORE computes the set of cooling-power commitments a liquid-cooled hall can deliver as a context-dependent polyhedron, shrinks it by the worst case its calibrated disturbances reach, and carries a two-clause guarantee, one for hardware safety and one for priced delivery, to metered whole-hour settlement.</p><p>The bundle contains the library, the experiment drivers, the test suite, and the CSV and JSON result files the manuscript reads. The workload trace, the weather archive, and the market prices are public and are not redistributed here; <code>data/DATA_REQUEST.md</code> gives the source for each.</p>",
+  "title": "ENCORE: certified envelopes for day-ahead cooling-side flexibility in liquid-cooled AI data centers (revised version)",
+  "description": "<p>Code, experiment configurations, and the derived result files behind every number reported in the revised manuscript <em>Certified envelopes for day-ahead cooling-side flexibility from liquid-cooled AI data-center thermal inertia in electricity markets</em> (Applied Energy, APEN-D-26-20356).</p><p>ENCORE computes the set of cooling-power cuts a liquid-cooled hall can deliver, shrinks it by a wide calibrated risk set for chip safety and a narrow one for priced delivery, and delivers the offer with a fixed-gain controller.</p><p>The bundle contains the library, the experiment drivers for the first submission and for the revision, the test suite, and the CSV and JSON result files the manuscript reads. The workload traces, the weather archives, and the market prices are public and are not redistributed here; <code>data/README.md</code> gives the source of each.</p>",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
   "creators": [
-    {
-      "name": "Shen, Jiachen",
-      "affiliation": "University of Houston"
-    },
-    {
-      "name": "Zhong, Hui",
-      "affiliation": "University of Houston"
-    }
+    {"name": "Shen, Jiachen", "affiliation": "University of Houston"},
+    {"name": "Zhong, Hui", "affiliation": "Miami University"}
   ],
-  "keywords": [
-    "data centers",
-    "liquid cooling",
-    "demand response",
-    "flexibility envelope",
-    "day-ahead markets",
-    "conformal prediction"
-  ]
+  "keywords": ["data centers", "liquid cooling", "demand response", "flexibility envelope", "day-ahead markets", "conformal prediction"]
 }

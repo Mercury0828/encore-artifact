@@ -31,6 +31,16 @@ NOT_CONSTRUCTION = {
     # Chooses which days are replayed, and stamps "_yr" into every output name,
     # exactly as ENCORE_WEEKS stamps "_wN".
     "ENCORE_ALL_WEEKS",
+    # Revision r1: choose which days, seeds or year are replayed (each stamps the
+    # output name: _p<from>-<to>, _sd<a>-<b>, _yr<year>), add output columns or
+    # files without changing a computed number, or fetch and export data.
+    "ENCORE_PERIOD", "ENCORE_MARKET_YEAR", "ENCORE_SEED_SET", "ENCORE_REVISION",
+    "ENCORE_CALL_METRICS", "ENCORE_DUMP_OFFERS", "ENCORE_JOBAWARE_SERIES",
+    "ENCORE_FETCH_YEARS",
+    # Owner D22 (2026-12-12): how many seeds the price-level collectors read (20,
+    # or 5 for the submitted table); like ENCORE_PARETO_SEEDS it chooses which runs
+    # are read, and a reading other than 20 stamps "_s<n>" into the output names.
+    "ENCORE_PXS_SEEDS",
 }
 
 

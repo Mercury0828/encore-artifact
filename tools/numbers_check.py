@@ -186,6 +186,18 @@ def WEAR(arm, week=None):
     return float(m[arm] - m["B1"])
 
 
+def WEAR20(arm):
+    """The same wear difference on the 20-seed headline ledger (revision r1, D22).
+
+    The main text sets the wear numbers beside the 20-seed Table tab:summary, so
+    they are read from the same 1,400 day-seeds per arm (Supplementary Table S6
+    reports these values); WEAR above reads the five-seed lifetime replay.
+    """
+    a = csv(MET)
+    m = a.groupby("controller")["degradation_usd"].mean()
+    return float(m[arm] - m["B1"])
+
+
 def VIOLRATIO():
     """How many times the certified arm removes the uncertified envelope's
     hotspot exposure, counted in violating day-seeds on the same replay."""
@@ -398,7 +410,7 @@ ENV = {"csv": csv, "js": js, "np": np, "pd": pd, "M": M, "C": C, "OBL": OBL, "MP
        "SENS": SENS, "MISM": MISM, "PROD": PROD, "STRESS": STRESS,
        "ABL": ABL, "VAR": VAR,
        "TURN": TURN, "ONSET": ONSET, "EXTR": EXTR, "PENV": PENV, "PCL": PCL, "PINT": PINT, "PI": PI,
-       "BASE": BASE, "PAIR": PAIR, "PD": PD, "PAR": PAR, "PARMAX": PARMAX, "WEAR": WEAR, "VIOLRATIO": VIOLRATIO,
+       "BASE": BASE, "PAIR": PAIR, "PD": PD, "PAR": PAR, "PARMAX": PARMAX, "WEAR": WEAR, "WEAR20": WEAR20, "VIOLRATIO": VIOLRATIO,
        "PREMISE_MISS_ENV": PREMISE_MISS_ENV,
        "COMMITTED_HOURS": COMMITTED_HOURS, "COVSEL": COVSEL,
        "COVBLOCK": COVBLOCK, "LIFESC": LIFESC, "PSCALE": PSCALE,
@@ -445,55 +457,55 @@ REGISTRY = [
     # ---- the premise as an operating rule, run in closed loop --------------
     # The overlay held the plant fixed and so could not see the wear the
     # declined hours would have caused. These read the closed-loop replay.
-    ("enf.mv", "results.tex", "B4W('_premise', 'market_value_usd', seeds=20)",
+    ("enf.mv", "supp_results.tex", "B4W('_premise', 'market_value_usd', seeds=20)",
      "{:.2f}", "tab:enforce"),
-    ("enf.mv_scarcity", "results.tex",
+    ("enf.mv_scarcity", "supp_results.tex",
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_premise.csv')"
      ".query('controller==\"B4\" and week==\"w03-jan-scarcity\"')"
      "['market_value_usd'].mean()", "{:.2f}", "tab:enforce"),
-    ("enf.declined", "results.tex",
+    ("enf.declined", "supp_results.tex",
      "B4W('_premise', 'n_declined', 'sum', seeds=20)", "{:.0f}", "tab:enforce"),
-    ("enf.delivered", "results.tex",
+    ("enf.delivered", "supp_results.tex",
      "B4W('_premise', 'n_obligations', 'sum', seeds=20)", "{:.0f}", "tab:enforce"),
-    ("enf.fail", "results.tex",
+    ("enf.fail", "supp_results.tex",
      "B4W('_premise', 'n_delivery_failures', 'sum', seeds=20)", "{:.0f}",
      "tab:enforce"),
-    ("enf.safety_epi", "results.tex",
+    ("enf.safety_epi", "supp_results.tex",
      "B4W('_premise', 'n_safety_episodes', 'sum', seeds=20)", "{:.0f}",
      "tab:enforce"),
-    ("enf.safety_maxk", "results.tex",
+    ("enf.safety_maxk", "supp_results.tex",
      "B4W('_premise', 'safety_episode_max_K', 'max', seeds=20)", "{:.2f}",
      "tab:enforce"),
-    ("enf.strict_pen", "results.tex",
+    ("enf.strict_pen", "supp_results.tex",
      "B4W('_premise', 'declined_penalty_usd', seeds=20)", "{:.2f}",
      "tab:enforce"),
-    ("enf.mv_strict", "results.tex",
+    ("enf.mv_strict", "supp_results.tex",
      "B4W('_premise', 'market_value_usd', seeds=20) - "
      "B4W('_premise', 'declined_penalty_usd', seeds=20)", "{:.2f}",
      "tab:enforce"),
-    ("enf.mv_strict_scarcity", "results.tex",
+    ("enf.mv_strict_scarcity", "supp_results.tex",
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_premise.csv')"
      ".query('controller==\"B4\" and week==\"w03-jan-scarcity\"')"
      ".eval('market_value_usd - declined_penalty_usd').mean()", "{:.2f}",
      "tab:enforce"),
-    ("enf.wear_saved", "results.tex",
+    ("enf.wear_saved", "supp_results.tex",
      "csv(MET).query('controller==\"B4\"')['degradation_usd'].mean() - "
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_premise.csv')"
      ".query('controller==\"B4\"')['degradation_usd'].mean()", "{:.2f}",
      "tab:enforce"),
 
     # ---- nesting of the two adaptive sets, Section 6 ----------------------
-    ("nest.checked", "results.tex", "js(PROV6)['nesting']['checked']", "{:.0f}"),
-    ("nest.violated", "results.tex", "js(PROV6)['nesting']['violated']", "{:.0f}"),
-    ("nest.worst_ratio", "results.tex",
+    ("nest.checked", "supp_results.tex", "js(PROV6)['nesting']['checked']", "{:.0f}"),
+    ("nest.violated", "supp_results.tex", "js(PROV6)['nesting']['violated']", "{:.0f}"),
+    ("nest.worst_ratio", "supp_results.tex",
      "js(PROV6)['nesting']['worst_face_ratio']", "{:.2f}"),
     # What the repair costs, against the same replay with it switched off. Both
     # arms run twenty seeds, so the comparison needs no seed prefix.
-    ("nest.q_on", "results.tex", "B4W('', 'sum_q_kW', seeds=20)", "{:.1f}"),
-    ("nest.q_off", "results.tex", "B4W('_nonest', 'sum_q_kW', seeds=20)", "{:.1f}"),
-    ("nest.mv_on", "results.tex", "B4W('', 'market_value_usd', seeds=20)", "{:.3f}"),
-    ("nest.mv_off", "results.tex",
-     "B4W('_nonest', 'market_value_usd', seeds=20)", "{:.3f}"),
+    ("nest.q_on", "supp_results.tex", "B4W('', 'sum_q_kW', seeds=20)", "{:.0f}"),
+    ("nest.q_off", "supp_results.tex", "B4W('_nonest', 'sum_q_kW', seeds=20)", "{:.0f}"),
+    ("nest.mv_on", "supp_results.tex", "B4W('', 'market_value_usd', seeds=20)", "{:.2f}"),
+    ("nest.mv_off", "supp_results.tex",
+     "B4W('_nonest', 'market_value_usd', seeds=20)", "{:.2f}"),
     ("nest.fail_on", "results.tex",
      "B4W('', 'n_delivery_failures', 'sum', seeds=20)", "{:.0f}"),
     ("nest.fail_off", "results.tex",
@@ -504,16 +516,16 @@ REGISTRY = [
      "B4W('_nonest', 'safety_episode_max_K', 'max', seeds=20)", "{:.2f}"),
 
     # ---- who pays for the setpoint: the two deployment cases --------------
-    ("drying.kw", "results.tex", "js('results/phase15/drying_economics.json')['dry_kw_mean']", "{:.2f}"),
+    ("drying.kw", "supp_results.tex", "js('results/phase15/drying_economics.json')['dry_kw_mean']", "{:.2f}"),
     ("drying.kwh", "results.tex", "js('results/phase15/drying_economics.json')['kwh_per_day']", "{:.0f}"),
-    ("drying.rtm", "results.tex", "js('results/phase15/drying_economics.json')['rtm_mean_usd_mwh']", "{:.2f}"),
+    ("drying.rtm", "supp_results.tex", "js('results/phase15/drying_economics.json')['rtm_mean_usd_mwh']", "{:.2f}"),
     ("drying.cost_standing", "results.tex",
      "js('results/phase15/drying_economics.json')['cost_standing_usd_day']", "{:.2f}"),
     ("drying.cost_committed", "results.tex",
      "js('results/phase15/drying_economics.json')['cost_committed_usd_day']", "{:.3f}"),
-    ("drying.mv_standing", "results.tex",
+    ("drying.mv_standing", "supp_results.tex",
      "js('results/phase15/drying_economics.json')['mv_case_b_standing']", "{:.2f}"),
-    ("drying.mv_committed", "results.tex",
+    ("drying.mv_committed", "supp_results.tex",
      "js('results/phase15/drying_economics.json')['mv_case_b_committed']", "{:.2f}"),
 
     # ---- hall dew-point setpoint, Sections 3 and 6 ------------------------
@@ -563,8 +575,9 @@ REGISTRY = [
      "csv(GAIN).set_index('T_dew')['day_kW_jobaware'][8.0]", "{:.0f}"),
 
     # ---- time resolution, Section 3 ---------------------------------------
-    ("time.tau_j", "framework.tex",
-     "js('results/phase21/time_resolution.json')['tau_j_s']", "{:.0f}"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("time.tau_j", "framework.tex",
+    # "js('results/phase21/time_resolution.json')['tau_j_s']", "{:.0f}"),
     ("time.ctrl_150", "sweeps.tex",
      "-js('results/phase21/time_resolution.json')['by_control_step_K']['150.0']",
      "{:.2f}"),
@@ -580,11 +593,11 @@ REGISTRY = [
     ("replay.scarcity_mv", "results.tex",
      "csv(M).query('week==\"w03-jan-scarcity\" and controller==\"B4\"')"
      "['mv_mean'].iat[0]", "{:.0f}", "tab:summary"),
-    ("replay.obligations", "results.tex",
+    ("replay.obligations", "supp_results.tex",
      "js(C)['n_obligations']", "{:.0f}", "tab:premise"),
-    ("replay.failures", "results.tex",
+    ("replay.failures", "supp_results.tex",
      "js(C)['n_failures_total']", "{:.0f}", "tab:premise"),
-    ("replay.fail_rate_pct", "results.tex",
+    ("replay.fail_rate_pct", "supp_results.tex",
      "100 * js(C)['overall_failure_rate']", "{:.1f}", "tab:premise"),
     # The warm-start count is not printed on its own any more. The premise table
     # states its complement, the 90 in-envelope starts out of 219, and the
@@ -592,7 +605,7 @@ REGISTRY = [
     # which is the one the failures concentrate in. Registering a number the
     # table expresses only as a complement would check arithmetic rather than a
     # claim, so this entry is retired instead of being pointed somewhere loose.
-    ("replay.clean_in_box", "results.tex",
+    ("replay.clean_in_box", "supp_results.tex",
      "js(C)['failures_by_cause']['clean_in_box']", "{:.0f}", "tab:premise"),
     ("replay.safety_episodes", "results.tex",
      "js(C)['safety']['episodes_total']", "{:.0f}", "tab:summary"),
@@ -608,37 +621,37 @@ REGISTRY = [
     ("replay.stress_max_K", "results.tex",
      "STRESS_AT('burst', 'B4', 'viol_max_K')", "{:.1f}"),
     ("replay.safety_max_K", "results.tex",
-     "js(C)['safety']['episode_max_K']", "{:.1f}", "tab:summary"),
+     "js(C)['safety']['episode_max_K']", "{:.2f}", "tab:summary"),
     # The two modes the start premise is met by, from the same file the premise
     # table is built from. Mode B is the envelope form, which the online layer
     # settles with one feasibility solve from the carried state; Mode A is the
     # e0 ball, which reuses the day-ahead nominal. They partition the certified
     # starts, so Mode A is counted where the envelope form does not also hold.
-    ("premise.modeA_starts", "results.tex", "PREM_MODE('A', 'n')", "{:.0f}",
+    ("premise.modeA_starts", "supp_results.tex", "PREM_MODE('A', 'n')", "{:.0f}",
      "tab:premise"),
-    ("premise.envelope_starts", "results.tex", "PREM_MODE('B', 'n')", "{:.0f}",
+    ("premise.envelope_starts", "supp_results.tex", "PREM_MODE('B', 'n')", "{:.0f}",
      "tab:premise"),
-    ("premise.modeA_fail", "results.tex", "PREM_MODE('A', 'fail')", "{:.0f}",
+    ("premise.modeA_fail", "supp_results.tex", "PREM_MODE('A', 'fail')", "{:.0f}",
      "tab:premise"),
-    ("premise.modeB_fail", "results.tex", "PREM_MODE('B', 'fail')", "{:.0f}",
+    ("premise.modeB_fail", "supp_results.tex", "PREM_MODE('B', 'fail')", "{:.0f}",
      "tab:premise"),
-    ("premise.modeA_domain", "results.tex", "PREM_MODE('A', 'domain')",
+    ("premise.modeA_domain", "supp_results.tex", "PREM_MODE('A', 'domain')",
      "{:.0f}", "tab:premise"),
-    ("premise.modeB_domain", "results.tex", "PREM_MODE('B', 'domain')",
+    ("premise.modeB_domain", "supp_results.tex", "PREM_MODE('B', 'domain')",
      "{:.0f}", "tab:premise"),
-    ("premise.modeA_maxerr", "results.tex", "PREM_MODE('A', 'maxerr')",
+    ("premise.modeA_maxerr", "supp_results.tex", "PREM_MODE('A', 'maxerr')",
      "{:.2f}", "tab:premise"),
-    ("premise.certified_starts", "results.tex",
+    ("premise.certified_starts", "supp_results.tex",
      "csv('results/phase14/premise_enforced_obligations_aci_sel.csv')"
      "['certified_start'].sum()", "{:.0f}", "tab:premise"),
     # The circulation term the settlement books at nominal flow, against what
     # the realized plan actually draws. The gap is the margin the constant-pump
     # convention leaves the delivery clause, and phase15b checks its sign.
-    ("pump.booked_kW", "framework.tex", "js(REAL)['P_pump_booked_kW']",
+    ("pump.booked_kW", "supp_method.tex", "js(REAL)['P_pump_booked_kW']",
      "{:.1f}"),
-    ("pump.slack_min_kW", "framework.tex", "js(REAL)['pump_slack_min_kW']",
+    ("pump.slack_min_kW", "supp_method.tex", "js(REAL)['pump_slack_min_kW']",
      "{:.1f}"),
-    ("pump.slack_max_kW", "framework.tex", "js(REAL)['pump_slack_max_kW']",
+    ("pump.slack_max_kW", "supp_method.tex", "js(REAL)['pump_slack_max_kW']",
      "{:.1f}"),
     # What the activation-time solve costs, measured on the design-point
     # construction. The median and the worst of 200 solves, not an upper
@@ -650,22 +663,23 @@ REGISTRY = [
     ("lp.ms_median", "framework.tex", "js(LPT)['ms_median']", "{:.2f}"),
     ("lp.ms_max", "framework.tex", "js(LPT)['ms_max']", "{:.2f}"),
     ("lp.n_solves", "framework.tex", "js(LPT)['n_solves']", "{:.0f}"),
-    ("lp.ms_median_intro", "introduction.tex", "js(LPT)['ms_median']",
+    ("lp.ms_median_intro", "supp_results.tex", "js(LPT)['ms_median']",
      "{:.2f}"),
-    ("lp.ms_median_results", "results.tex", "js(LPT)['ms_median']", "{:.2f}",
+    ("lp.ms_median_results", "supp_results.tex", "js(LPT)['ms_median']", "{:.2f}",
      "tab:premise"),
 
-    ("replay.trace_days", "results.tex",
+    ("replay.trace_days", "supp_results.tex",
      "js(C)['n_trace_days']", "{:.0f}", "tab:premise"),
-    ("replay.cluster_hi_pct", "results.tex",
+    ("replay.cluster_hi_pct", "supp_results.tex",
      "100 * js(C)['cold_start_ci95_by_trace_day'][1]", "{:.1f}", "tab:premise"),
-    ("replay.cp_hi_pct", "results.tex",
+    ("replay.cp_hi_pct", "supp_results.tex",
      "100 * js(C)['cold_start_ci95'][1]", "{:.1f}", "tab:premise"),
 
-    ("replay.value_share_pct", "results.tex",
-     "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
-     "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.1f}",
-     "tab:summary"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("replay.value_share_pct", "results.tex",
+    # "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
+    # "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.1f}",
+    # "tab:summary"),
     ("replay.det_viol_day_seeds", "results.tex",
      "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 0).sum()", "{:.0f}",
      "tab:summary"),
@@ -684,9 +698,9 @@ REGISTRY = [
     ("price.causal_best", "results.tex",
      "csv(M).query('controller==\"B4\"')['mv_mean'].max()", "{:.2f}", "tab:priceinfo"),
     ("price.causal_committed", "results.tex",
-     "csv(M).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}", "tab:priceinfo"),
+     "csv(M).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}", "tab:priceinfo"),
     ("price.perfect_committed", "results.tex",
-     "csv(MP).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}", "tab:priceinfo"),
+     "csv(MP).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}", "tab:priceinfo"),
 
     ("wall.plateau_kW", "results.tex",
      "csv(KAPPA_F)['Ft30_kW'].max()", "{:.1f}", "fig:F1"),
@@ -720,7 +734,7 @@ REGISTRY = [
 
     # ---- four offer rules head to head, Section 6 ---------------------------
     ("rules.b4_mv", "sweeps.tex", "ARM('B4', 'mv_tenweek')", "{:.2f}", "tab:r26"),
-    ("rules.b4_committed", "sweeps.tex", "ARM('B4', 'committed_kW_day')", "{:.0f}", "tab:r26"),
+    ("rules.b4_committed", "sweeps.tex", "B4W('', 'sum_q_kW', seeds=20)", "{:.0f}", "tab:r26"),
     ("rules.b4_excursion", "sweeps.tex", "ARM('B4', 'episode_max_K')", "{:.2f}", "tab:r26"),
     ("rules.b9_mv", "sweeps.tex", "ARM('B9', 'mv_tenweek')", "{:.2f}", "tab:r26"),
     ("rules.b9_committed", "sweeps.tex", "ARM('B9', 'committed_kW_day')", "{:.0f}", "tab:r26"),
@@ -761,6 +775,9 @@ REGISTRY = [
     # The other half of the same comparison. The paper quoted it in three
     # places and registered none of them, which is why it read 0.027 in two and
     # 0.026 in the third off one artifact.
+    ("abl.intrastep_n", "sweeps.tex",
+     "js('results/phase2/intrastep_ablation.json')['by_construction']"
+     "['reported (4 rows + 0.05 K)']['n']", "{:.0f}"),
     ("abl.reported_intrastep_K", "sweeps.tex",
      "-js('results/phase2/intrastep_ablation.json')['by_construction']"
      "['reported (4 rows + 0.05 K)']['worst_excursion_K']", "{:.3f}",
@@ -874,7 +891,7 @@ REGISTRY = [
      "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}", "tab:lifetime"),
     ("life.det_delta_pct", "sweeps.tex",
      "LIFE('B2', 'life_fraction_delta_pct')", "{:.1f}", "tab:lifetime"),
-    ("life.encore_Tmax", "results.tex", "LIFE('B4', 'T_j_max_C')", "{:.1f}"),
+    ("life.encore_Tmax", "supp_results.tex", "LIFE('B4', 'T_j_max_C')", "{:.1f}"),
     ("life.det_Tmax", "results.tex", "LIFE('B2', 'T_j_max_C')", "{:.1f}"),
 
     # ---- premise enforced at activation, Section 6 --------------------------
@@ -888,13 +905,13 @@ REGISTRY = [
     ("cover.fixed_marginal", "coverage_props.tex",
      "md_cov('results/phase12/NUMBERS_REPORT_mondrian.md', 'all', "
      "'delivery')", "{:.3f}"),
-    ("cover.fixed_committed", "results.tex",
+    ("cover.fixed_committed", "supp_results.tex",
      "md_cov('results/phase12/NUMBERS_REPORT_mondrian.md', 'committed', "
      "'delivery')", "{:.3f}", "tab:coverage"),
-    ("cover.adaptive_committed", "results.tex",
+    ("cover.adaptive_committed", "supp_results.tex",
      "md_cov('results/phase12/NUMBERS_REPORT_aci.md', 'committed', "
      "'delivery')", "{:.3f}", "tab:coverage"),
-    ("cover.offset_committed", "results.tex",
+    ("cover.offset_committed", "supp_results.tex",
      "md_cov('results/phase12/NUMBERS_REPORT_aci_sel.md', 'committed', "
      "'delivery')", "{:.3f}", "tab:coverage"),
 
@@ -903,41 +920,41 @@ REGISTRY = [
     # of that width is shared between the two arms. The paired difference is the
     # statistic the design question actually asks about, so it is what the text
     # quotes and what is checked here.
-    ("offset.paired_del", "results.tex",
+    ("offset.paired_del", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['delivery']['diff']",
      "{:+.3f}", "tab:coverage"),
-    ("offset.paired_del_lo", "results.tex",
+    ("offset.paired_del_lo", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['delivery']['diff_ci_lo']",
      "{:+.3f}", "tab:coverage"),
-    ("offset.paired_del_hi", "results.tex",
+    ("offset.paired_del_hi", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['delivery']['diff_ci_hi']",
      "{:+.3f}", "tab:coverage"),
-    ("offset.paired_safe", "results.tex",
+    ("offset.paired_safe", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['safety']['diff']",
      "{:+.3f}", "tab:coverage"),
-    ("offset.paired_safe_lo", "results.tex",
+    ("offset.paired_safe_lo", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['safety']['diff_ci_lo']",
      "{:+.3f}", "tab:coverage"),
-    ("offset.paired_safe_hi", "results.tex",
+    ("offset.paired_safe_hi", "supp_results.tex",
      "js('results/phase12/offset_paired.json')['safety']['diff_ci_hi']",
      "{:+.3f}", "tab:coverage"),
 
     # ---- what the selection offset costs, Section 6 -------------------------
     # What the offset costs, which the paragraph now states as a percentage
     # because it stopped being small. Nothing named it before.
-    ("offset.depth_cost_pct", "results.tex",
+    ("offset.depth_cost_pct", "supp_results.tex",
      "100 * (1 - B4W('', 'sum_q_kW', seeds=20) / "
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci.csv')"
      ".query('controller==\"B4\"')['sum_q_kW'].mean())", "{:.1f}",
      "tab:coverage"),
-    ("offset.depth_on", "results.tex",
+    ("offset.depth_on", "supp_results.tex",
      "csv(MET).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}",
      "tab:coverage"),
-    ("offset.depth_off", "results.tex",
+    ("offset.depth_off", "supp_results.tex",
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci.csv')"
      ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}",
      "tab:coverage"),
-    ("offset.mv_off", "results.tex",
+    ("offset.mv_off", "supp_results.tex",
      "csv('results/phase6/metrics_20seed_jobaware_eps03_aci.csv')"
      ".query('controller==\"B4\"')['market_value_usd'].mean()", "{:.2f}",
      "tab:coverage"),
@@ -952,6 +969,19 @@ REGISTRY = [
     ("calib.min_n_bonferroni", "setup.tex",
      "js('results/phase12/calibration_sizes.json')['min_n_bonferroni_safe']",
      "{:.0f}"),
+
+    # ---- what the forecast's own fitting costs the calibration, Appendix ---
+    # Percentages, so the registered value is (ratio - 1) * 100.
+    ("leak.median_pct", "coverage_props.tex",
+     "(np.median([v for r in js('results/phase12/forecast_leakage.json')"
+     "['box_ratio_safety'].values() for v in r]) - 1) * 100", "{:.1f}"),
+    ("leak.worst_pct", "coverage_props.tex",
+     "(js('results/phase12/forecast_leakage.json')['worst_face_ratio']"
+     " - 1) * 100", "{:.0f}"),
+    ("leak.dew_pct", "coverage_props.tex",
+     "np.abs(np.median([r[2] for r in "
+     "js('results/phase12/forecast_leakage.json')"
+     "['box_ratio_safety'].values()]) - 1) * 100", "{:.1f}"),
 
     # ---- how far the workload drifts between the two blocks, Appendix ------
     ("drift.peak_ratio", "coverage_props.tex",
@@ -976,21 +1006,23 @@ REGISTRY = [
     ("plant.supply_sweep_pct", "setup.tex",
      "csv('results/phase10/validation_summary.csv').set_index('metric')"
      "['value']['supply_sweep_reduction_pct']", "{:.1f}"),
-    ("plant.frozen_cop_worst_pct", "setup.tex",
+    ("plant.frozen_cop_worst_pct", "supp_setup.tex",
      "csv('results/phase10/validation_summary.csv').set_index('metric')"
      "['value']['frozen_cop_max_rel_err_pct_3state']", "{:.0f}"),
     # The manuscript writes this one signed, as the direction is the point.
-    ("plant.frozen_cop_mean_pct", "setup.tex",
+    ("plant.frozen_cop_mean_pct", "supp_setup.tex",
      "csv('results/phase10/validation_summary.csv').set_index('metric')"
      "['value']['frozen_cop_mean_rel_err_pct_3state']", "{:.1f}"),
 
     # ---- envelope geometry, Section 4 -------------------------------------
-    ("vb.median_rel_err", "framework.tex",
-     "100 * js('results/phase2/geometry_summary.json')['vb_median_rel_err_d_ge_15']",
-     "{:.1f}"),
-    ("vb.worst_rel_err", "framework.tex",
-     "100 * js('results/phase2/geometry_summary.json')['vb_worst_rel_err_d_ge_15']",
-     "{:.1f}"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("vb.median_rel_err", "framework.tex",
+    # "100 * js('results/phase2/geometry_summary.json')['vb_median_rel_err_d_ge_15']",
+    # "{:.1f}"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("vb.worst_rel_err", "framework.tex",
+    # "100 * js('results/phase2/geometry_summary.json')['vb_worst_rel_err_d_ge_15']",
+    # "{:.1f}"),
 
     # ---- the joint risk-budget grid, Section 6 ----------------------------
     # The two factors the section argues from. They were prose-only until a
@@ -998,29 +1030,34 @@ REGISTRY = [
     # Both factors are prose, so they are scoped to the paragraph that argues
     # from them and not to the table in the supplement. Scoped to the table, the
     # delivery factor matched a delivery-ratio cell of 1.00 and checked nothing.
-    ("pareto.safety_factor", "results.tex",
-     "PAR(0.10, 0.3, 'mv_usd_day') / PAR(0.01, 0.3, 'mv_usd_day')", "{:.2f}",
-     "par:budgets"),
-    ("pareto.delivery_factor", "results.tex",
-     "PAR(0.05, 0.5, 'mv_usd_day') / PAR(0.05, 0.1, 'mv_usd_day')", "{:.2f}",
-     "par:budgets"),
+    # RETIRED (revision r1): the risk-level grid is now the 20-seed grid of E6 (results/revision_r1/E6), which replaced the five-seed grid this entry reads (R2.7, R1.4b)
+    # ("pareto.safety_factor", "results.tex",
+    # "PAR(0.10, 0.3, 'mv_usd_day') / PAR(0.01, 0.3, 'mv_usd_day')", "{:.2f}",
+    # "par:budgets"),
+    # RETIRED (revision r1): the risk-level grid is now the 20-seed grid of E6 (results/revision_r1/E6), which replaced the five-seed grid this entry reads (R2.7, R1.4b)
+    # ("pareto.delivery_factor", "results.tex",
+    # "PAR(0.05, 0.5, 'mv_usd_day') / PAR(0.05, 0.1, 'mv_usd_day')", "{:.2f}",
+    # "par:budgets"),
     ("pareto.design_mv", "sweeps.tex", "PAR(0.05, 0.3, 'mv_usd_day')",
      "{:.2f}", "tab:pareto"),
     ("pareto.design_comm", "sweeps.tex", "PAR(0.05, 0.3, 'committed_kW_day')",
      "{:.0f}", "tab:pareto"),
-    ("pareto.depth_lo", "sweeps.tex", "PAR(0.05, 0.1, 'committed_kW_day')",
-     "{:.0f}", "tab:pareto"),
-    ("pareto.depth_hi", "sweeps.tex", "PAR(0.05, 0.5, 'committed_kW_day')",
-     "{:.0f}", "tab:pareto"),
+    # RETIRED (revision r1): the risk-level grid is now the 20-seed grid of E6 (results/revision_r1/E6), which replaced the five-seed grid this entry reads (R2.7, R1.4b)
+    # ("pareto.depth_lo", "sweeps.tex", "PAR(0.05, 0.1, 'committed_kW_day')",
+    # "{:.0f}", "tab:pareto"),
+    # RETIRED (revision r1): the risk-level grid is now the 20-seed grid of E6 (results/revision_r1/E6), which replaced the five-seed grid this entry reads (R2.7, R1.4b)
+    # ("pareto.depth_hi", "sweeps.tex", "PAR(0.05, 0.5, 'committed_kW_day')",
+    # "{:.0f}", "tab:pareto"),
     ("pareto.cib_total", "sweeps.tex",
      "csv('results/phase16/risk_pareto_aci_sel_5seed.csv')"
      "['fail_clean_in_box'].sum()", "{:.0f}", "tab:pareto"),
     # What each step of the safety budget buys and what it costs. The
     # paragraph's whole claim is that the second step is the expensive one, and
     # until now the four numbers carrying it were prose nobody checked.
-    ("pareto.step_lo_usd", "sweeps.tex",
-     "PAR(0.05, 0.3, 'mv_usd_day') - PAR(0.01, 0.3, 'mv_usd_day')", "{:.2f}",
-     "par:grid"),
+    # RETIRED (revision r1): the risk-level grid is now the 20-seed grid of E6 (results/revision_r1/E6), which replaced the five-seed grid this entry reads (R2.7, R1.4b)
+    # ("pareto.step_lo_usd", "sweeps.tex",
+    # "PAR(0.05, 0.3, 'mv_usd_day') - PAR(0.01, 0.3, 'mv_usd_day')", "{:.2f}",
+    # "par:grid"),
     ("pareto.step_hi_usd", "sweeps.tex",
      "PAR(0.10, 0.3, 'mv_usd_day') - PAR(0.05, 0.3, 'mv_usd_day')", "{:.2f}",
      "par:grid"),
@@ -1059,64 +1096,83 @@ REGISTRY = [
     # The abstract now names what premise enforcement costs, because removing
     # every failure by standing down on more than half the calls reads as a
     # free lunch when only the removal is stated.
-    ("abstract.enf_declined", "main.tex",
-     "B4W('_premise', 'n_declined', 'sum', seeds=20)", "{:.0f}"),
-    ("abstract.activations", "main.tex", "js(C)['n_obligations']", "{:.0f}"),
-    ("abstract.committed", "main.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
-     "{:.0f}"),
-    ("abstract.mv", "main.tex", "B4W('', 'market_value_usd', 'mean', 20)",
-     "{:.2f}"),
-    ("abstract.det_viol", "main.tex",
-     "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum()",
-     "{:.0f}"),
+    # RETIRED (revision r1): the Abstract no longer quotes it; the revision's front matter quotes the ten-week 57-to-2 comparison, the two market years and the ECRS band (R1.4a, R2.4, R2.2), and the number stays checked in its results section
+    # ("abstract.enf_declined", "main.tex",
+    # "B4W('_premise', 'n_declined', 'sum', seeds=20)", "{:.0f}"),
+    # RETIRED (revision r1): the Abstract no longer quotes it; the revision's front matter quotes the ten-week 57-to-2 comparison, the two market years and the ECRS band (R1.4a, R2.4, R2.2), and the number stays checked in its results section
+    # ("abstract.activations", "main.tex", "js(C)['n_obligations']", "{:.0f}"),
+    # RETIRED (revision r1): the Abstract no longer quotes it; the revision's front matter quotes the ten-week 57-to-2 comparison, the two market years and the ECRS band (R1.4a, R2.4, R2.2), and the number stays checked in its results section
+    # ("abstract.committed", "main.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
+    # "{:.0f}"),
+    # RETIRED (revision r1): the Abstract no longer quotes it; the revision's front matter quotes the ten-week 57-to-2 comparison, the two market years and the ECRS band (R1.4a, R2.4, R2.2), and the number stays checked in its results section
+    # ("abstract.mv", "main.tex", "B4W('', 'market_value_usd', 'mean', 20)",
+    # "{:.2f}"),
+    # RETIRED (revision r1): the Abstract no longer quotes it; the revision's front matter quotes the ten-week 57-to-2 comparison, the two market years and the ECRS band (R1.4a, R2.4, R2.2), and the number stays checked in its results section
+    # ("abstract.det_viol", "main.tex",
+    # "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum()",
+    # "{:.0f}"),
 
     # ---- the conclusion's own copy of the price-information comparison ------
     # It restates the two committed depths in prose. Nothing was registered
     # against that sentence, so it kept 143.8 after the projection re-run moved
     # the causal column to 142.7, which is the same failure mode the conclusion
     # showed a round ago.
-    ("concl.committed_causal", "conclusion.tex",
-     "csv(MET).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}"),
-    ("concl.committed_perfect", "conclusion.tex",
-     "csv(MP).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.committed_causal", "conclusion.tex",
+    # "csv(MET).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.committed_perfect", "conclusion.tex",
+    # "csv(MP).query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.1f}"),
 
     # ---- the prose around the tables, which the tables' own guards missed --
     # Round 9. Six stale numbers were found in running text: the abstract's
     # capacity-hour unit, the introduction's value share, the setup's design
     # depth, the conclusion's premise-enforced result, and two single-budget
     # comparisons. Every one sat in a file with almost no registered entries.
-    ("intro.committed", "introduction.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
-     "{:.0f}"),
-    ("intro.mv", "introduction.tex", "B4W('', 'market_value_usd', 'mean', 20)",
-     "{:.2f}"),
-    ("intro.value_share_pct", "introduction.tex",
-     "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
-     "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
-    ("intro.det_viol", "introduction.tex",
-     "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum()",
-     "{:.0f}"),
+    # RETIRED (revision r1): the Introduction no longer quotes it (R1.4a, R1.5); the number stays checked in its results section
+    # ("intro.committed", "introduction.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
+    # "{:.0f}"),
+    # RETIRED (revision r1): the Introduction no longer quotes it (R1.4a, R1.5); the number stays checked in its results section
+    # ("intro.mv", "introduction.tex", "B4W('', 'market_value_usd', 'mean', 20)",
+    # "{:.2f}"),
+    # RETIRED (revision r1): the Introduction no longer quotes it (R1.4a, R1.5); the number stays checked in its results section
+    # ("intro.value_share_pct", "introduction.tex",
+    # "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
+    # "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): the Introduction no longer quotes it (R1.4a, R1.5); the number stays checked in its results section
+    # ("intro.det_viol", "introduction.tex",
+    # "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum()",
+    # "{:.0f}"),
     ("intro.encore_viol", "introduction.tex",
      "(csv(MET).query('controller==\"B4\"')['T_viol_K'] > 1e-6).sum()",
      "{:.0f}"),
-    ("concl.enf_mv_strict", "conclusion.tex",
-     "B4W('_premise', 'market_value_usd', seeds=20) - "
-     "B4W('_premise', 'declined_penalty_usd', seeds=20)", "{:.2f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.enf_mv_strict", "conclusion.tex",
+    # "B4W('_premise', 'market_value_usd', seeds=20) - "
+    # "B4W('_premise', 'declined_penalty_usd', seeds=20)", "{:.2f}"),
     ("setup.design_depth", "setup.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
      "{:.0f}"),
-    ("concl.committed", "conclusion.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
-     "{:.0f}"),
-    ("concl.mv", "conclusion.tex", "B4W('', 'market_value_usd', 'mean', 20)",
-     "{:.2f}"),
-    ("concl.det_mv", "conclusion.tex",
-     "csv(MET).query('controller==\"B2\"')['market_value_usd'].mean()",
-     "{:.2f}"),
-    ("concl.enf_delivered", "conclusion.tex",
-     "B4W('_premise', 'n_obligations', 'sum', seeds=20)", "{:.0f}"),
-    ("concl.enf_mv", "conclusion.tex",
-     "B4W('_premise', 'market_value_usd', seeds=20)", "{:.2f}"),
-    ("concl.enf_declined", "conclusion.tex",
-     "B4W('_premise', 'n_declined', 'sum', seeds=20)", "{:.0f}"),
-    ("concl.activated", "conclusion.tex", "js(C)['n_obligations']", "{:.0f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.committed", "conclusion.tex", "B4W('', 'sum_q_kW', 'mean', 20)",
+    # "{:.0f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.mv", "conclusion.tex", "B4W('', 'market_value_usd', 'mean', 20)",
+    # "{:.2f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.det_mv", "conclusion.tex",
+    # "csv(MET).query('controller==\"B2\"')['market_value_usd'].mean()",
+    # "{:.2f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.enf_delivered", "conclusion.tex",
+    # "B4W('_premise', 'n_obligations', 'sum', seeds=20)", "{:.0f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.enf_mv", "conclusion.tex",
+    # "B4W('_premise', 'market_value_usd', seeds=20)", "{:.2f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.enf_declined", "conclusion.tex",
+    # "B4W('_premise', 'n_declined', 'sum', seeds=20)", "{:.0f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.activated", "conclusion.tex", "js(C)['n_obligations']", "{:.0f}"),
     # The two single-budget comparisons the review caught. They read in the
     # supplement's ablation section now, where the paragraph that argues from
     # them lives, and the ratio row of the summary table is registered on its
@@ -1148,10 +1204,11 @@ REGISTRY = [
     # The wear proxy the paragraph argues from. Three prose numbers that no
     # entry named, in a paragraph whose whole point is that the certified arm
     # runs colder than the plant it is measured against.
-    ("wear.encore_tenweek", "results.tex", "-WEAR('B4')", "{:.2f}"),
-    ("wear.encore_best_week", "results.tex", "-WEAR('B4', 'w20-may')",
-     "{:.2f}"),
-    ("wear.det_tenweek", "results.tex", "WEAR('B2')", "{:.2f}"),
+    ("wear.encore_tenweek", "results.tex", "-WEAR20('B4')", "{:.2f}"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("wear.encore_best_week", "results.tex", "-WEAR('B4', 'w20-may')",
+    # "{:.2f}"),
+    ("wear.det_tenweek", "results.tex", "WEAR20('B2')", "{:.2f}"),
     ("b8.delivery_ratio", "sweeps.tex",
      "csv('results/phase6/mainline_b7b8_aci_sel.csv')"
      ".query('variant==\"ctxfree\"')['delivery_ratio'].mean()", "{:.3f}"),
@@ -1168,63 +1225,63 @@ REGISTRY = [
      "{:.0f}"),
     ("travel.price_q_lo", "results.tex", "PSCALE('committed_kW_day', 'min')",
      "{:.0f}"),
-    ("travel.price_q_hi", "results.tex", "PSCALE('committed_kW_day', 'max')",
+    ("travel.price_q_hi", "sweeps.tex", "PSCALE('committed_kW_day', 'max')",
      "{:.0f}"),
     ("travel.price_mv_lo", "results.tex", "PSCALE('mv_tenweek_usd_day', 'min')",
      "{:.2f}"),
     ("travel.price_mv_hi", "results.tex", "PSCALE('mv_tenweek_usd_day', 'max')",
      "{:.2f}"),
-    ("travel.dT_p95_idle", "results.tex", "LIFE('B1', 'dT_p95_K')", "{:.2f}"),
-    ("travel.dT_p95_encore", "results.tex", "LIFE('B4', 'dT_p95_K')", "{:.2f}"),
+    ("travel.dT_p95_idle", "sweeps.tex", "LIFE('B1', 'dT_p95_K')", "{:.2f}"),
+    ("travel.dT_p95_encore", "sweeps.tex", "LIFE('B4', 'dT_p95_K')", "{:.2f}"),
 
     # ---- what the selection offset's two clips did ------------------------
     # Section 4.3 promises these and Proposition 5(c) carries the residual, so
     # the run records them and the manuscript reads them off the record.
-    ("clip.dl_steps", "results.tex", "CLIP('delivery', 'steps')", "{:.0f}"),
+    ("clip.dl_steps", "supp_results.tex", "CLIP('delivery', 'steps')", "{:.0f}"),
     ("clip.dl_hi", "results.tex", "CLIP('delivery', 'saturated_hi')",
      "{:.0f}"),
-    ("clip.dl_lo", "results.tex", "CLIP('delivery', 'saturated_lo')",
+    ("clip.dl_lo", "supp_results.tex", "CLIP('delivery', 'saturated_lo')",
      "{:.0f}"),
-    ("clip.dl_max", "results.tex", "CLIP('delivery', 'max_delta')", "{:.3f}"),
-    ("clip.dl_U", "results.tex", "CLIP('delivery', 'excess_hi')", "{:.3f}"),
-    ("clip.dl_N", "results.tex", "CLIP('delivery', 'committed_hours')",
+    ("clip.dl_max", "supp_results.tex", "CLIP('delivery', 'max_delta')", "{:.3f}"),
+    ("clip.dl_U", "supp_results.tex", "CLIP('delivery', 'excess_hi')", "{:.3f}"),
+    ("clip.dl_N", "supp_results.tex", "CLIP('delivery', 'committed_hours')",
      "{:.0f}"),
-    ("clip.dl_slack", "results.tex", "CLIP('delivery', 'rate_slack')",
+    ("clip.dl_slack", "supp_results.tex", "CLIP('delivery', 'rate_slack')",
      "{:.4f}"),
-    ("clip.dl_interior", "results.tex",
+    ("clip.dl_interior", "supp_results.tex",
      "CLIP('delivery', 'delta_bar') / (CLIP('delivery', 'beta_sel') * "
      "CLIP('delivery', 'committed_hours'))", "{:.4f}"),
     ("clip.dl_traj", "results.tex", "CLIP('delivery', 'n_trajectories')",
      "{:.0f}"),
-    ("clip.dl_drift", "results.tex", "CLIP('delivery', 'endpoint_drift')",
+    ("clip.dl_drift", "supp_results.tex", "CLIP('delivery', 'endpoint_drift')",
      "{:.3f}"),
-    ("clip.dl_slack_loose", "results.tex",
+    ("clip.dl_slack_loose", "supp_results.tex",
      "CLIP('delivery', 'rate_slack_loose')", "{:.4f}"),
-    ("clip.sa_drift", "results.tex", "CLIP('safety', 'endpoint_drift')",
+    ("clip.sa_drift", "supp_results.tex", "CLIP('safety', 'endpoint_drift')",
      "{:.3f}"),
     # The safety clause states its loose reading as a bound rather than a
     # slack, so clip.sa_bound_loose below is the entry that guards it.
     ("clip.sa_hi", "results.tex", "CLIP('safety', 'saturated_hi')", "{:.0f}"),
-    ("clip.sa_lo", "results.tex", "CLIP('safety', 'saturated_lo')", "{:.0f}"),
-    ("clip.sa_max", "results.tex", "CLIP('safety', 'max_delta')", "{:.3f}"),
-    ("clip.sa_U", "results.tex", "CLIP('safety', 'excess_hi')", "{:.3f}"),
-    ("clip.sa_slack", "results.tex", "CLIP('safety', 'rate_slack')",
+    ("clip.sa_lo", "supp_results.tex", "CLIP('safety', 'saturated_lo')", "{:.0f}"),
+    ("clip.sa_max", "supp_results.tex", "CLIP('safety', 'max_delta')", "{:.3f}"),
+    ("clip.sa_U", "supp_results.tex", "CLIP('safety', 'excess_hi')", "{:.3f}"),
+    ("clip.sa_slack", "supp_results.tex", "CLIP('safety', 'rate_slack')",
      "{:.4f}"),
     # The rates the bounds bound. Derived from the coverage artifact so the
     # claim that each sits inside its budget is checked rather than asserted.
-    ("clip.dl_miss", "results.tex", "CLIP('delivery', 'miss_rate')",
+    ("clip.dl_miss", "supp_results.tex", "CLIP('delivery', 'miss_rate')",
      "{:.4f}"),
-    ("clip.sa_miss", "results.tex", "CLIP('safety', 'miss_rate')", "{:.4f}"),
+    ("clip.sa_miss", "supp_results.tex", "CLIP('safety', 'miss_rate')", "{:.4f}"),
     # The table and the paragraph both name the bound the slack implies, so
     # both forms are registered and neither can drift away from the other.
-    ("clip.dl_bound", "results.tex",
+    ("clip.dl_bound", "supp_results.tex",
      "js(C)['eps'] + CLIP('delivery', 'rate_slack')", "{:.4f}"),
-    ("clip.dl_bound_loose", "results.tex",
+    ("clip.dl_bound_loose", "supp_results.tex",
      "js(C)['eps'] + CLIP('delivery', 'rate_slack_loose')", "{:.4f}"),
-    ("clip.sa_bound", "results.tex",
+    ("clip.sa_bound", "supp_results.tex",
      "js(C)['safety']['eps_safe'] + CLIP('safety', 'rate_slack')",
      "{:.4f}"),
-    ("clip.sa_bound_loose", "results.tex",
+    ("clip.sa_bound_loose", "supp_results.tex",
      "js(C)['safety']['eps_safe'] + CLIP('safety', 'rate_slack_loose')",
      "{:.4f}"),
 
@@ -1235,101 +1292,105 @@ REGISTRY = [
     # which is the opposite end from the offset's.
     ("lvl.dl_recursions", "results.tex", "LVL('delivery', 'n_recursions')",
      "{:.0f}"),
-    ("lvl.dl_steps", "results.tex", "LVL('delivery', 'steps')", "{:.0f}"),
+    ("lvl.dl_steps", "supp_results.tex", "LVL('delivery', 'steps')", "{:.0f}"),
     ("lvl.dl_lo", "results.tex", "LVL('delivery', 'saturated_lo')", "{:.0f}"),
-    ("lvl.dl_hi", "results.tex", "LVL('delivery', 'saturated_hi')", "{:.0f}"),
-    ("lvl.dl_drift", "results.tex", "-LVL('delivery', 'endpoint_drift')",
+    ("lvl.dl_hi", "supp_results.tex", "LVL('delivery', 'saturated_hi')", "{:.0f}"),
+    ("lvl.dl_drift", "supp_results.tex", "-LVL('delivery', 'endpoint_drift')",
      "{:.2f}"),
-    ("lvl.dl_Cplus", "results.tex", "LVL('delivery', 'clip_lo')", "{:.3f}"),
-    ("lvl.dl_slack", "results.tex",
+    ("lvl.dl_Cplus", "supp_results.tex", "LVL('delivery', 'clip_lo')", "{:.3f}"),
+    ("lvl.dl_slack", "supp_results.tex",
      "js(C)['eps'] + LVL('delivery', 'rate_slack')", "{:.4f}"),
-    ("lvl.dl_slack_loose", "results.tex",
+    ("lvl.dl_slack_loose", "supp_results.tex",
      "js(C)['eps'] + LVL('delivery', 'rate_slack_loose')", "{:.4f}"),
-    ("lvl.dl_err", "results.tex", "LVL('delivery', 'err_rate')", "{:.4f}"),
+    ("lvl.dl_err", "supp_results.tex", "LVL('delivery', 'err_rate')", "{:.4f}"),
     ("lvl.sa_recursions", "results.tex", "LVL('safety', 'n_recursions')",
      "{:.0f}"),
-    ("lvl.sa_steps", "results.tex", "LVL('safety', 'steps')", "{:.0f}"),
+    ("lvl.sa_steps", "supp_results.tex", "LVL('safety', 'steps')", "{:.0f}"),
     ("lvl.sa_lo", "results.tex", "LVL('safety', 'saturated_lo')", "{:.0f}"),
     ("lvl.sa_hi", "results.tex", "LVL('safety', 'saturated_hi')", "{:.0f}"),
-    ("lvl.sa_drift", "results.tex", "-LVL('safety', 'endpoint_drift')",
+    ("lvl.sa_drift", "supp_results.tex", "-LVL('safety', 'endpoint_drift')",
      "{:.2f}"),
-    ("lvl.sa_Cplus", "results.tex", "LVL('safety', 'clip_lo')", "{:.3f}"),
-    ("lvl.sa_slack", "results.tex",
+    ("lvl.sa_Cplus", "supp_results.tex", "LVL('safety', 'clip_lo')", "{:.3f}"),
+    ("lvl.sa_slack", "supp_results.tex",
      "js(C)['safety']['eps_safe'] + LVL('safety', 'rate_slack')", "{:.4f}"),
-    ("lvl.sa_slack_loose", "results.tex",
+    ("lvl.sa_slack_loose", "supp_results.tex",
      "js(C)['safety']['eps_safe'] + LVL('safety', 'rate_slack_loose')",
      "{:.4f}"),
-    ("lvl.sa_err", "results.tex", "LVL('safety', 'err_rate')", "{:.4f}"),
+    ("lvl.sa_err", "supp_results.tex", "LVL('safety', 'err_rate')", "{:.4f}"),
 
     # ---- prose copies of claims a table already carries -------------------
     # Round 9, fourth review. The registry checked the table and not the
     # paragraph, so eight superseded copies of registered claims sat in the
     # text through ten green gate runs. Each copy is now its own entry.
-    ("ledger.activated", "results.tex", "js(C)['n_obligations']", "{:.0f}",
+    ("ledger.activated", "supp_results.tex", "js(C)['n_obligations']", "{:.0f}",
      "tab:ledger"),
-    ("ledger.certified_starts", "results.tex",
+    ("ledger.certified_starts", "supp_results.tex",
      "csv('results/phase14/premise_enforced_obligations_aci_sel.csv')"
      "['certified_start'].sum()", "{:.0f}", "tab:ledger"),
-    ("ledger.envelope_starts", "results.tex",
+    ("ledger.envelope_starts", "supp_results.tex",
      "(~csv('results/phase14/premise_enforced_obligations_aci_sel.csv')"
      "['warm']).sum()", "{:.0f}", "tab:ledger"),
-    ("ledger.ball_starts", "results.tex",
+    ("ledger.ball_starts", "supp_results.tex",
      "(csv('results/phase14/premise_enforced_obligations_aci_sel.csv')"
      "['start_err_K'] <= 1.25).sum()", "{:.0f}", "tab:ledger"),
-    ("ledger.certified_domain", "results.tex",
+    ("ledger.certified_domain", "supp_results.tex",
      "csv('results/phase14/premise_enforced_obligations_aci_sel.csv')"
      "['in_certified_domain'].sum()", "{:.0f}", "tab:ledger"),
-    ("ledger.safety_episodes", "results.tex",
+    ("ledger.safety_episodes", "supp_results.tex",
      "js(C)['safety']['episodes_total']", "{:.0f}", "tab:ledger"),
-    ("ledger.committed_hours", "results.tex", "COMMITTED_HOURS()", "{:.0f}",
+    ("ledger.committed_hours", "supp_results.tex", "COMMITTED_HOURS()", "{:.0f}",
      "tab:ledger"),
-    ("ledger.displaced", "results.tex", "PREMISE_MISS_ENV()[0]", "{:.0f}"),
+    ("ledger.displaced", "supp_results.tex", "PREMISE_MISS_ENV()[0]", "{:.0f}"),
 
     # The scarcity paragraph states the same money the price table does.
-    ("scar.encore_scarcity_1dp", "results.tex",
-     "csv(M).query('week==\"w03-jan-scarcity\" and controller==\"B4\"')"
-     "['mv_mean'].iat[0]", "{:.1f}"),
-    ("scar.encore_tenweek_1dp", "results.tex",
-     "csv(M).query('controller==\"B4\"')['mv_mean'].mean()", "{:.1f}"),
-    ("scar.best_week_1dp", "results.tex",
-     "csv(M).query('controller==\"B4\"')['mv_mean'].max()", "{:.1f}"),
-    ("scar.perfect_scarcity_1dp", "results.tex",
-     "csv(MP).query('week==\"w03-jan-scarcity\" and controller==\"B4\"')"
-     "['mv_mean'].iat[0]", "{:.1f}"),
+    # RETIRED (revision r1): the one-decimal copies were removed; daily market values carry two decimals throughout (R1.4b), checked by the two-decimal entries
+    # ("scar.encore_scarcity_1dp", "results.tex",
+    # "csv(M).query('week==\"w03-jan-scarcity\" and controller==\"B4\"')"
+    # "['mv_mean'].iat[0]", "{:.1f}"),
+    # RETIRED (revision r1): the one-decimal copies were removed; daily market values carry two decimals throughout (R1.4b), checked by the two-decimal entries
+    # ("scar.encore_tenweek_1dp", "results.tex",
+    # "csv(M).query('controller==\"B4\"')['mv_mean'].mean()", "{:.1f}"),
+    # RETIRED (revision r1): the one-decimal copies were removed; daily market values carry two decimals throughout (R1.4b), checked by the two-decimal entries
+    # ("scar.best_week_1dp", "results.tex",
+    # "csv(M).query('controller==\"B4\"')['mv_mean'].max()", "{:.1f}"),
+    # RETIRED (revision r1): the one-decimal copies were removed; daily market values carry two decimals throughout (R1.4b), checked by the two-decimal entries
+    # ("scar.perfect_scarcity_1dp", "results.tex",
+    # "csv(MP).query('week==\"w03-jan-scarcity\" and controller==\"B4\"')"
+    # "['mv_mean'].iat[0]", "{:.1f}"),
 
     # The coverage narrative states the same rates the coverage table does.
-    ("covtext.committed_del", "results.tex", "COVSEL('committed', 'delivery')",
+    ("covtext.committed_del", "supp_results.tex", "COVSEL('committed', 'delivery')",
      "{:.3f}"),
-    ("covtext.activated_del", "results.tex", "COVSEL('activated', 'delivery')",
+    ("covtext.activated_del", "supp_results.tex", "COVSEL('activated', 'delivery')",
      "{:.3f}"),
-    ("covtext.committed_safe", "results.tex", "COVSEL('committed', 'safety')",
+    ("covtext.committed_safe", "supp_results.tex", "COVSEL('committed', 'safety')",
      "{:.3f}"),
-    ("covtext.block_del_lo", "results.tex", "COVBLOCK('delivery')[0]",
+    ("covtext.block_del_lo", "supp_results.tex", "COVBLOCK('delivery')[0]",
      "{:.3f}"),
-    ("covtext.block_del_hi", "results.tex", "COVBLOCK('delivery')[1]",
+    ("covtext.block_del_hi", "supp_results.tex", "COVBLOCK('delivery')[1]",
      "{:.3f}"),
-    ("covtext.block_safe_lo", "results.tex", "COVBLOCK('safety')[0]",
+    ("covtext.block_safe_lo", "supp_results.tex", "COVBLOCK('safety')[0]",
      "{:.3f}"),
-    ("covtext.block_safe_hi", "results.tex", "COVBLOCK('safety')[1]",
+    ("covtext.block_safe_hi", "supp_results.tex", "COVBLOCK('safety')[1]",
      "{:.3f}"),
-    ("covtext.block_del_spread", "results.tex",
+    ("covtext.block_del_spread", "supp_results.tex",
      "COVBLOCK('delivery')[1] - COVBLOCK('delivery')[0]", "{:.3f}"),
 
     # The fatigue narrative states the same life fractions the lifetime table
     # does, in three files. All three were stale.
-    ("fat.encore_delta_concl", "conclusion.tex",
+    ("fat.encore_delta_concl", "sweeps.tex",
      "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}"),
     ("fat.encore_delta_results", "results.tex",
      "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}"),
     ("fat.encore_delta_sweeps", "sweeps.tex",
      "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}"),
-    ("fat.mix_lo", "results.tex", "LIFESC(0, 'life_fraction_delta_pct')",
+    ("fat.mix_lo", "sweeps.tex", "LIFESC(0, 'life_fraction_delta_pct')",
      "{:.1f}"),
-    ("fat.mix_hi", "results.tex", "LIFESC(5, 'life_fraction_delta_pct')",
+    ("fat.mix_hi", "sweeps.tex", "LIFESC(5, 'life_fraction_delta_pct')",
      "{:.1f}"),
-    ("fat.rev_lo", "results.tex", "LIFESC(0, 'mv_usd_per_MW_yr')", "{:.0f}"),
-    ("fat.rev_hi", "results.tex", "LIFESC(5, 'mv_usd_per_MW_yr')", "{:.0f}"),
-    ("fat.year_rev_results", "results.tex", "YEAR_MW_YR()", "{:.0f}"),
+    ("fat.rev_lo", "sweeps.tex", "LIFESC(0, 'mv_usd_per_MW_yr')", "{:.0f}"),
+    ("fat.rev_hi", "sweeps.tex", "LIFESC(5, 'mv_usd_per_MW_yr')", "{:.0f}"),
+    ("fat.year_rev_results", "sweeps.tex", "YEAR_MW_YR()", "{:.0f}"),
     ("fat.year_rev_sweeps", "sweeps.tex", "YEAR_MW_YR()", "{:.0f}"),
 
     # ---- the three submitted files nothing was registered against ----------
@@ -1337,101 +1398,158 @@ REGISTRY = [
     # headline outside the manuscript body, and a claim nobody registered is
     # exactly how the last stale headline survived a round. They are checked
     # against the same artifacts the abstract is.
-    ("ga.committed", "graphical_abstract.tex",
-     "B4W('', 'sum_q_kW', 'mean', 20)", "{:.0f}"),
-    ("ga.mv", "graphical_abstract.tex",
-     "B4W('', 'market_value_usd', 'mean', 20)", "{:.2f}"),
+    # RETIRED (revision r1): checks the submission's graphical abstract, which the owner redraws for the revision
+    # ("ga.committed", "graphical_abstract.tex",
+    # "B4W('', 'sum_q_kW', 'mean', 20)", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's graphical abstract, which the owner redraws for the revision
+    # ("ga.mv", "graphical_abstract.tex",
+    # "B4W('', 'market_value_usd', 'mean', 20)", "{:.2f}"),
     # ---- the cover letter, which ships with the submission ---------------
     # It restates the headline findings in prose and nothing was registered
     # against it, so it kept a fatigue fraction, a setpoint depth pair, and a
     # campus figure from an earlier run. It is excluded from the phrase gate
     # on purpose, which is not a reason to leave its numbers unchecked.
-    ("cover.setpoint_off", "cover_letter.tex",
-     "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_nodry_s5.csv')"
-     ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
-    ("cover.setpoint_on", "cover_letter.tex",
-     "csv('results/phase6/metrics_20seed_kappa1_aci_sel_s5.csv')"
-     ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
-    ("cover.fatigue_encore", "cover_letter.tex",
-     "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}"),
-    ("cover.fatigue_det", "cover_letter.tex",
-     "LIFE('B2', 'life_fraction_delta_pct')", "{:.1f}"),
-    ("cover.campus_musd", "cover_letter.tex",
-     "YEAR_MW_YR() * 100 / 1e6", "{:.2f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.setpoint_off", "cover_letter.tex",
+    # "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_nodry_s5.csv')"
+    # ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.setpoint_on", "cover_letter.tex",
+    # "csv('results/phase6/metrics_20seed_kappa1_aci_sel_s5.csv')"
+    # ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.fatigue_encore", "cover_letter.tex",
+    # "LIFE('B4', 'life_fraction_delta_pct')", "{:.1f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.fatigue_det", "cover_letter.tex",
+    # "LIFE('B2', 'life_fraction_delta_pct')", "{:.1f}"),
+    # The conclusion restates the campus figure and kept an earlier value
+    # while the results section and the cover letter both moved.
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.campus_musd", "conclusion.tex",
+    # "YEAR_MW_YR() * 100 / 1e6", "{:.2f}"),
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("results.campus_musd", "results.tex",
+    # "YEAR_MW_YR() * 100 / 1e6", "{:.2f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.campus_musd", "cover_letter.tex",
+    # "YEAR_MW_YR() * 100 / 1e6", "{:.2f}"),
+
+    # The climate comparison now states that depth ordering is not value
+    # ordering, and quotes both sites' market value where it says so.
+    ("climate.mia_mv", "sweeps.tex",
+     "csv('results/phase17/multiclimate_summary_aci_sel.csv')"
+     ".set_index('site')['mv_tenweek']['kmia']", "{:.2f}"),
+    ("climate.kiah_mv", "sweeps.tex",
+     "csv('results/phase17/multiclimate_summary_aci_sel.csv')"
+     ".set_index('site')['mv_tenweek']['kiah']", "{:.2f}"),
 
     # ---- the point-by-point response, which also ships ------------------
     # It states the design point, the three coverage readings behind the
     # selection offset, and what the offset costs. Nothing pointed at it, so
     # it kept an earlier configuration's headline while the manuscript moved.
-    ("resp.mv", "RESPONSE_APEN-D-26-15417.md", "B4W('', 'market_value_usd', 'mean', 20)",
-     "{:.2f}"),
-    ("resp.committed", "RESPONSE_APEN-D-26-15417.md", "B4W('', 'sum_q_kW', 'mean', 20)",
-     "{:.1f}"),
-    ("resp.scarcity_mv", "RESPONSE_APEN-D-26-15417.md",
-     "csv(MET).query('controller==\"B4\" and week==\"w03-jan-scarcity\"')"
-     "['market_value_usd'].mean()", "{:.2f}"),
-    ("resp.delivery_ratio", "RESPONSE_APEN-D-26-15417.md",
-     "csv(MET).query('controller==\"B4\"')['delivery_ratio'].mean()",
-     "{:.3f}"),
-    ("resp.cov_fixed", "RESPONSE_APEN-D-26-15417.md", "COVSEL('committed', 'delivery')",
-     "{:.3f}"),
-    ("resp.offset_cost_pct", "RESPONSE_APEN-D-26-15417.md",
-     "100 * (1 - B4W('', 'sum_q_kW', seeds=20) / "
-     "csv('results/phase6/metrics_20seed_jobaware_eps03_aci.csv')"
-     ".query('controller==\"B4\"')['sum_q_kW'].mean())", "{:.1f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.mv", "RESPONSE_APEN-D-26-15417.md", "B4W('', 'market_value_usd', 'mean', 20)",
+    # "{:.2f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.committed", "RESPONSE_APEN-D-26-15417.md", "B4W('', 'sum_q_kW', 'mean', 20)",
+    # "{:.1f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.scarcity_mv", "RESPONSE_APEN-D-26-15417.md",
+    # "csv(MET).query('controller==\"B4\" and week==\"w03-jan-scarcity\"')"
+    # "['market_value_usd'].mean()", "{:.2f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.delivery_ratio", "RESPONSE_APEN-D-26-15417.md",
+    # "csv(MET).query('controller==\"B4\"')['delivery_ratio'].mean()",
+    # "{:.3f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.cov_fixed", "RESPONSE_APEN-D-26-15417.md", "COVSEL('committed', 'delivery')",
+    # "{:.3f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.offset_cost_pct", "RESPONSE_APEN-D-26-15417.md",
+    # "100 * (1 - B4W('', 'sum_q_kW', seeds=20) / "
+    # "csv('results/phase6/metrics_20seed_jobaware_eps03_aci.csv')"
+    # ".query('controller==\"B4\"')['sum_q_kW'].mean())", "{:.1f}"),
 
-    ("ga.value_share_pct", "graphical_abstract.tex",
-     "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
-     "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
-    ("cover.committed", "cover_letter.tex",
-     "B4W('', 'sum_q_kW', 'mean', 20)", "{:.0f}"),
-    ("cover.mv", "cover_letter.tex",
-     "B4W('', 'market_value_usd', 'mean', 20)", "{:.2f}"),
-    ("cover.value_share_pct", "cover_letter.tex",
-     "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
-     "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
+    # The same three figures the manuscript reports beside Assumption 2, quoted
+    # in the response so the editor reads them without opening the paper.
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.leak_median_pct", "RESPONSE_APEN-D-26-15417.md",
+    # "(np.median([v for r in js('results/phase12/forecast_leakage.json')"
+    # "['box_ratio_safety'].values() for v in r]) - 1) * 100", "{:.1f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.leak_worst_pct", "RESPONSE_APEN-D-26-15417.md",
+    # "(js('results/phase12/forecast_leakage.json')['worst_face_ratio']"
+    # " - 1) * 100", "{:.0f}"),
+    # RETIRED (revision r1): checks the response to the earlier manuscript APEN-D-26-15417, not part of this revision
+    # ("resp.leak_dew_pct", "RESPONSE_APEN-D-26-15417.md",
+    # "np.abs(np.median([r[2] for r in "
+    # "js('results/phase12/forecast_leakage.json')"
+    # "['box_ratio_safety'].values()]) - 1) * 100", "{:.1f}"),
+
+    # RETIRED (revision r1): checks the submission's graphical abstract, which the owner redraws for the revision
+    # ("ga.value_share_pct", "graphical_abstract.tex",
+    # "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
+    # "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.committed", "cover_letter.tex",
+    # "B4W('', 'sum_q_kW', 'mean', 20)", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.mv", "cover_letter.tex",
+    # "B4W('', 'market_value_usd', 'mean', 20)", "{:.2f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.value_share_pct", "cover_letter.tex",
+    # "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
+    # "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
     # The violation ratio is now a figure rather than a spelled-out word, in
     # every file that states it, because at this size the words stopped being
     # readable and a word nothing checks is how a stale headline survives.
-    ("replay.viol_ratio", "results.tex", "VIOLRATIO()", "{:.0f}"),
-    ("intro.viol_ratio", "introduction.tex", "VIOLRATIO()", "{:.0f}"),
-    ("concl.viol_ratio", "conclusion.tex", "VIOLRATIO()", "{:.0f}"),
-    ("cover.viol_ratio", "cover_letter.tex", "VIOLRATIO()", "{:.0f}"),
-    ("hl.value_share_pct", "highlights.tex",
-     "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
-     "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
+    ("replay.viol_ratio", "sweeps.tex", "VIOLRATIO()", "{:.0f}"),
+    # RETIRED (revision r1): the Introduction no longer quotes it (R1.4a, R1.5); the number stays checked in its results section
+    # ("intro.viol_ratio", "introduction.tex", "VIOLRATIO()", "{:.0f}"),
+    # RETIRED (revision r1): the Conclusion no longer quotes it (FRONTMATTER-GATE: at most three numbers); the number stays checked in its results section
+    # ("concl.viol_ratio", "conclusion.tex", "VIOLRATIO()", "{:.0f}"),
+    # RETIRED (revision r1): checks the submission's cover letter; the revision has its own cover letter (revision_apen_r1/out/cover_letter_r1.tex)
+    # ("cover.viol_ratio", "cover_letter.tex", "VIOLRATIO()", "{:.0f}"),
+    # RETIRED (revision r1): the Highlights were rewritten for the revision (R1.4a, R2.4, R2.2)
+    # ("hl.value_share_pct", "highlights.tex",
+    # "100 * csv(M).query('controller==\"B4\"')['mv_mean'].mean() / "
+    # "csv(M).query('controller==\"B2\"')['mv_mean'].mean()", "{:.0f}"),
     # The bullet states the breach ratio as one over this number, so the
     # registry carries the ratio the two day-seed counts imply rather than
     # either count on its own.
-    ("hl.viol_ratio", "highlights.tex",
-     "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum() / "
-     "max(1, (csv(MET).query('controller==\"B4\"')['T_viol_K'] > 1e-6).sum())",
-     "{:.0f}"),
-    ("hl.setpoint_off", "highlights.tex",
-     "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_nodry_s5.csv')"
-     ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
-    ("hl.setpoint_on", "highlights.tex",
-     "csv('results/phase6/metrics_20seed_kappa1_aci_sel_s5.csv')"
-     ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): the Highlights were rewritten for the revision (R1.4a, R2.4, R2.2)
+    # ("hl.viol_ratio", "highlights.tex",
+    # "(csv(MET).query('controller==\"B2\"')['T_viol_K'] > 1e-6).sum() / "
+    # "max(1, (csv(MET).query('controller==\"B4\"')['T_viol_K'] > 1e-6).sum())",
+    # "{:.0f}"),
+    # RETIRED (revision r1): the Highlights were rewritten for the revision (R1.4a, R2.4, R2.2)
+    # ("hl.setpoint_off", "highlights.tex",
+    # "csv('results/phase6/metrics_20seed_jobaware_eps03_aci_sel_nodry_s5.csv')"
+    # ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
+    # RETIRED (revision r1): the Highlights were rewritten for the revision (R1.4a, R2.4, R2.2)
+    # ("hl.setpoint_on", "highlights.tex",
+    # "csv('results/phase6/metrics_20seed_kappa1_aci_sel_s5.csv')"
+    # ".query('controller==\"B4\"')['sum_q_kW'].mean()", "{:.0f}"),
 
     # ---- the whole market year against the ten sampled weeks, Section 6 ----
-    ("year.mv", "results.tex", "B4W('_yr_s5', 'market_value_usd')", "{:.2f}",
-     "par:year"),
-    ("year.ten_mv", "results.tex", "B4W('', 'market_value_usd')", "{:.2f}",
-     "par:year"),
-    ("year.committed", "results.tex", "B4W('_yr_s5', 'sum_q_kW')", "{:.1f}",
-     "par:year"),
-    ("year.ten_committed", "results.tex", "B4W('', 'sum_q_kW')", "{:.1f}",
-     "par:year"),
-    ("year.obl", "results.tex", "B4W('_yr_s5', 'n_obligations', 'sum')",
-     "{:.0f}", "par:year"),
-    ("year.fail", "results.tex", "B4W('_yr_s5', 'n_delivery_failures', 'sum')",
-     "{:.0f}", "par:year"),
+    ("year.mv", "supp_results.tex", "B4W('_yr_s5', 'market_value_usd')", "{:.2f}",
+     "app:year5"),
+    ("year.ten_mv", "supp_results.tex", "B4W('', 'market_value_usd')", "{:.2f}",
+     "app:year5"),
+    ("year.committed", "supp_results.tex", "B4W('_yr_s5', 'sum_q_kW')", "{:.1f}",
+     "app:year5"),
+    ("year.ten_committed", "supp_results.tex", "B4W('', 'sum_q_kW')", "{:.1f}",
+     "app:year5"),
+    ("year.obl", "supp_results.tex", "B4W('_yr_s5', 'n_obligations', 'sum')",
+     "{:.0f}", "app:year5"),
+    ("year.fail", "supp_results.tex", "B4W('_yr_s5', 'n_delivery_failures', 'sum')",
+     "{:.0f}", "app:year5"),
     ("year.days", "results.tex", "YRDAYS()[0]", "{:.0f}", "par:year"),
-    ("year.day_seeds", "results.tex", "YRDAYS()[1]", "{:.0f}", "par:year"),
-    ("year.fail_rate_pct", "results.tex",
+    ("year.day_seeds", "supp_results.tex", "YRDAYS()[1]", "{:.0f}", "app:year5"),
+    ("year.fail_rate_pct", "supp_results.tex",
      "100 * B4W('_yr_s5', 'n_delivery_failures', 'sum')"
-     " / B4W('_yr_s5', 'n_obligations', 'sum')", "{:.1f}", "par:year"),
+     " / B4W('_yr_s5', 'n_obligations', 'sum')", "{:.1f}", "app:year5"),
     ("year.ten_fail_rate_pct", "results.tex",
      "100 * B4W('', 'n_delivery_failures', 'sum')"
      " / B4W('', 'n_obligations', 'sum')", "{:.1f}", "par:year"),
@@ -1439,8 +1557,8 @@ REGISTRY = [
      "{:.0f}", "par:year"),
     ("year.isb", "results.tex", "js(YRC)['safety']['episodes_in_safe_box']",
      "{:.0f}", "par:year"),
-    ("year.max_excursion", "results.tex", "js(YRC)['safety']['episode_max_K']",
-     "{:.2f}", "par:year"),
+    ("year.max_excursion", "supp_results.tex", "js(YRC)['safety']['episode_max_K']",
+     "{:.2f}", "app:year5"),
 
     # ---- the offering that prices the start premise too, Section 6 ---------
     # Read at the five seeds the variant was replayed on, so the comparison is
@@ -1449,9 +1567,9 @@ REGISTRY = [
      "par:priced"),
     ("priced.eps_start_den", "sweeps.tex", "PREMISE_MISS()[1]", "{:.0f}",
      "par:priced"),
-    ("priced.committed", "sweeps.tex", "B4W('_ps0p56_s5', 'sum_q_kW')", "{:.1f}",
+    ("priced.committed", "sweeps.tex", "B4W('_ps0p56_s5', 'sum_q_kW')", "{:.0f}",
      "par:priced"),
-    ("priced.base_committed", "sweeps.tex", "B4W('', 'sum_q_kW')", "{:.1f}",
+    ("priced.base_committed", "sweeps.tex", "B4W('', 'sum_q_kW')", "{:.0f}",
      "par:priced"),
     ("priced.mv", "sweeps.tex", "B4W('_ps0p56_s5', 'market_value_usd')",
      "{:.2f}", "par:priced"),
@@ -1496,10 +1614,11 @@ REGISTRY = [
      "par:paired"),
 
     # ---- the exact spacing rule against the greedy one it replaced ---------
-    ("spacing.disagree_pct", "framework.tex",
-     "100 * js(PROV6)['spacing']['disagreements'] / js(PROV6)['spacing']['days']",
-     "{:.1f}"),
-    ("spacing.gain_usd", "framework.tex",
+    # RETIRED (revision r1): the passage carrying this number was cut in the restructure (R1.5) or replaced (R2.3 break-even, E1/E2 full years)
+    # ("spacing.disagree_pct", "framework.tex",
+    # "100 * js(PROV6)['spacing']['disagreements'] / js(PROV6)['spacing']['days']",
+    # "{:.1f}"),
+    ("spacing.gain_usd", "sweeps.tex",
      "js(PROV6)['spacing']['value_gain_usd'] / js(PROV6)['spacing']['disagreements']",
      "{:.2f}"),
 
@@ -1610,6 +1729,103 @@ REGISTRY = [
      "tab:paramrobust"),
     ("prob.interior_breaches", "sweeps.tex",
      "csv(PINT)['interior_below_corner'].sum()", "{:.0f}", "tab:paramrobust"),
+    # ---- revision r1 (APEN-D-26-20356): numbers new in the revised text ----
+    # Full years (E1, E2), Section 6.3 paragraph par:year.
+    ("rev.e1_mv", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['mv_day']", "{:.2f}", "par:year"),
+    ("rev.e1_mv_year", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['mv_year']", "{:.0f}", "par:year"),
+    ("rev.e1_committed", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['committed']", "{:.0f}", "par:year"),
+    ("rev.e1_price", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['ecrs_price']", "{:.2f}", "par:year"),
+    ("rev.e1_days", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['days']", "{:.0f}", "par:year"),
+    ("rev.e1_viol", "results.tex", "csv('results/revision_r1/E1/e1_annual.csv').iloc[0]['viol_days_B4']", "{:.0f}", "par:year"),
+    ("rev.e1_q2_price", "results.tex", "csv('results/revision_r1/E1/e1_quarters.csv').set_index('quarter')['ecrs_price']['2024Q2']", "{:.2f}", "par:year"),
+    ("rev.e1_q4_price", "results.tex", "csv('results/revision_r1/E1/e1_quarters.csv').set_index('quarter')['ecrs_price']['2024Q4']", "{:.2f}", "par:year"),
+    ("rev.e1_cert_calls", "results.tex", "csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_b_in_set']['year'] + csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_a_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e1_modeb_calls", "results.tex", "csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_b_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e1_modea_calls", "results.tex", "csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_a_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e1_cert_fail", "results.tex", "csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_b_in_set_failed']['year'] + csv('results/revision_r1/E1/e12_modeA.csv').set_index('period')['mode_a_in_set_failed']['year']", "{:.0f}", "par:year"),
+    ("rev.e2_cert_calls", "results.tex", "csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_b_in_set']['year'] + csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_a_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e2_modeb_calls", "results.tex", "csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_b_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e2_modea_calls", "results.tex", "csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_a_in_set']['year']", "{:.0f}", "par:year"),
+    ("rev.e2_cert_fail", "results.tex", "csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_b_in_set_failed']['year'] + csv('results/revision_r1/E2/e12_modeA.csv').set_index('period')['mode_a_in_set_failed']['year']", "{:.0f}", "par:year"),
+    ("rev.e2_mv", "results.tex", "csv('results/revision_r1/E2/e2_annual.csv').iloc[0]['mv_day']", "{:.2f}", "par:year"),
+    ("rev.e2_mv_year", "results.tex", "csv('results/revision_r1/E2/e2_annual.csv').iloc[0]['mv_year']", "{:.0f}", "par:year"),
+    ("rev.e2_committed", "results.tex", "csv('results/revision_r1/E2/e2_annual.csv').iloc[0]['committed']", "{:.0f}", "par:year"),
+    ("rev.e2_price", "results.tex", "csv('results/revision_r1/E2/e2_annual.csv').iloc[0]['ecrs_price']", "{:.2f}", "par:year"),
+    ("rev.e2_days", "results.tex", "csv('results/revision_r1/E2/e2_annual.csv').iloc[0]['days']", "{:.0f}", "par:year"),
+    ("rev.be24_b3", "results.tex", "csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['breakeven_usd_per_violating_day'][(2024, 'B3 vs B4')]", "{:.2f}", "par:year"),
+    ("rev.be24_b2", "results.tex", "csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['breakeven_usd_per_violating_day'][(2024, 'B2 vs B4')]", "{:.2f}", "par:year"),
+    ("rev.be25_b2", "results.tex", "csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['breakeven_usd_per_violating_day'][(2025, 'B2 vs B4')]", "{:.2f}", "par:year"),
+    ("rev.gain24_b3", "results.tex", "csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['value_gain_usd_per_MW_day'][(2024, 'B3 vs B4')]", "{:.2f}", "par:year"),
+    ("rev.gain24_b2", "results.tex", "csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['value_gain_usd_per_MW_day'][(2024, 'B2 vs B4')]", "{:.2f}", "par:year"),
+    ("rev.gain25_b3", "results.tex", "-csv('results/revision_r1/E1/e12_breakeven.csv').set_index(['year','comparison'])['value_gain_usd_per_MW_day'][(2025, 'B3 vs B4')]", "{:.2f}", "par:year"),
+    # ECRS, period A with the deployment cap (E3), Section 6.4.
+    ("rev.e3_mv_cap_p02", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"A\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['mv_ecrs'].iloc[0]", "{:.2f}", "subsec:ecrs"),
+    ("rev.e3_mv_cap_p15", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"A\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.15\" and deployment == \"capped 1.5\"', engine='python')['mv_ecrs'].iloc[0]", "{:.2f}", "subsec:ecrs"),
+    ("rev.e3_band_cap_min", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"A\") and deployment == \"capped 1.5\"', engine='python')['ercot_pass_band'].min()", "{:.1f}", "subsec:ecrs"),
+    ("rev.e3_band_cap_max", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"A\") and deployment == \"capped 1.5\"', engine='python')['ercot_pass_band'].max()", "{:.1f}", "subsec:ecrs"),
+    # ECRS, period B (first year under the new rules) and the pooled band shares (E3), Section 6.4.
+    ("rev.e3_pool_A", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('A', 'capped 1.5')]", "{:.1f}", "subsec:ecrs"),
+    ("rev.e3_pool_B", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('B', 'capped 1.5')]", "{:.1f}", "subsec:ecrs"),
+    ("rev.e3_pool_A_avail", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('A', 'capped 1.5')]", "{:.1f}", "par:availability"),
+    ("rev.e3_pool_B_avail", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('B', 'capped 1.5')]", "{:.1f}", "par:availability"),
+    ("rev.e3_pool_A_intro", "introduction.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('A', 'capped 1.5')]", "{:.1f}", "par:headline"),
+    ("rev.e3_pool_B_intro", "introduction.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_share'][('B', 'capped 1.5')]", "{:.1f}", "par:headline"),
+    ("rev.e3B_band_min", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_min'][('B', 'capped 1.5')]", "{:.1f}", "subsec:ecrs"),
+    ("rev.e3B_band_max", "results.tex", "100 * csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['band_max'][('B', 'capped 1.5')]", "{:.1f}", "subsec:ecrs"),
+    ("rev.e3_misses", "results.tex", "csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['misses'][('A+B', 'capped 1.5')]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3_miss_off", "results.tex", "csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['miss_off_premise'][('A+B', 'capped 1.5')]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3_miss_short", "results.tex", "csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['miss_on_premise_short'][('A+B', 'capped 1.5')]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3_miss_delivered", "results.tex", "csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['miss_on_premise_delivered'][('A+B', 'capped 1.5')]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3_miss_held", "results.tex", "csv('results/revision_r1/E3/e3_pooled.csv').set_index(['period','deployment'])['miss_cut_held'][('A+B', 'capped 1.5')]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3B_calls_yr_max", "results.tex", "csv('results/revision_r1/E3/e3_exposure.csv').query('period == \"B\"')['expected_calls_per_year'].max()", "{:.2f}", "tab:ecrs"),
+    ("rev.e3B_fail_yr_max", "results.tex", "csv('results/revision_r1/E3/e3_exposure.csv').query('period == \"B\"')['expected_ercot_failures_per_year'].max()", "{:.2f}", "tab:ecrs"),
+    ("rev.e3A_price", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"A\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['ecrs_price'].iloc[0]", "{:.2f}", "tab:ecrs"),
+    ("rev.e3B_price", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['ecrs_price'].iloc[0]", "{:.2f}", "tab:ecrs"),
+    ("rev.e3B_q_p02", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['committed'].iloc[0]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3B_q_p15", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.15\" and deployment == \"capped 1.5\"', engine='python')['committed'].iloc[0]", "{:.0f}", "subsec:ecrs"),
+    ("rev.e3B_mv_p02", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['mv_ecrs'].iloc[0]", "{:.2f}", "subsec:ecrs"),
+    ("rev.e3B_mv_p15", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.15\" and deployment == \"capped 1.5\"', engine='python')['mv_ecrs'].iloc[0]", "{:.2f}", "subsec:ecrs"),
+    ("rev.e3B_dayseeds", "results.tex", "csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and eps_d == 0.3 and calls_model == \"Bernoulli p=0.02\" and deployment == \"capped 1.5\"', engine='python')['day_seeds'].iloc[0]", "{:.0f}", "tab:ecrs"),
+    ("rev.e3_minoffer_depth", "results.tex", "100 * csv('results/revision_r1/E3/e3_minoffer.csv')['depth_below_10MW'].max()", "{:.2f}", "tab:ecrs"),
+    # ECRS without the deployment limit, both periods (E3), Section 6.4.
+    ("rev.e3B_band_unc_min", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and deployment == \"uncapped\"', engine='python')['ercot_pass_band'].min()", "{:.0f}", "tab:ecrs"),
+    ("rev.e3B_band_unc_max", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('period.str.startswith(\"B\") and deployment == \"uncapped\"', engine='python')['ercot_pass_band'].max()", "{:.0f}", "tab:ecrs"),
+    ("rev.e3_overcap_min", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('calls_model.str.startswith(\"Bernoulli\") and deployment == \"uncapped\"', engine='python')['over_cap'].min()", "{:.0f}", "tab:ecrs"),
+    ("rev.e3_overcap_max", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('calls_model.str.startswith(\"Bernoulli\") and deployment == \"uncapped\"', engine='python')['over_cap'].max()", "{:.0f}", "tab:ecrs"),
+    ("rev.e3_floor_unc_min", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('calls_model.str.startswith(\"Bernoulli\") and deployment == \"uncapped\"', engine='python')['ercot_pass_precall'].min()", "{:.1f}", "tab:ecrs"),
+    ("rev.e3_floor_unc_max", "results.tex", "100 * csv('results/revision_r1/E3/e3_summary.csv').query('calls_model.str.startswith(\"Bernoulli\") and deployment == \"uncapped\"', engine='python')['ercot_pass_precall'].max()", "{:.1f}", "tab:ecrs"),
+    # Price information without the scarcity week (E4, owner D22), Section 6.3.
+    ("rev.e4_persist_9wk", "results.tex", "csv('results/revision_r1/E4/metrics_20seed_jobaware_eps03_aci_sel_persistpx.csv').query('controller == \"B4\" and week != \"w03-jan-scarcity\"')['market_value_usd'].mean()", "{:.2f}", "subsec:priceinfo"),
+    ("rev.e4_causal_9wk", "results.tex", "csv('results/revision_r1/E4/metrics_20seed_jobaware_eps03_aci_sel.csv').query('controller == \"B4\" and week != \"w03-jan-scarcity\"')['market_value_usd'].mean()", "{:.2f}", "subsec:priceinfo"),
+    # Break-even per price level, 20 seeds (E8 amendment, owner D22), Section 6.3.
+    ("rev.px_be_b2_0p25", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 0.25 and comparison == \"B2 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    ("rev.px_be_b2_0p5", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 0.5 and comparison == \"B2 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    ("rev.px_be_b2_2p0", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 2.0 and comparison == \"B2 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    ("rev.px_be_b2_4p0", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 4.0 and comparison == \"B2 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    ("rev.px_be_b3_2p0", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 2.0 and comparison == \"B3 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    ("rev.px_be_b3_4p0", "results.tex", "csv('results/revision_r1/E5/breakeven_pricescale_jobaware_eps03_aci_sel.csv').query('price_scale == 4.0 and comparison == \"B3 vs B4\"')['breakeven_usd_per_violating_day'].iloc[0]", "{:.0f}", "subsec:worth"),
+    # Fig. day_trace (revision r1, stage 4): the replay's highest-value day, Section 6.2.
+    ("rev.trace_b4_min", "results.tex", "min(js('results/revision_r1/figs/day_trace_summary.json')['B4']['offer_kW_by_hour'].values())", "{:.0f}", "fig:trace"),
+    ("rev.trace_b4_max", "results.tex", "max(js('results/revision_r1/figs/day_trace_summary.json')['B4']['offer_kW_by_hour'].values())", "{:.0f}", "fig:trace"),
+    ("rev.trace_b4_cut", "results.tex", "js('results/revision_r1/figs/day_trace_summary.json')['B4']['hour_mean_cut_kW']['21']", "{:.0f}", "fig:trace"),
+    ("rev.trace_b2_offer", "results.tex", "max(js('results/revision_r1/figs/day_trace_summary.json')['B2']['offer_kW_by_hour'].values())", "{:.0f}", "fig:trace"),
+    ("rev.trace_b2_cut", "results.tex", "js('results/revision_r1/figs/day_trace_summary.json')['B2']['hour_mean_cut_kW']['21']", "{:.0f}", "fig:trace"),
+    ("rev.trace_b2_peak", "results.tex", "js('results/revision_r1/figs/day_trace_summary.json')['B2']['peak_T_j_C']", "{:.1f}", "fig:trace"),
+    # Depth from the nominal state, three-state model and the two-state reduction of Fig. slices (stage 4).
+    ("rev.nom_F3", "results.tex", "js('results/revision_r1/figs/envelope_nominal.json')['F_nominal_kW_n3_dew15']", "{:.0f}", "subsec:certify"),
+    ("rev.nom_F3_pct", "results.tex", "100 * js('results/revision_r1/figs/envelope_nominal.json')['F_nominal_kW_n3_dew15'] / js('results/revision_r1/figs/envelope_nominal.json')['baseline_kW']", "{:.0f}", "subsec:certify"),
+    ("rev.nom_F2", "results.tex", "js('results/revision_r1/figs/envelope_nominal.json')['F_nominal_kW_n2_dew15']", "{:.0f}", "subsec:certify"),
+    ("rev.nom_F3_fw", "framework.tex", "js('results/revision_r1/figs/envelope_nominal.json')['F_nominal_kW_n3_dew15']", "{:.0f}"),
+    ("rev.ready_F3_pct_fw", "framework.tex", "100 * js('results/revision_r1/figs/envelope_nominal.json')['F_precooled_kW_n3_dew15'] / js('results/revision_r1/figs/envelope_nominal.json')['baseline_kW']", "{:.0f}"),
+    ("rev.nom_F3_pct_fw", "framework.tex", "100 * js('results/revision_r1/figs/envelope_nominal.json')['F_nominal_kW_n3_dew15'] / js('results/revision_r1/figs/envelope_nominal.json')['baseline_kW']", "{:.0f}"),
+    ("rev.nom_base_fw", "framework.tex", "js('results/revision_r1/figs/envelope_nominal.json')['baseline_kW']", "{:.0f}"),
+    # Volatility sweep prose in the supplement (stage-4 panel: stale counts corrected).
+    ("vol.depth_k1_prose", "sweeps.tex", "KAPPA(1.0, 'committed_kW_day')", "{:.0f}"),
+    ("vol.depth_k15_prose", "sweeps.tex", "KAPPA(1.5, 'committed_kW_day')", "{:.0f}"),
+    ("vol.fail_k15_prose", "sweeps.tex", "KAPPA(1.5, 'fail_rate')", "{:.3f}"),
+    # Seren 2023 against the 46 PAI days (E9), Section 6.6 paragraph par:seren.
+    ("rev.e9_seren_mv", "results.tex", "csv('results/revision_r1/E9/e9_summary.csv').set_index(['trace','participant'])['mv'][('Seren 2023', 'B4')]", "{:.2f}", "par:seren"),
+    ("rev.e9_seren_q", "results.tex", "csv('results/revision_r1/E9/e9_summary.csv').set_index(['trace','participant'])['committed'][('Seren 2023', 'B4')]", "{:.0f}", "par:seren"),
 ]
 
 

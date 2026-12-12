@@ -1,0 +1,104 @@
+{
+  "eps": 0.3,
+  "n_obligations": 148,
+  "n_warm_starts": 82,
+  "cap_binding_hours": 1,
+  "n_failures_total": 21,
+  "failures_by_cause": {
+    "warm_start": 20,
+    "out_of_box": 1,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.015151515151515152,
+  "cold_start_ci95": [
+    0.000383529584995338,
+    0.0815523210948242
+  ],
+  "cold_start_ci95_by_trace_day": [
+    0.0,
+    0.057692307692307696
+  ],
+  "n_trace_days": 16,
+  "overall_failure_rate": 0.14189189189189189,
+  "safety": {
+    "episodes_total": 210,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 4.191811912598297,
+    "eps_safe": 0.05,
+    "day_seeds": 1400,
+    "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+  },
+  "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+  "source": "alibaba_clim_matched",
+  "scale": 1.0,
+  "label": "paitrim_clim_eps03",
+  "n_states": 3,
+  "offset": {
+    "delivery": {
+      "steps": 695,
+      "saturated_hi": 43,
+      "saturated_lo": 291,
+      "max_delta": 0.6,
+      "excess_hi": 4.900000000000002,
+      "excess_lo": 23.500000000000007,
+      "delta_bar": 0.6,
+      "beta_sel": 0.2,
+      "n_trajectories": 20,
+      "endpoint_drift": 7.719999999999999,
+      "misses": 320,
+      "committed_hours": 1248,
+      "rate_slack": 0.05056089743589744,
+      "rate_slack_loose": 0.06770833333333334,
+      "miss_rate": 0.2564102564102564
+    },
+    "safety": {
+      "steps": 695,
+      "saturated_hi": 0,
+      "saturated_lo": 489,
+      "max_delta": 0.4499999999999999,
+      "excess_hi": 0.0,
+      "excess_lo": 9.670000000000007,
+      "delta_bar": 0.6,
+      "beta_sel": 0.2,
+      "n_trajectories": 20,
+      "endpoint_drift": 4.39,
+      "misses": 36,
+      "committed_hours": 1248,
+      "rate_slack": 0.017588141025641022,
+      "rate_slack_loose": 0.04807692307692307,
+      "miss_rate": 0.028846153846153848
+    }
+  },
+  "level": {
+    "delivery": {
+      "steps": 8400,
+      "errs": 2357.75,
+      "saturated_hi": 148,
+      "saturated_lo": 0,
+      "clip_hi": 5.84000000000001,
+      "clip_lo": 0.0,
+      "alpha_span": 1.99,
+      "gamma": 0.2,
+      "n_recursions": 120,
+      "endpoint_drift": -26.610000000000014,
+      "err_rate": 0.2806845238095238,
+      "rate_slack": -0.015839285714285722,
+      "rate_slack_loose": 0.14214285714285715
+    },
+    "safety": {
+      "steps": 8400,
+      "errs": 324.5,
+      "saturated_hi": 0,
+      "saturated_lo": 0,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "alpha_span": 1.99,
+      "gamma": 0.2,
+      "n_recursions": 120,
+      "endpoint_drift": -19.100000000000044,
+      "err_rate": 0.038630952380952384,
+      "rate_slack": -0.011369047619047645,
+      "rate_slack_loose": 0.14214285714285715
+    }
+  }
+}

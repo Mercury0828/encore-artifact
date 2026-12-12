@@ -1,0 +1,6 @@
+experiment,period,obligations,in_set,mode_b_calls,mode_b_in_set,mode_b_in_set_failed,mode_a_calls,mode_a_in_set,mode_a_in_set_failed,neither_calls,neither_in_set,neither_in_set_failed,safety_episodes,episodes_mode_b,episodes_mode_b_in_safe_set,episodes_mode_a,episodes_mode_a_in_safe_set,episodes_neither,episodes_neither_in_safe_set,episodes_uncalled,episodes_uncalled_in_safe_set,reproduces_ledger,start_err_missing,start_err_duplicates,warm_flags_agree
+E2,year,245,183,122,91,0,23,16,0,100,76,6,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,True,0,0,True
+E2,Q1,33,23,7,3,0,1,0,0,25,20,0,,,,,,,,,,True,0,0,True
+E2,Q2,107,79,54,41,0,11,8,0,42,30,4,,,,,,,,,,True,0,0,True
+E2,Q3,82,66,56,43,0,8,6,0,18,17,1,,,,,,,,,,True,0,0,True
+E2,Q4,23,15,5,4,0,3,2,0,15,9,1,,,,,,,,,,True,0,0,True

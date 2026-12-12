@@ -1,0 +1,104 @@
+{
+  "eps": 0.3,
+  "n_obligations": 245,
+  "n_warm_starts": 70,
+  "cap_binding_hours": 0,
+  "n_failures_total": 26,
+  "failures_by_cause": {
+    "warm_start": 26,
+    "out_of_box": 0,
+    "clean_in_box": 0
+  },
+  "cold_start_failure_rate": 0.0,
+  "cold_start_ci95": [
+    0.0,
+    0.020858695349057415
+  ],
+  "cold_start_ci95_by_trace_day": [
+    0.0,
+    0.20590721420782268
+  ],
+  "n_trace_days": 16,
+  "overall_failure_rate": 0.10612244897959183,
+  "safety": {
+    "episodes_total": 1,
+    "episodes_in_safe_box": 0,
+    "episode_max_K": 0.8907835691153707,
+    "eps_safe": 0.05,
+    "day_seeds": 1400,
+    "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+  },
+  "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+  "source": "alibaba_jobaware",
+  "scale": 1.0,
+  "label": "jobaware_eps03",
+  "n_states": 3,
+  "offset": {
+    "delivery": {
+      "steps": 0,
+      "saturated_hi": 0,
+      "saturated_lo": 0,
+      "max_delta": 0.0,
+      "excess_hi": 0.0,
+      "excess_lo": 0.0,
+      "delta_bar": 0.6,
+      "beta_sel": 0.0,
+      "n_trajectories": 20,
+      "endpoint_drift": 0.0,
+      "misses": 0,
+      "committed_hours": 0,
+      "rate_slack": NaN,
+      "rate_slack_loose": NaN,
+      "miss_rate": NaN
+    },
+    "safety": {
+      "steps": 0,
+      "saturated_hi": 0,
+      "saturated_lo": 0,
+      "max_delta": 0.0,
+      "excess_hi": 0.0,
+      "excess_lo": 0.0,
+      "delta_bar": 0.6,
+      "beta_sel": 0.0,
+      "n_trajectories": 20,
+      "endpoint_drift": 0.0,
+      "misses": 0,
+      "committed_hours": 0,
+      "rate_slack": NaN,
+      "rate_slack_loose": NaN,
+      "miss_rate": NaN
+    }
+  },
+  "level": {
+    "delivery": {
+      "steps": 8400,
+      "errs": 2587.25,
+      "saturated_hi": 0,
+      "saturated_lo": 0,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "alpha_span": 1.99,
+      "gamma": 0.2,
+      "n_recursions": 120,
+      "endpoint_drift": 13.44999999999999,
+      "err_rate": 0.3080059523809524,
+      "rate_slack": 0.008005952380952376,
+      "rate_slack_loose": 0.14214285714285715
+    },
+    "safety": {
+      "steps": 8400,
+      "errs": 428.75,
+      "saturated_hi": 0,
+      "saturated_lo": 0,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "alpha_span": 1.99,
+      "gamma": 0.2,
+      "n_recursions": 120,
+      "endpoint_drift": 1.7499999999999636,
+      "err_rate": 0.051041666666666666,
+      "rate_slack": 0.001041666666666645,
+      "rate_slack_loose": 0.14214285714285715
+    }
+  }
+}

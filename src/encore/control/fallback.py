@@ -43,7 +43,8 @@ def certified_max_q(p: PlantParams, spec: EnvelopeSpec, tube: TubeMargins,
 
 
 def simulate_policy(p: PlantParams, cert: dict, w_steps: np.ndarray, dew_res: float,
-                    controller=None, x0: np.ndarray | None = None) -> dict:
+                    controller=None, x0: np.ndarray | None = None,
+                    p_floor_W: float | None = None) -> dict:
     """Play one hour against realized disturbances.
 
     w_steps: (N,) realized per-step heat deviations [W]; dew_res: realized dew residual
@@ -51,6 +52,10 @@ def simulate_policy(p: PlantParams, cert: dict, w_steps: np.ndarray, dew_res: fl
     inputs are clipped into the REALIZED U(x) before applying — physical actuation.
     x0: the ACTUAL starting state (defaults to the certificate's nominal start; the day
     simulator must pass the carried state — hour boundaries never teleport, D-046).
+    p_floor_W: optional floor on the cooling power for the hour (revision E3, the
+    ERCOT ECRS response cap). The heat rejection is raised, never lowered, until the
+    cooling power reaches the floor, so the cap can only add cooling. None (default)
+    leaves the simulation unchanged.
     """
     spec: EnvelopeSpec = cert["spec"]
     n = spec.n_states
@@ -79,6 +84,14 @@ def simulate_policy(p: PlantParams, cert: dict, w_steps: np.ndarray, dew_res: fl
         if n == 3:
             u_cl[1] = float(np.clip(u[1], 0.0, p.q_rej_max))
         clip_amount = max(clip_amount, float(np.abs(u_cl - u).max()))
+        if p_floor_W is not None and np.isfinite(p_floor_W):
+            # ECRS response cap: hold the cooling power at or above the floor by
+            # rejecting more heat (more cooling only), within the equipment limit.
+            rej_min = (p_floor_W - base["P_pump_W"]) * base["cop_ref"]
+            if n == 3:
+                u_cl[1] = float(min(max(u_cl[1], rej_min), p.q_rej_max))
+            else:
+                u_cl[0] = float(min(max(u_cl[0], rej_min), ub))
         x = Ad @ x + Bud @ u_cl + Bwd @ [p.Q_IT_nom + w_steps[t]]
         X.append(x.copy())
         U.append(u_cl[0])

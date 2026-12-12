@@ -45,7 +45,13 @@ from encore.utils.provenance import write_manifest
 from encore.utils.stats import (clopper_pearson, cluster_bootstrap_ci,
                                 stable_seed)
 
-OUT = REPO / "results" / "phase6"
+# Revision runs (APEN-D-26-20356 r1, experiments/run_revision.sh) set
+# ENCORE_REVISION=1: every file they write goes to results/revision_r1/runs/,
+# so no revision run can overwrite a file of the submitted replay, and their
+# run-level manifests carry the selected configurations (run_suffix).
+REVISION = os.environ.get("ENCORE_REVISION", "") == "1"
+OUT = (REPO / "results" / "revision_r1" / "runs" if REVISION
+       else REPO / "results" / "phase6")
 SEED = 20260610
 SEEDS = tuple(range(20))
 EPS = 0.1
@@ -58,21 +64,84 @@ CONFIGS = [("alibaba_jobaware", 1.0, "jobaware_eps03", 0.3),
 # two processes. ENCORE_SEEDS shortens the Monte-Carlo count for a smoke run and
 # stamps the count into the output names, so a short run can never be mistaken
 # for the reported one.
+# Configurations selectable only by name through ENCORE_CONFIGS (revision E9,
+# APEN-D-26-20356 r1): the PAI trace and the AcmeTrace Seren 2023 measured
+# server power, both under the hour-of-day climatology forecast of
+# `heat_residual_hours`. The default run never touches them.
+EXTRA_CONFIGS = [("alibaba", 1.0, "pai_clim_eps03", 0.3),
+                 ("acme_seren", 1.0, "seren_clim_eps03", 0.3),
+                 # E9 amendment (JUDGMENT.md, 01:17): the 46 usable PAI days of
+                 # the main replay under the hour-of-day climatology forecast.
+                 ("alibaba_clim_matched", 1.0, "paitrim_clim_eps03", 0.3)]
 _WANT = os.environ.get("ENCORE_CONFIGS", "").strip()
 if _WANT:
     keep = {w.strip() for w in _WANT.split(",")}
-    CONFIGS = [c for c in CONFIGS if c[2] in keep]
+    CONFIGS = [c for c in CONFIGS + EXTRA_CONFIGS if c[2] in keep]
     if not CONFIGS:
         raise SystemExit(f"ENCORE_CONFIGS={_WANT!r} matches no configuration")
 _N_SEEDS = int(os.environ.get("ENCORE_SEEDS", str(len(SEEDS))))
 if _N_SEEDS != len(SEEDS):
     SEEDS = tuple(range(_N_SEEDS))
+# ENCORE_SEED_SET="a:b" replays seeds a..b-1 only (revision r1, after the reboot of
+# 2026-12-11). Each seed is its own facility with its own calibrators, random
+# stream and workload draws, so a run split into seed sets and merged by
+# experiments/rev_merge_seeds.py reproduces the unsplit run row for row (checked
+# byte for byte before use). Outputs carry the set in their tag.
+_SEED_SET = os.environ.get("ENCORE_SEED_SET", "").strip()
+if _SEED_SET:
+    _a, _b = (int(v) for v in _SEED_SET.split(":"))
+    SEEDS = tuple(range(_a, _b))
 _WEEKS_WANT = os.environ.get("ENCORE_WEEKS", "").strip()
 # ENCORE_ALL_WEEKS replays every week of the market year instead of the ten
 # sampled ones, which is what answers how much the choice of weeks is worth.
 # The ten reported weeks are a stratified sample of the same year, so the full
 # year is the same experiment with the sampling removed.
 _ALL_WEEKS = os.environ.get("ENCORE_ALL_WEEKS", "0") not in ("0", "", "false", "False")
+# Revision knobs (APEN-D-26-20356 r1). Both are off by default.
+# ENCORE_C_TANK_MJK adds a chilled-water storage tank of that thermal capacity
+# [MJ/K] to the facility-water capacitance (`plant.params.with_extra_facility_mass`)
+# and tags every output it changes (revision E7).
+C_TANK_MJK = float(os.environ.get("ENCORE_C_TANK_MJK", "0"))
+# ENCORE_TANK_KEEP_GAIN=1 (E7 diagnosis, revision r1): with a tank, keep the
+# fallback gain the design rule gives the base plant instead of re-deriving it
+# for the plant with the tank (tag suffix "kb"). Off by default.
+TANK_KEEP_GAIN = os.environ.get("ENCORE_TANK_KEEP_GAIN", "0") not in ("0", "", "false", "False")
+# ENCORE_DUMP_OFFERS also writes the hourly offers of B2-B4 per (date, seed). It is
+# an extra output only and changes no other file (revision E4).
+DUMP_OFFERS = os.environ.get("ENCORE_DUMP_OFFERS", "0") not in ("0", "", "false", "False")
+# ENCORE_D_MIN and ENCORE_P_ACT override the product duration [min] and the hourly
+# activation probability of config/market.yaml; ENCORE_ACT_CALENDAR names a CSV of
+# recorded deployment events (columns date, start_local HH:MM) whose start hours
+# replace the Bernoulli calls. Revision E3 (ERCOT ECRS assessment); each tags
+# its outputs.
+D_MIN = os.environ.get("ENCORE_D_MIN", "").strip()
+P_ACT = os.environ.get("ENCORE_P_ACT", "").strip()
+ACT_CALENDAR = os.environ.get("ENCORE_ACT_CALENDAR", "").strip()
+# ENCORE_CALL_METRICS adds, for every call on a B4 obligation, the response the
+# ERCOT performance rule reads: the reduction at ten minutes and the lowest
+# 15-minute interval average over the call, each against the cooling power of the
+# five minutes before the call and against the replay's baseline (revision E3).
+# Extra columns of the obligations file only.
+CALL_METRICS = os.environ.get("ENCORE_CALL_METRICS", "0") not in ("0", "", "false", "False")
+# ENCORE_RESP_CAP (read by encore.market.dayrun): cut capped at deployment; tags outputs.
+from encore.market.dayrun import RESP_CAP  # noqa: E402
+
+
+def _calendar_hours(path: str) -> dict:
+    cal = pd.read_csv(path, dtype=str)
+    out: dict = {}
+    for _, r in cal.iterrows():
+        out.setdefault(r["date"], set()).add(int(r["start_local"].split(":")[0]))
+    return out
+
+
+CALENDAR = _calendar_hours(ACT_CALENDAR) if ACT_CALENDAR else None
+if ACT_CALENDAR:
+    import hashlib
+    CALENDAR_SHA256 = hashlib.sha256(Path(ACT_CALENDAR).read_bytes()
+                                     .replace(b"\r\n", b"\n")).hexdigest()
+else:
+    CALENDAR_SHA256 = ""
 
 
 def _year_weeks(year: int = 2024) -> dict:
@@ -91,7 +160,26 @@ def _year_weeks(year: int = 2024) -> dict:
 # ENCORE_WEEKS keeps the first N weeks, in order. Order matters: the adaptive
 # level is learned along the replay, so a subset must be a prefix, never a
 # sample.
-_BASE_WEEKS = _year_weeks() if _ALL_WEEKS else p5.WEEKS
+# ENCORE_MARKET_YEAR picks the year that ENCORE_ALL_WEEKS replays (revision E2);
+# ENCORE_PERIOD="YYYY-MM-DD:YYYY-MM-DD" replays every Monday-started week inside
+# that span instead (revision E3-B, the first year of ERCOT's RTC+B market).
+MARKET_YEAR = int(os.environ.get("ENCORE_MARKET_YEAR", "2024"))
+PERIOD = os.environ.get("ENCORE_PERIOD", "").strip()
+
+
+def _period_weeks(span: str) -> dict:
+    from datetime import date, timedelta
+    a, b = (date.fromisoformat(x) for x in span.split(":"))
+    d = a + timedelta(days=(7 - a.weekday()) % 7)
+    out = {}
+    while d + timedelta(days=6) <= b:
+        out["p%s-%s" % (d.strftime("%y%m%d"), d.strftime("%b").lower())] = d.isoformat()
+        d += timedelta(days=7)
+    return out
+
+
+_BASE_WEEKS = (_period_weeks(PERIOD) if PERIOD else
+               _year_weeks(MARKET_YEAR) if _ALL_WEEKS else p5.WEEKS)
 WEEKS = (dict(list(_BASE_WEEKS.items())[:int(_WEEKS_WANT)]) if _WEEKS_WANT
          else _BASE_WEEKS)
 
@@ -117,9 +205,25 @@ def variant_tag() -> str:
         tag += "_premise"
     if not offering_mod.NEST_PROJECT:
         tag += "_nonest"
-    if _ALL_WEEKS:
-        tag += "_yr"
-    if len(SEEDS) != 20:
+    if C_TANK_MJK > 0:
+        tag += f"_tank{C_TANK_MJK:g}".replace(".", "p")
+        if TANK_KEEP_GAIN:
+            tag += "kb"
+    if D_MIN:
+        tag += f"_d{float(D_MIN):g}".replace(".", "p")
+    if P_ACT:
+        tag += f"_pa{float(P_ACT):g}".replace(".", "p")
+    if ACT_CALENDAR:
+        tag += "_cal" + CALENDAR_SHA256[:6]
+    if RESP_CAP > 0:
+        tag += f"_cap{RESP_CAP:g}".replace(".", "p")
+    if _ALL_WEEKS and not PERIOD:
+        tag += "_yr" if MARKET_YEAR == 2024 else f"_yr{MARKET_YEAR}"
+    if PERIOD:
+        tag += "_p" + PERIOD.replace("-", "").replace(":", "-")
+    if _SEED_SET:
+        tag += f"_sd{SEEDS[0]}-{SEEDS[-1] + 1}"
+    elif len(SEEDS) != 20:
         tag += f"_s{len(SEEDS)}"
     if _WEEKS_WANT:
         tag += f"_w{len(WEEKS)}"
@@ -152,7 +256,64 @@ def run_suffix() -> str:
     tag = "" if p5.CALIB == "knn" else f"_{p5.CALIB}"
     if p5.GAMMA_SEL > 0:
         tag += "_sel"
-    return tag + variant_tag()
+    tag += variant_tag()
+    if REVISION and _WANT:      # revision runs that select configurations
+        tag += "_" + "+".join(c[2] for c in CONFIGS)
+    return tag
+
+
+def _is_clock_change(date: str) -> bool:
+    """True on the two days a year the ERCOT clock moves (23- or 25-hour days)."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Chicago")
+    d0 = datetime.fromisoformat(date).replace(tzinfo=tz)
+    d1 = (datetime.fromisoformat(date) + timedelta(days=1)).replace(tzinfo=tz)
+    return d0.utcoffset() != d1.utcoffset()
+
+
+def _call_metrics(P_cool_W, P_base_W, h: int, q_W: float, d_min: float) -> dict:
+    """What the ERCOT ECRS performance rule reads for one call (revision E3).
+
+    The call starts at the top of hour h (the replay's onset) and lasts d_min
+    minutes on the 5-minute grid. ERCOT measures a load's response against its
+    average consumption in the five minutes before the instruction, requires at
+    least 95 % of the instructed MW by minute ten, and requires the response to be
+    held until recall, read on 15-minute settlement-interval averages. Both are
+    reported against that pre-call reading and against the replay's baseline.
+    """
+    P = np.asarray(P_cool_W, dtype=float)
+    Pb = np.asarray(P_base_W, dtype=float)
+    i0 = 12 * h
+    m = int(round(d_min / 5.0))
+    # The pre-call reading is the last 5-minute bin before the call. A call at
+    # midnight would need the previous day's 23:55-24:00 bin, which this day's
+    # replay does not hold, so such a call has no pre-call reading and is scored
+    # against the replay baseline only (its pre-call fields are NaN / None).
+    pre = float(P[i0 - 1]) if i0 > 0 else float("nan")
+    red_pre = pre - P[i0:i0 + m]
+    red_base = Pb[i0:i0 + m] - P[i0:i0 + m]
+    k = max(1, m // 3)
+    iv_pre = [float(red_pre[3 * j:3 * j + 3].mean()) for j in range(k)]
+    iv_base = [float(red_base[3 * j:3 * j + 3].mean()) for j in range(k)]
+    q_kW = q_W / 1e3
+    r10_pre = float(red_pre[min(1, m - 1)]) / 1e3
+    r10_base = float(red_base[min(1, m - 1)]) / 1e3
+    return {"pre_call_kW": pre / 1e3,
+            "resp10_vs_precall_kW": r10_pre,
+            "min_interval_vs_precall_kW": min(iv_pre) / 1e3,
+            "resp10_vs_baseline_kW": r10_base,
+            "min_interval_vs_baseline_kW": min(iv_base) / 1e3,
+            "ercot_pass_precall": (None if i0 == 0 else
+                                   bool(r10_pre >= 0.95 * q_kW
+                                        and min(iv_pre) / 1e3 >= 0.95 * q_kW)),
+            "ercot_pass_baseline": bool(r10_base >= 0.95 * q_kW
+                                        and min(iv_base) / 1e3 >= 0.95 * q_kW),
+            # the full band of ERCOT's ten-minute criterion (at least 95 %, at most
+            # 150 % of the instruction), read against the pre-call reading
+            "ercot_pass_band_precall": (None if i0 == 0 else
+                                        bool(0.95 * q_kW <= r10_pre <= 1.5 * q_kW * (1 + 1e-9) + 1e-9
+                                             and min(iv_pre) / 1e3 >= 0.95 * q_kW))}
 
 
 def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
@@ -172,6 +333,7 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
           "replays the held-out trace-day block (D-046/D-050/D-051/D-052)")
 
     rows = []
+    offer_rows = []
     # One record per obligation hour, carrying the trace day it drew. The
     # certificate interval is clustered on this column.
     obl_rows = []
@@ -179,6 +341,7 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
     ADAPTIVE = hasattr(cb, "update")
     day_index = 0
     skipped = []
+    skipped_intervals = {}
     for week, start in WEEKS.items():
         for DATE in p5.week_dates(start):
             try:
@@ -187,9 +350,12 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
                 # A clock-change day has 23 or 25 hours and no 24-hour price
                 # vector. The ten reported weeks hold none, so this can only
                 # fire in year mode, and it is counted rather than hidden.
-                if not _ALL_WEEKS or "incomplete market day" not in str(exc):
+                if (not (_ALL_WEEKS or PERIOD) or "incomplete market day" not in str(exc)
+                        or not _is_clock_change(DATE)):
                     raise
                 skipped.append(DATE)
+                # DAM hours / ECRS hours / real-time 15-minute intervals found
+                skipped_intervals[DATE] = str(exc).rsplit(": ", 1)[-1]
                 continue
             weather = load_day_weather(DATE)
             pi_rt5 = rtm_to_5min(prices["rtm_15min"])
@@ -222,6 +388,10 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
                 pool = RealRecordPool(p.Q_IT_nom, seed=stable_seed("replay", seed),
                                       role="eval", source=source, scale=scale)
                 activations = rng.uniform(size=24) < pr["p_act"]
+                if CALENDAR is not None:
+                    activations = np.zeros(24, dtype=bool)
+                    for h_c in CALENDAR.get(DATE, ()):
+                        activations[h_c] = True
                 w_day = np.zeros((24, 12))
                 trace_day = np.zeros(24, dtype=int)
                 dew_res = np.asarray(weather["dew_resid_hourly"], dtype=float)  # REAL
@@ -299,7 +469,10 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
                                 "q_kW": float(q[h] / 1e3), "in_box": bool(in_box),
                                 "warm_start": bool(warm), "failed": failed,
                                 "cause": cause,
-                                "shortfall_kWh": float(led["shortfall_J"][h] / 3.6e6)})
+                                "shortfall_kWh": float(led["shortfall_J"][h] / 3.6e6),
+                                **(_call_metrics(run["P_cool_W"], base["P_base_W"],
+                                                 h, float(q[h]), pr["d_min"])
+                                   if CALL_METRICS else {})})
                             if not failed:
                                 continue
                             if warm:
@@ -377,15 +550,25 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
                         "drying_kW": float(np.mean(
                             p5.drying_power_W(weather["T_dew_fc_hourly"])) / 1e3),
                     })
+                if DUMP_OFFERS:
+                    for h_o in range(24):
+                        offer_rows.append({
+                            "week": week, "date": DATE, "seed": seed, "hour": h_o,
+                            "q_B2_kW": float(offers["B2"][h_o].q_W / 1e3),
+                            "q_B3_kW": float(offers["B3"][h_o].q_W / 1e3),
+                            "q_B4_kW": float(offers["B4"][h_o].q_W / 1e3)})
                 # Same information split as the certified arm: the offer is
                 # decided on the forecast, the day settles at the realization.
                 pfc = offering_prices(DATE, prices, mode=p5.PRICE_MODE)
+                # The two comparators hold the same product as the hall: a call
+                # exercises d_min/60 of the hour (0.5 at the reported design).
+                r_act = pr["d_min"] / 60.0
                 for led in (battery_day(cfg, prices["pi_cap_hourly"], rtm_h,
-                                        activations, pr["p_act"],
+                                        activations, pr["p_act"], r_act=r_act,
                                         pi_cap_fc=pfc["pi_cap_hourly"],
                                         rtm_fc=pfc["rtm_hourly"]),
                             curtailment_day(cfg, p, prices["pi_cap_hourly"],
-                                            activations, pr["p_act"],
+                                            activations, pr["p_act"], r_act=r_act,
                                             pi_cap_fc=pfc["pi_cap_hourly"])):
                     rows.append({"week": week, "date": DATE, "seed": seed,
                                  "controller": led["controller"],
@@ -426,6 +609,8 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
     df["source"] = source
     df["scale"] = scale
     df.to_csv(OUT / f"metrics_20seed{suffix}.csv", index=False)
+    if DUMP_OFFERS:
+        pd.DataFrame(offer_rows).to_csv(OUT / f"offers_hourly{suffix}.csv", index=False)
 
     tab = df.groupby(["week", "controller"]).agg(
         mv_mean=("market_value_usd", "mean"), mv_std=("market_value_usd", "std"),
@@ -498,6 +683,12 @@ def run_source(source: str, scale: float, label: str, eps: float, p, cfg, K):
                       "over the trace days the obligations drew",
             "source": source, "scale": scale,
             "label": label, "n_states": p5.N_STATES}
+    if skipped:      # year and period runs: every skipped date, with its reason
+        cert["skipped_dates"] = list(skipped)
+        cert["skipped_reason"] = "clock-change day (23 or 25 market hours)"
+        cert["skipped_intervals_dam_ecrs_rtm15"] = dict(skipped_intervals)
+    if CALENDAR_SHA256:
+        cert["call_calendar"] = {"path": ACT_CALENDAR, "sha256": CALENDAR_SHA256}
     (OUT / f"certificate_validity{suffix}.json").write_text(json.dumps(cert, indent=2),
                                                             encoding="utf-8")
     print("\ncertificate validity:", json.dumps(cert, indent=2))
@@ -700,8 +891,17 @@ def main():
     use_style()
     OUT.mkdir(parents=True, exist_ok=True)
     p = load_params()
+    if C_TANK_MJK > 0:
+        from encore.plant.params import with_extra_facility_mass
+        p_base_gain = p
+        p = with_extra_facility_mass(p, C_TANK_MJK * 1e6)
     cfg = load_market_config()
-    K = lqr_gain(p, p5.N_STATES, r_u=1.0 / (p5.R_GAIN_KW * 1e3) ** 2)
+    if D_MIN:
+        cfg["product"]["d_min"] = float(D_MIN)
+    if P_ACT:
+        cfg["product"]["p_act"] = float(P_ACT)
+    K = lqr_gain(p_base_gain if (C_TANK_MJK > 0 and TANK_KEEP_GAIN) else p,
+                 p5.N_STATES, r_u=1.0 / (p5.R_GAIN_KW * 1e3) ** 2)
     certs = {}
     for source, scale, label, eps in CONFIGS:
         certs[label] = run_source(source, scale, label, eps, p, cfg, K)
@@ -713,7 +913,12 @@ def main():
                           "weeks": WEEKS, "configs": CONFIGS,
                           "n_states": p5.N_STATES, "certificate_validity": certs,
                           "spacing": dict(SPACING_STATS),
-                          "nesting": dict(NESTING_STATS)})
+                          "nesting": dict(NESTING_STATS),
+                          **({"c_tank_MJ_per_K": C_TANK_MJK} if C_TANK_MJK > 0
+                             else {}),
+                          **({"product_override": {"d_min": D_MIN, "p_act": P_ACT,
+                                                   "calendar": ACT_CALENDAR}}
+                             if (D_MIN or P_ACT or ACT_CALENDAR) else {})})
     print("\nphase6 F2 + main table complete (both configurations).")
 
 

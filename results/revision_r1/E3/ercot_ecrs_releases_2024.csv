@@ -1,0 +1,18 @@
+date,start_local,duration_hms,max_mw_released,source
+2024-01-01,20:13,0:06:23,549,ERCOT System Operations Update Feb 2024 slide 10
+2024-01-16,18:25,0:42:24,400,ERCOT System Operations Update Feb 2024 slide 10
+2024-02-27,09:21,0:07:11,779,ERCOT System Operations Update Apr 2024 slide 10
+2024-02-28,10:16,0:03:08,329,ERCOT System Operations Update Apr 2024 slide 10
+2024-03-04,18:31,0:49:40,820,ERCOT System Operations Update Apr 2024 slide 10
+2024-03-12,08:16,0:07:44,550,ERCOT System Operations Update Apr 2024 slide 10
+2024-03-17,15:16,0:03:13,852,ERCOT System Operations Update Apr 2024 slide 10
+2024-04-16,19:58,0:34:24,200,ERCOT System Operations Update Jun 2024 slide 15
+2024-04-28,19:47,1:23:24,1200,ERCOT System Operations Update Jun 2024 slide 15
+2024-05-08,19:07,1:41:00,1826.8,ERCOT System Operations Update Aug 2024 slide 19
+2024-07-18,15:55,0:04:05,662.8,ERCOT System Operations Update Oct 2024 slide 21
+2024-07-24,07:02,0:05:36,883.6,ERCOT System Operations Update Oct 2024 slide 21
+2024-08-20,19:26,1:02:38,2413.1,ERCOT System Operations Update Oct 2024 slide 21
+2024-08-20,20:30,0:14:55,1500.0,ERCOT System Operations Update Oct 2024 slide 21 (re-deployment after an erroneous recall; Market Notice M-A082824-01)
+2024-11-10,17:09,2:42:46,1372,ERCOT System Operations Update Jan 2025 (revised) slide 19
+2024-11-17,12:58,0:03:03,475.8,ERCOT System Operations Update Jan 2025 (revised) slide 19
+2024-11-17,15:12,2:14:27,1000,ERCOT System Operations Update Jan 2025 (revised) slide 19

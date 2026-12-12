@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/traces/
+# public inputs are not redistributed (data/README.md); the derived Seren series is
+data/traces/*
+!data/traces/acme2023_seren/
 data/weather/
-data/prices/
+data/ercot/

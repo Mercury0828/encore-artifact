@@ -66,6 +66,14 @@ CONSTRUCTION_DEFAULTS = {
     "ENCORE_REJ_FLOOR": "0.0",
     "ENCORE_PREMISE_ENFORCE": "0.0",
     "ENCORE_NEST_PROJECT": "1",
+    # Revision r1 (APEN-D-26-20356): knobs that change what is computed. Every
+    # default leaves the submitted construction unchanged.
+    "ENCORE_ACT_CALENDAR": "none",  # calls at recorded release hours (E3); none = Bernoulli calls
+    "ENCORE_P_ACT": "0.15",         # call probability of the product (E3); config default
+    "ENCORE_D_MIN": "30",           # product duration in minutes (E3); config default
+    "ENCORE_RESP_CAP": "0",         # ECRS deployment cap, multiple of the offer (E3)
+    "ENCORE_C_TANK_MJK": "0",       # chilled-water tank capacity (E7)
+    "ENCORE_TANK_KEEP_GAIN": "0",   # keep the base plant's fallback gain (E7)
 }
 
 

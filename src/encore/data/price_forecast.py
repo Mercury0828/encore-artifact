@@ -50,7 +50,24 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from .loaders import ERCOT, PRICE_SCALE
+from .loaders import ERAS, ERCOT, PRICE_SCALE
+
+
+def _eras_for(date: str) -> tuple:
+    """The data eras a forecast for `date` may read.
+
+    A 2023-2024 delivery date reads only the submission's files, exactly as before
+    the later era was added; a later date also reads the 2023-2024 file, because
+    its trailing window can reach back across the year boundary.
+    """
+    return (ERAS[0],) if date < "2025-01-01" else ERAS
+
+
+def _read_eras(stem: str, eras: tuple) -> pd.DataFrame:
+    """One table over the given eras, oldest first, submission rows unchanged."""
+    frames = [pd.read_csv(ERCOT / f"{stem}_{e}.csv") for e in eras
+              if (ERCOT / f"{stem}_{e}.csv").exists()]
+    return frames[0] if len(frames) == 1 else pd.concat(frames, ignore_index=True)
 
 # Days between the forecast issue and the delivery day. An offer for D is due at
 # 10:00 on D-1, before D-1 has settled, so the newest fully observed day is D-2.
@@ -59,10 +76,10 @@ WINDOW_DAYS = 14
 STATISTIC = "mean"
 
 
-@lru_cache(maxsize=1)
-def _capacity_table() -> pd.DataFrame:
+@lru_cache(maxsize=2)
+def _capacity_table(eras: tuple = ERAS[:1]) -> pd.DataFrame:
     """Hourly ECRS clearing prices, indexed by (date, hour). RRS before ECRS existed."""
-    df = pd.read_csv(ERCOT / "as_mcpc_2023_2024.csv")
+    df = _read_eras("as_mcpc", eras)
     df["date"] = pd.to_datetime(df["Delivery Date"]).dt.strftime("%Y-%m-%d")
     df["hour"] = df["Hour Ending"].str.slice(0, 2).astype(int) - 1
     price = df["ECRS"].astype(float)
@@ -71,10 +88,10 @@ def _capacity_table() -> pd.DataFrame:
     return df[["date", "hour", "price"]].dropna()
 
 
-@lru_cache(maxsize=1)
-def _realtime_table() -> pd.DataFrame:
+@lru_cache(maxsize=2)
+def _realtime_table(eras: tuple = ERAS[:1]) -> pd.DataFrame:
     """Hourly means of the 15-minute real-time prices, indexed by (date, hour)."""
-    df = pd.read_csv(ERCOT / "rtm_spp_hb_houston_2023_2024.csv")
+    df = _read_eras("rtm_spp_hb_houston", eras)
     t = pd.to_datetime(df["Interval Start"], utc=True).dt.tz_convert("US/Central")
     df["date"] = t.dt.strftime("%Y-%m-%d")
     df["hour"] = t.dt.hour
@@ -112,10 +129,45 @@ def forecast_day_prices(date: str, window_days: int = WINDOW_DAYS,
       'pi_cap_hourly' (24,)  forecast capacity clearing price   [$/MW-h]
       'rtm_hourly'    (24,)  forecast real-time energy price    [$/MWh]
     """
-    return {"pi_cap_hourly": _climatology(_capacity_table(), date, window_days,
+    eras = _eras_for(date)
+    return {"pi_cap_hourly": _climatology(_capacity_table(eras), date, window_days,
                                           statistic),
-            "rtm_hourly": _climatology(_realtime_table(), date, window_days,
+            "rtm_hourly": _climatology(_realtime_table(eras), date, window_days,
                                        statistic)}
+
+
+@lru_cache(maxsize=2)
+def _dayahead_energy_table(eras: tuple = ERAS[:1]) -> pd.DataFrame:
+    """Hourly day-ahead settlement point prices, indexed by (date, hour)."""
+    df = _read_eras("dam_spp_hb_houston", eras)
+    t = pd.to_datetime(df["Interval Start"], utc=True).dt.tz_convert("US/Central")
+    df["date"] = t.dt.strftime("%Y-%m-%d")
+    df["hour"] = t.dt.hour
+    g = df.groupby(["date", "hour"], as_index=False)["SPP"].mean()
+    g["SPP"] = g["SPP"] * PRICE_SCALE
+    return g.rename(columns={"SPP": "price"})
+
+
+def _previous_day(table: pd.DataFrame, date: str, fallback: np.ndarray) -> np.ndarray:
+    """The 24 hourly values of the day before `date`; hours without one keep `fallback`."""
+    prev = (dt.date.fromisoformat(date) - dt.timedelta(days=1)).isoformat()
+    w = table[table["date"] == prev].groupby("hour")["price"].mean()
+    return np.array([float(w.get(h, fallback[h])) for h in range(24)])
+
+
+# Multiplicative forecast errors of the price-forecast ladder (revision E4). The
+# factor is log-normal with mean one and the stated standard deviation, drawn per
+# hour and per price stream from a generator fixed by the delivery date, so every
+# replay seed sees the same forecast, as it does in the other modes.
+NOISE_MODES = {"noise10": 0.10, "noise25": 0.25, "noise50": 0.50}
+
+
+def _noisy(values: np.ndarray, date: str, stream: str, sigma: float) -> np.ndarray:
+    from ..utils.stats import stable_seed
+    s = float(np.sqrt(np.log1p(sigma ** 2)))
+    rng = np.random.default_rng(stable_seed("price_noise", date, stream, sigma))
+    z = rng.standard_normal(len(values))
+    return np.asarray(values, dtype=float) * np.exp(s * z - 0.5 * s * s)
 
 
 def offering_prices(date: str, realized: dict, mode: str = "causal") -> dict:
@@ -125,16 +177,34 @@ def offering_prices(date: str, realized: dict, mode: str = "causal") -> dict:
                     holds at the deadline;
     mode="perfect"  the realized prices of the delivery day, which measures the
                     envelope against a decision no participant could make and is
-                    reported as the value of perfect price information.
+                    reported as the value of perfect price information;
+    mode="noise10" / "noise25" / "noise50"
+                    the realized prices times a mean-one log-normal error with a
+                    standard deviation of 10, 25 or 50 percent, per hour and per
+                    stream (the error scenarios of the forecast ladder);
+    mode="persist"  persistence: the previous day's day-ahead clearing prices
+                    (capacity MCPC and energy SPP), which are published before the
+                    offer deadline at 10:00 on the day before delivery.
 
-    Settlement always uses `realized`, in both modes. The forecast decides which
+    Settlement always uses `realized`, in every mode. The forecast decides which
     hours carry an obligation and how deep it is; the market pays what the hour
     actually cleared at.
     """
-    if mode == "perfect":
+    if mode == "perfect" or mode in NOISE_MODES:
         rtm_h = np.asarray(realized["rtm_15min"], dtype=float).reshape(24, 4).mean(axis=1)
-        return {"pi_cap_hourly": np.asarray(realized["pi_cap_hourly"], dtype=float),
-                "rtm_hourly": rtm_h}
+        cap = np.asarray(realized["pi_cap_hourly"], dtype=float)
+        if mode == "perfect":
+            return {"pi_cap_hourly": cap, "rtm_hourly": rtm_h}
+        sigma = NOISE_MODES[mode]
+        return {"pi_cap_hourly": _noisy(cap, date, "cap", sigma),
+                "rtm_hourly": _noisy(rtm_h, date, "rt", sigma)}
+    if mode == "persist":
+        clim = forecast_day_prices(date)
+        eras = _eras_for(date)
+        return {"pi_cap_hourly": _previous_day(_capacity_table(eras), date,
+                                               clim["pi_cap_hourly"]),
+                "rtm_hourly": _previous_day(_dayahead_energy_table(eras), date,
+                                            clim["rtm_hourly"])}
     if mode != "causal":
         raise ValueError(f"unknown price information mode {mode!r}")
     return forecast_day_prices(date)

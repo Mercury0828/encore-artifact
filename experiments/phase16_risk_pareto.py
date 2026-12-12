@@ -71,6 +71,12 @@ EPS_SAFE_GRID = tuple(float(x) for x in
                       os.environ.get("ENCORE_EPS_SAFE_GRID", "0.01,0.05,0.10").split(","))
 EPS_DEL_GRID = tuple(float(x) for x in
                      os.environ.get("ENCORE_EPS_DEL_GRID", "0.1,0.3,0.5").split(","))
+# Revision E6 (APEN-D-26-20356 r1): a run restricted to part of the grid carries
+# its grid in the name, so one process per grid point can run beside the others
+# without overwriting their files. The default full grid keeps its name.
+if os.environ.get("ENCORE_EPS_SAFE_GRID") or os.environ.get("ENCORE_EPS_DEL_GRID"):
+    SUFFIX += ("_es" + "-".join(f"{x:g}" for x in EPS_SAFE_GRID)
+               + "_ed" + "-".join(f"{x:g}" for x in EPS_DEL_GRID)).replace(".", "p")
 
 
 def run_point(p, cfg, K, feats, recs, eps_safe: float, eps_del: float) -> dict:

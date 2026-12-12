@@ -1,0 +1,2 @@
+week,date,seed,hour,called_committed,warm_start,start_err_K,in_safe_set,max_excursion_K,premise
+y09-feb,2025-02-26,2,8,False,False,,False,0.6633942740806731,uncalled

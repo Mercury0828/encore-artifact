@@ -1,0 +1,5 @@
+trace,source,kappa_x_borg,Ft30_kW_hour14_dew12,Ft30_kW_hour15_dew12
+"PAI 2020, climatology (submitted marker)",alibaba_clim_matched,0.7975261276604758,59.01095548803271,59.01095548803271
+"PAI 2020, job-aware (submitted marker)",alibaba_jobaware,0.7071451335458092,64.45303932415301,64.45303932415301
+"PAI 2020, climatology, full trace (E9 control)",alibaba,0.7737739532890432,0.0,0.0
+"Seren 2023, climatology (E9)",acme_seren,0.8645928251973757,38.80628528752612,38.80628528752612

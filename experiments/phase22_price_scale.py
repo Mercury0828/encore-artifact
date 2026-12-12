@@ -17,11 +17,16 @@ level must leave it intact while changing how deep the rule chooses to go. Those
 are different columns here: the clean-in-box and in-safe-box counts on one side,
 the committed depth and the beyond-domain excursion on the other.
 
-    for k in 0.25 0.5 1 2 4; do
-        ENCORE_PRICE_SCALE=$k ENCORE_CONFIGS=jobaware_eps03 ENCORE_SEEDS=5 \
+    for k in 0.25 0.5 2 4; do
+        ENCORE_PRICE_SCALE=$k ENCORE_CONFIGS=jobaware_eps03 \
             python experiments/phase6_F2_table.py
     done
     python experiments/phase22_price_scale.py
+
+The reported table reads twenty seeds per level (revision r1, owner D22, E8
+amendment 2026-12-12). `ENCORE_PXS_SEEDS=5` with the five-seed replays
+(`ENCORE_SEEDS=5`) reproduces the submitted five-seed table, written with an
+`_s5` suffix.
 """
 
 import sys
@@ -32,6 +37,7 @@ sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "experiments"))
 
 import json
+import os
 import re
 
 import numpy as np
@@ -44,13 +50,19 @@ OUT = REPO / "results" / "phase22"
 SRC = REPO / "results" / "phase6"
 SEED = 20260610
 SCARCITY_WEEK = "w03-jan-scarcity"
-# The scaled replays run five seeds, so every row is read at five.
-N_SEEDS = 5
+# Seeds per row. Twenty since the revision: the R2.3 break-even per price level
+# is read beside the 20-seed design comparison, and at five seeds the order of
+# ENCORE and the scenario box at scale 1 is the reverse of the 20-seed order.
+# ENCORE_PXS_SEEDS=5 reproduces the submitted five-seed table.
+N_SEEDS = int(os.environ.get("ENCORE_PXS_SEEDS", "20"))
+TAG = "" if N_SEEDS == 20 else f"_s{N_SEEDS}"
 
 
 def _scale_of(name: str) -> float:
     """The price scale a phase6 output carries in its name, 1.0 if unmarked."""
-    m = re.search(r"_px(\d+(?:p\d+)?)_", name)
+    # The scale ends at the next tag or at the extension: the five-seed replays
+    # carry `_px0p25_s5`, the 20-seed ones end in `_px0p25.json`.
+    m = re.search(r"_px(\d+(?:p\d+)?)(?=[_.])", name)
     return float(m.group(1).replace("p", ".")) if m else 1.0
 
 
@@ -89,6 +101,12 @@ def collect() -> pd.DataFrame:
             continue
         scale = _scale_of(cert.name)
         seeds = 5 if "_s5" in cert.name else 20
+        # A row is read at N_SEEDS seeds, so a run with fewer cannot fill it. The
+        # five-seed reading keeps the submitted table's sources: the five-seed
+        # scaled replays and seeds 0-4 of the 20-seed design point.
+        if seeds < N_SEEDS or (N_SEEDS == 5 and seeds == 20
+                               and _scale_of(cert.name) != 1.0):
+            continue
         met = SRC / cert.name.replace("certificate_validity", "metrics_20seed") \
                              .replace(".json", ".csv")
         if not met.exists():
@@ -136,7 +154,7 @@ def main():
     df = collect()
     if df.empty:
         raise SystemExit("no scaled phase6 outputs found; run the sweep first")
-    df.to_csv(OUT / f"price_scale_{p5.CALIB}_sel.csv", index=False)
+    df.to_csv(OUT / f"price_scale_{p5.CALIB}_sel{TAG}.csv", index=False)
     print(df.to_string(index=False,
                        float_format=lambda v: f"{v:.2f}"))
 
@@ -154,8 +172,9 @@ def main():
           f"excursion from {lo['episode_max_K']:.2f} to {hi['episode_max_K']:.2f} K, "
           f"with no certificate break at any point")
 
-    write_manifest(OUT / f"provenance_price_scale_{p5.CALIB}.json", seed=SEED,
+    write_manifest(OUT / f"provenance_price_scale_{p5.CALIB}{TAG}.json", seed=SEED,
                    extra={"experiment": "phase22_price_scale",
+                          "seeds_per_row": N_SEEDS,
                           "scales": df["price_scale"].tolist(),
                           "rows": df.to_dict(orient="records")})
 

@@ -18,6 +18,11 @@ import numpy as np
 # above this, so the condensation floor sits here rather than wherever the weather
 # happens to be. An unset value restores the outdoor-dew-point model.
 DEW_SET_DEFAULT = float(os.environ.get("ENCORE_DEW_SET", "8.0"))
+# ENCORE_RESP_CAP=c (revision E3, ERCOT ECRS): during a call the cooling-power cut,
+# read against the cooling power of the five minutes before the call, is held at or
+# below c times the offered depth (ERCOT caps the response at 150 % of the
+# instruction). 0 (default) = no cap, every reported run unchanged.
+RESP_CAP = float(os.environ.get("ENCORE_RESP_CAP", "0") or 0.0)
 
 from ..control.fallback import fallback_controller, simulate_policy
 from ..control.mpc import mpc_controller
@@ -127,6 +132,11 @@ def run_day(p: PlantParams, plans: list[HourPlan], activations: np.ndarray,
                 if extract_trajectory(Lp, x, plan.q_W) is None:
                     declined_hours.append(h)
                     activated = False
+        p_floor = None
+        if activated and RESP_CAP > 0 and P_all:
+            # the pre-call reading is the last 5-minute bin before the call; a call
+            # at midnight has none within the day and runs uncapped
+            p_floor = float(P_all[-1][-1]) - RESP_CAP * plan.q_W
         if activated:
             start_err_hourly.append(
                 (h, float(np.max(np.abs(x - plan.x_ready)))))
@@ -154,12 +164,13 @@ def run_day(p: PlantParams, plans: list[HourPlan], activations: np.ndarray,
             if controller == "mpc" and n == 2:
                 ctl, st = mpc_controller(p, cert, tube=plan.tube)
                 out = simulate_policy(p, cert, w_day[h], _hall_residual(plan.spec.T_dew, dew_res_day[h], dew_set), controller=ctl,
-                                      x0=x)
+                                      x0=x, p_floor_W=p_floor)
                 switches += int(st["switched"])
             else:
                 # n=3 events run the certified fallback policy directly (D-049: the
                 # certificate IS the fallback; the cheap-MPC layer remains 2-state)
-                out = simulate_policy(p, cert, w_day[h], _hall_residual(plan.spec.T_dew, dew_res_day[h], dew_set), x0=x)
+                out = simulate_policy(p, cert, w_day[h], _hall_residual(plan.spec.T_dew, dew_res_day[h], dew_set), x0=x,
+                                      p_floor_W=p_floor)
         else:
             L = build_lifted(p, plan.spec)          # for base power bookkeeping
             target = _idle_target(p, plan, plans[h + 1] if h < 23 else None,

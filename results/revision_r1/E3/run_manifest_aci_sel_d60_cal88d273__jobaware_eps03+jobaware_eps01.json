@@ -1,0 +1,292 @@
+{
+  "timestamp_utc": "2026-12-11T07:26:19.754101+00:00",
+  "git_hash": "b5e0b53816eff97d9accb83eb760fd5da193f512",
+  "git_dirty": [],
+  "config_path": "E:\\Project-git\\_worktrees\\encore-revE3A\\config\\plant.yaml",
+  "config_sha256": "d0dd20a7fc2bfe24d4a31a8804dd8bcd35c39214f07d8eb5bf218ae38fe83733",
+  "construction": {
+    "ENCORE_CALIB": "aci",
+    "ENCORE_EXACT_ROWS": "1",
+    "ENCORE_GAMMA_SEL": "0.2",
+    "ENCORE_NBLOCKS": "6",
+    "ENCORE_LOWER_FACE": "1",
+    "ENCORE_SUBSTEPS": "4",
+    "ENCORE_CT_ALLOWANCE_K": "0.05",
+    "ENCORE_DEW_SET": "8.0",
+    "ENCORE_PRICE_MODE": "causal",
+    "ENCORE_PRICE_SCALE": "1.0",
+    "ENCORE_BACKOFF": "1.0",
+    "ENCORE_EPS_START": "0.0",
+    "ENCORE_REJ_FLOOR": "0.0",
+    "ENCORE_PREMISE_ENFORCE": "0.0",
+    "ENCORE_NEST_PROJECT": "1"
+  },
+  "seed": 20260610,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.17.1",
+  "experiment": "phase6_F2_table",
+  "seeds": 20,
+  "weeks": {
+    "w03-jan-scarcity": "2024-01-14",
+    "w07-feb": "2024-02-12",
+    "w11-mar": "2024-03-11",
+    "w14-apr-mild": "2024-04-01",
+    "w20-may": "2024-05-13",
+    "w24-jun": "2024-06-10",
+    "w29-jul": "2024-07-15",
+    "w33-aug-humid": "2024-08-12",
+    "w37-sep": "2024-09-09",
+    "w42-oct": "2024-10-14"
+  },
+  "configs": [
+    [
+      "alibaba_jobaware",
+      1.0,
+      "jobaware_eps03",
+      0.3
+    ],
+    [
+      "alibaba_jobaware",
+      1.0,
+      "jobaware_eps01",
+      0.1
+    ]
+  ],
+  "n_states": 3,
+  "certificate_validity": {
+    "jobaware_eps03": {
+      "eps": 0.3,
+      "n_obligations": 0,
+      "n_warm_starts": 0,
+      "cap_binding_hours": 0,
+      "n_failures_total": 0,
+      "failures_by_cause": {
+        "warm_start": 0,
+        "out_of_box": 0,
+        "clean_in_box": 0
+      },
+      "cold_start_failure_rate": 0.0,
+      "cold_start_ci95": [
+        0.0,
+        0.975
+      ],
+      "cold_start_ci95_by_trace_day": [
+        0.0,
+        1.0
+      ],
+      "n_trace_days": 0,
+      "overall_failure_rate": 0.0,
+      "safety": {
+        "episodes_total": 0,
+        "episodes_in_safe_box": 0,
+        "episode_max_K": 0.0,
+        "eps_safe": 0.05,
+        "day_seeds": 1400,
+        "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+      },
+      "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+      "source": "alibaba_jobaware",
+      "scale": 1.0,
+      "label": "jobaware_eps03",
+      "n_states": 3,
+      "call_calendar": {
+        "path": "results/revision_r1/E3/ercot_ecrs_releases_2024.csv",
+        "sha256": "88d2739deaa78a817fb9606ab27b5b6feff757daea52a78809c2a60fec813a6b"
+      },
+      "offset": {
+        "delivery": {
+          "steps": 815,
+          "saturated_hi": 53,
+          "saturated_lo": 196,
+          "max_delta": 0.6,
+          "excess_hi": 5.780000000000003,
+          "excess_lo": 16.48,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 8.939999999999998,
+          "misses": 413,
+          "committed_hours": 1406,
+          "rate_slack": 0.052347083926031296,
+          "rate_slack_loose": 0.0632290184921764,
+          "miss_rate": 0.2937411095305832
+        },
+        "safety": {
+          "steps": 815,
+          "saturated_hi": 0,
+          "saturated_lo": 646,
+          "max_delta": 0.4299999999999999,
+          "excess_hi": 0.0,
+          "excess_lo": 11.790000000000006,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 3.129999999999999,
+          "misses": 27,
+          "committed_hours": 1406,
+          "rate_slack": 0.011130867709815076,
+          "rate_slack_loose": 0.042674253200568994,
+          "miss_rate": 0.019203413940256046
+        }
+      },
+      "level": {
+        "delivery": {
+          "steps": 8400,
+          "errs": 2280.0,
+          "saturated_hi": 255,
+          "saturated_lo": 0,
+          "clip_hi": 9.630000000000019,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -38.37000000000001,
+          "err_rate": 0.2714285714285714,
+          "rate_slack": -0.02283928571428572,
+          "rate_slack_loose": 0.14214285714285715
+        },
+        "safety": {
+          "steps": 8400,
+          "errs": 343.0,
+          "saturated_hi": 0,
+          "saturated_lo": 0,
+          "clip_hi": 0.0,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -15.400000000000045,
+          "err_rate": 0.04083333333333333,
+          "rate_slack": -0.009166666666666693,
+          "rate_slack_loose": 0.14214285714285715
+        }
+      }
+    },
+    "jobaware_eps01": {
+      "eps": 0.1,
+      "n_obligations": 0,
+      "n_warm_starts": 0,
+      "cap_binding_hours": 0,
+      "n_failures_total": 0,
+      "failures_by_cause": {
+        "warm_start": 0,
+        "out_of_box": 0,
+        "clean_in_box": 0
+      },
+      "cold_start_failure_rate": 0.0,
+      "cold_start_ci95": [
+        0.0,
+        0.975
+      ],
+      "cold_start_ci95_by_trace_day": [
+        0.0,
+        1.0
+      ],
+      "n_trace_days": 0,
+      "overall_failure_rate": 0.0,
+      "safety": {
+        "episodes_total": 0,
+        "episodes_in_safe_box": 0,
+        "episode_max_K": 0.0,
+        "eps_safe": 0.05,
+        "day_seeds": 1400,
+        "note": "beyond-W_safe episodes = DVFS-backstop domain (guide 6.2)"
+      },
+      "method": "Clopper-Pearson exact over obligations; cluster bootstrap over the trace days the obligations drew",
+      "source": "alibaba_jobaware",
+      "scale": 1.0,
+      "label": "jobaware_eps01",
+      "n_states": 3,
+      "call_calendar": {
+        "path": "results/revision_r1/E3/ercot_ecrs_releases_2024.csv",
+        "sha256": "88d2739deaa78a817fb9606ab27b5b6feff757daea52a78809c2a60fec813a6b"
+      },
+      "offset": {
+        "delivery": {
+          "steps": 754,
+          "saturated_hi": 9,
+          "saturated_lo": 347,
+          "max_delta": 0.6,
+          "excess_hi": 0.9400000000000001,
+          "excess_lo": 12.020000000000003,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 8.18,
+          "misses": 112,
+          "committed_hours": 1265,
+          "rate_slack": 0.03604743083003952,
+          "rate_slack_loose": 0.05114624505928853,
+          "miss_rate": 0.08853754940711463
+        },
+        "safety": {
+          "steps": 754,
+          "saturated_hi": 0,
+          "saturated_lo": 582,
+          "max_delta": 0.4599999999999999,
+          "excess_hi": 0.0,
+          "excess_lo": 10.500000000000009,
+          "delta_bar": 0.6,
+          "beta_sel": 0.2,
+          "n_trajectories": 20,
+          "endpoint_drift": 3.649999999999999,
+          "misses": 29,
+          "committed_hours": 1265,
+          "rate_slack": 0.014426877470355728,
+          "rate_slack_loose": 0.04743083003952569,
+          "miss_rate": 0.02292490118577075
+        }
+      },
+      "level": {
+        "delivery": {
+          "steps": 8400,
+          "errs": 641.75,
+          "saturated_hi": 35,
+          "saturated_lo": 0,
+          "clip_hi": 0.6500000000000028,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -39.000000000000064,
+          "err_rate": 0.07639880952380952,
+          "rate_slack": -0.023214285714285753,
+          "rate_slack_loose": 0.14214285714285715
+        },
+        "safety": {
+          "steps": 8400,
+          "errs": 342.0,
+          "saturated_hi": 0,
+          "saturated_lo": 0,
+          "clip_hi": 0.0,
+          "clip_lo": 0.0,
+          "alpha_span": 1.99,
+          "gamma": 0.2,
+          "n_recursions": 120,
+          "endpoint_drift": -15.600000000000042,
+          "err_rate": 0.04071428571428572,
+          "rate_slack": -0.00928571428571431,
+          "rate_slack_loose": 0.14214285714285715
+        }
+      }
+    }
+  },
+  "spacing": {
+    "days": 3080,
+    "disagreements": 212,
+    "value_gain_usd": 100.47975044651565
+  },
+  "nesting": {
+    "checked": 70560,
+    "violated": 18376,
+    "projected": 18376,
+    "worst_face_ratio": 3.4467250757604706
+  },
+  "product_override": {
+    "d_min": "60",
+    "p_act": "",
+    "calendar": "results/revision_r1/E3/ercot_ecrs_releases_2024.csv"
+  }
+}

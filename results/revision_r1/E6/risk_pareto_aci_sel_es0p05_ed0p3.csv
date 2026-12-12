@@ -1,0 +1,2 @@
+eps_safe,eps_del,mv_usd_day,committed_kW_day,delivery_ratio,n_obligations,n_failures,fail_warm_start,fail_out_of_box,fail_clean_in_box,safety_episodes,episodes_in_safe_box,episode_max_K
+0.05,0.3,7.452037322380408,127.49823296531584,0.9808832883360645,190,24,24,0,0,2,0,0.5357972894097998

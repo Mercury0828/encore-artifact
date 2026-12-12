@@ -153,8 +153,23 @@ def lifetime():
 
 
 # ---- price level --------------------------------------------------------
+def _breakeven_cell(be, scale, arm):
+    """Break-even of a violating day against `arm` at one price level (E5 add-on).
+
+    A dash where ENCORE earns at least as much and violates less, since no cost of
+    a violating day then favours the arm.
+    """
+    r = be[(be.price_scale == scale) & (be.comparison == f"{arm} vs B4")].iloc[0]
+    if r.value_gain_usd_per_MW_day <= 0 and r.violating_day_seeds_arm > r.violating_day_seeds_ref:
+        return "--"
+    return f"${r.breakeven_usd_per_violating_day:.2f}$"
+
+
 def pricescale():
     a = read("results/phase22/price_scale_" + SUF.split("_")[1] + "_sel.csv")
+    # The two break-even columns (revision r1, R2.3) come from the same paired
+    # day-seeds; the sweep is read at 20 seeds since the E8 amendment (owner D22).
+    be = read("results/revision_r1/E5/breakeven_pricescale_jobaware_eps03" + SUF + ".csv")
     rows = []
     for _, r in a.iterrows():
         scale = f"${r.price_scale:g}$"
@@ -167,7 +182,9 @@ def pricescale():
             f"& $\\mathbf{{{r.fail_clean_in_box:.0f}}}$ "
             f"& ${r.safety_episodes:.0f}$ "
             f"($\\mathbf{{{r.episodes_in_safe_box:.0f}}}$) "
-            f"& ${r.episode_max_K:.2f}$ \\\\")
+            f"& ${r.episode_max_K:.2f}$ "
+            f"& {_breakeven_cell(be, r.price_scale, 'B2')} "
+            f"& {_breakeven_cell(be, r.price_scale, 'B3')} \\\\")
     write("results/phase22/pricescale_body" + SUF + ".tex", rows)
 
 
